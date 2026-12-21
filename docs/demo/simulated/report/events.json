@@ -1,0 +1,1240 @@
+{
+  "dataset": "/tmp/liconn-err-demo/site/simulated/data/dataset.xml",
+  "level": 0,
+  "z_factor": 1.0,
+  "tiles_analyzed": [
+    0,
+    1,
+    2
+  ],
+  "detect_config": {
+    "short_window": 31,
+    "long_window": 801,
+    "threshold": 4.0,
+    "sustained_threshold": 3.0,
+    "min_sustained": 15,
+    "blur_min_loss": 0.15,
+    "merge_gap": 5,
+    "min_fg_frac": 0.05,
+    "min_tissue_cov": 0.1,
+    "min_usable_cov": 0.5,
+    "edge_margin": 40,
+    "jitter_min_um": 0.314,
+    "jitter_max_moving": 0.5,
+    "discontinuity_min_ratio": 1.8,
+    "intensity_min_rel": 0.15,
+    "step_min_rel": 0.3,
+    "saturation_frac": 0.001,
+    "duplicate_ncc": 0.98,
+    "unrelated_ncc": 0.3,
+    "unrelated_rel": 0.5,
+    "stripe_min_rel": 0.5,
+    "local_min_patches": 2,
+    "detect_stripes": false,
+    "aniso_min_rel": 0.5,
+    "seam_min_um": 1.5,
+    "seam_min_dz": 3,
+    "seam_min_gain": 0.2,
+    "seam_min_match": 0.4,
+    "seam_window": 5,
+    "seam_min_samples": 2
+  },
+  "attribution_config": {
+    "sample_wide_fraction": 0.5,
+    "min_tiles_for_sample_wide": 3,
+    "min_cluster": 3,
+    "z_tolerance": 10,
+    "tile_outlier_z": 3.0,
+    "tile_dz_rel": 0.1,
+    "surface_slices": 70,
+    "partial_coverage": 0.9
+  },
+  "tile_findings": [],
+  "events": [
+    {
+      "kind": "jitter",
+      "setup": 1,
+      "z_start": 100,
+      "z_stop": 101,
+      "peak_z": 100,
+      "severity": 1830.613812626516,
+      "detail": {
+        "n_slices": 2,
+        "max_shift_px": 10.002183045097844,
+        "moving_frac": 0.0,
+        "tissue": 1.0,
+        "features": 1.0,
+        "max_shift_um": 6.281
+      },
+      "scope": "tile-local",
+      "likely_source": "vibration or stage jitter during this stack's acquisition",
+      "evidence": {
+        "global_z": [
+          100,
+          101
+        ],
+        "tiles_covering": 3,
+        "tiles_affected": [
+          1
+        ],
+        "fraction_affected": 0.333,
+        "neighbors_affected": [],
+        "connected_tiles": [
+          1
+        ],
+        "effect_text": "shifted 6.28 \u00b5m",
+        "checks": {},
+        "verdict": "acquisition",
+        "verdict_text": "the whole image shifted together, as a stage move does"
+      },
+      "links": {},
+      "box": [
+        400.0,
+        0.0,
+        100.0,
+        912.0,
+        512.0,
+        102.0
+      ],
+      "focus_xy": null,
+      "focus_box": null,
+      "view_xy": [
+        592.0,
+        192.0
+      ],
+      "effect": 1.0
+    },
+    {
+      "kind": "blur",
+      "setup": 0,
+      "z_start": 300,
+      "z_stop": 329,
+      "peak_z": 300,
+      "severity": 29.648811350769886,
+      "detail": {
+        "n_slices": 30,
+        "to_surface_top": null,
+        "to_surface_bottom": null,
+        "coverage_rel": 1.0,
+        "sustained": true,
+        "detail_rel": 0.013863127197281675,
+        "mid_rel": 0.15827577999305315,
+        "tissue": 1.0,
+        "features": 1.0,
+        "field": {
+          "left_right": 1.034,
+          "top_bottom": 1.104,
+          "left_right_usual": 0.898,
+          "top_bottom_usual": 1.045
+        }
+      },
+      "scope": "tile-local",
+      "likely_source": "focus failure on this stack: fine detail well below normal (usually fixable by re-imaging)",
+      "evidence": {
+        "global_z": [
+          300,
+          329
+        ],
+        "tiles_covering": 3,
+        "tiles_affected": [
+          0
+        ],
+        "fraction_affected": 0.333,
+        "neighbors_affected": [],
+        "connected_tiles": [
+          0
+        ],
+        "effect_text": "fine detail 1% of normal",
+        "checks": {
+          "overlap": [
+            {
+              "tile": 1,
+              "this": 0.073,
+              "neighbour": 5.689
+            }
+          ],
+          "edges": {
+            "edge_rel": 0.278,
+            "expected": 0.276,
+            "ref_z": 272
+          }
+        },
+        "verdict": "acquisition",
+        "verdict_text": "blurrier than the neighbouring stack on the same tissue; sharpest edges 0.28\u00d7 as sharp as usual, where blur this strong would leave about 0.28\u00d7"
+      },
+      "links": {},
+      "box": [
+        0.0,
+        0.0,
+        300.0,
+        512.0,
+        512.0,
+        330.0
+      ],
+      "focus_xy": [
+        448.0,
+        64.0
+      ],
+      "focus_box": [
+        0.0,
+        0.0,
+        512.0,
+        512.0
+      ],
+      "view_xy": null,
+      "effect": 0.986
+    },
+    {
+      "kind": "blur",
+      "setup": 2,
+      "z_start": 150,
+      "z_stop": 189,
+      "peak_z": 188,
+      "severity": 15.78929625716045,
+      "detail": {
+        "n_slices": 40,
+        "to_surface_top": null,
+        "to_surface_bottom": null,
+        "coverage_rel": 1.0,
+        "sustained": true,
+        "detail_rel": 0.11856510839523418,
+        "mid_rel": 0.5536519522691983,
+        "tissue": 1.0,
+        "features": 1.0,
+        "field": {
+          "left_right": 1.14,
+          "top_bottom": 0.96,
+          "left_right_usual": 0.957,
+          "top_bottom_usual": 1.028
+        }
+      },
+      "scope": "sample-wide",
+      "likely_source": "the sample or the light path at this depth (sample preparation: a soft stripe at the same depth across stacks), or the tissue itself changing there",
+      "evidence": {
+        "global_z": [
+          150,
+          189
+        ],
+        "tiles_covering": 3,
+        "tiles_affected": [
+          0,
+          1,
+          2
+        ],
+        "fraction_affected": 1.0,
+        "neighbors_affected": [
+          1
+        ],
+        "connected_tiles": [
+          0,
+          1,
+          2
+        ],
+        "effect_text": "fine detail 12% of normal",
+        "checks": {
+          "overlap": [
+            {
+              "tile": 1,
+              "this": 0.186,
+              "neighbour": 0.182
+            }
+          ],
+          "edges": {
+            "edge_rel": 0.677,
+            "expected": 0.418,
+            "ref_z": 211
+          }
+        },
+        "verdict": "depth",
+        "verdict_text": "the neighbouring stack is just as soft on the same tissue; edges between blurred and intact: sharpest edges 0.68\u00d7 as sharp as usual, where blur this strong would leave about 0.42\u00d7"
+      },
+      "links": {},
+      "box": [
+        800.0,
+        0.0,
+        150.0,
+        1312.0,
+        512.0,
+        190.0
+      ],
+      "focus_xy": [
+        1248.0,
+        448.0
+      ],
+      "focus_box": [
+        800.0,
+        0.0,
+        1312.0,
+        512.0
+      ],
+      "view_xy": null,
+      "effect": 0.881
+    },
+    {
+      "kind": "blur",
+      "setup": 1,
+      "z_start": 150,
+      "z_stop": 189,
+      "peak_z": 187,
+      "severity": 14.172814387665518,
+      "detail": {
+        "n_slices": 40,
+        "to_surface_top": null,
+        "to_surface_bottom": null,
+        "coverage_rel": 1.0,
+        "sustained": true,
+        "detail_rel": 0.1246491531305388,
+        "mid_rel": 0.562800025583437,
+        "tissue": 1.0,
+        "features": 1.0,
+        "field": {
+          "left_right": 1.041,
+          "top_bottom": 1.054,
+          "left_right_usual": 1.026,
+          "top_bottom_usual": 1.043
+        }
+      },
+      "scope": "sample-wide",
+      "likely_source": "the sample or the light path at this depth (sample preparation: a soft stripe at the same depth across stacks), or the tissue itself changing there",
+      "evidence": {
+        "global_z": [
+          150,
+          189
+        ],
+        "tiles_covering": 3,
+        "tiles_affected": [
+          0,
+          1,
+          2
+        ],
+        "fraction_affected": 1.0,
+        "neighbors_affected": [
+          0,
+          2
+        ],
+        "connected_tiles": [
+          0,
+          1,
+          2
+        ],
+        "effect_text": "fine detail 12% of normal",
+        "checks": {
+          "overlap": [
+            {
+              "tile": 0,
+              "this": 0.181,
+              "neighbour": 0.374
+            },
+            {
+              "tile": 2,
+              "this": 0.179,
+              "neighbour": 0.181
+            }
+          ],
+          "edges": {
+            "edge_rel": 0.674,
+            "expected": 0.421,
+            "ref_z": 210
+          }
+        },
+        "verdict": "depth",
+        "verdict_text": "the neighbouring stack is just as soft on the same tissue; edges between blurred and intact: sharpest edges 0.67\u00d7 as sharp as usual, where blur this strong would leave about 0.42\u00d7"
+      },
+      "links": {},
+      "box": [
+        400.0,
+        0.0,
+        150.0,
+        912.0,
+        512.0,
+        190.0
+      ],
+      "focus_xy": [
+        592.0,
+        448.0
+      ],
+      "focus_box": [
+        400.0,
+        0.0,
+        912.0,
+        512.0
+      ],
+      "view_xy": null,
+      "effect": 0.875
+    },
+    {
+      "kind": "blur",
+      "setup": 0,
+      "z_start": 150,
+      "z_stop": 189,
+      "peak_z": 172,
+      "severity": 11.210208138420006,
+      "detail": {
+        "n_slices": 40,
+        "to_surface_top": null,
+        "to_surface_bottom": null,
+        "coverage_rel": 1.0,
+        "sustained": true,
+        "detail_rel": 0.11774633073763545,
+        "mid_rel": 0.5894530755805811,
+        "tissue": 1.0,
+        "features": 1.0,
+        "field": {
+          "left_right": 0.875,
+          "top_bottom": 0.84,
+          "left_right_usual": 0.984,
+          "top_bottom_usual": 0.957
+        }
+      },
+      "scope": "sample-wide",
+      "likely_source": "the sample or the light path at this depth (sample preparation: a soft stripe at the same depth across stacks), or the tissue itself changing there",
+      "evidence": {
+        "global_z": [
+          150,
+          189
+        ],
+        "tiles_covering": 3,
+        "tiles_affected": [
+          0,
+          1,
+          2
+        ],
+        "fraction_affected": 1.0,
+        "neighbors_affected": [
+          1
+        ],
+        "connected_tiles": [
+          0,
+          1,
+          2
+        ],
+        "effect_text": "fine detail 12% of normal",
+        "checks": {
+          "overlap": [
+            {
+              "tile": 1,
+              "this": 0.157,
+              "neighbour": 0.158
+            }
+          ],
+          "edges": {
+            "edge_rel": 0.602,
+            "expected": 0.417,
+            "ref_z": 211
+          }
+        },
+        "verdict": "depth",
+        "verdict_text": "the neighbouring stack is just as soft on the same tissue; edges between blurred and intact: sharpest edges 0.60\u00d7 as sharp as usual, where blur this strong would leave about 0.42\u00d7"
+      },
+      "links": {},
+      "box": [
+        0.0,
+        0.0,
+        150.0,
+        512.0,
+        512.0,
+        190.0
+      ],
+      "focus_xy": [
+        448.0,
+        64.0
+      ],
+      "focus_box": [
+        0.0,
+        0.0,
+        512.0,
+        512.0
+      ],
+      "view_xy": null,
+      "effect": 0.882
+    },
+    {
+      "kind": "blur",
+      "setup": 1,
+      "z_start": 3,
+      "z_stop": 3,
+      "peak_z": 3,
+      "severity": 4.108478358985389,
+      "detail": {
+        "n_slices": 1,
+        "to_surface_top": null,
+        "to_surface_bottom": null,
+        "coverage_rel": 1.0,
+        "sustained": false,
+        "detail_rel": 0.7354574061694661,
+        "mid_rel": 0.7709515820549652,
+        "tissue": 1.0,
+        "features": 1.0,
+        "field": {
+          "left_right": 1.026,
+          "top_bottom": 1.507,
+          "left_right_usual": 1.026,
+          "top_bottom_usual": 1.507
+        }
+      },
+      "scope": "tile-local",
+      "likely_source": "possible focus problem on this stack, or tissue content: check in the viewer",
+      "evidence": {
+        "global_z": [
+          3,
+          3
+        ],
+        "tiles_covering": 3,
+        "tiles_affected": [
+          1
+        ],
+        "fraction_affected": 0.333,
+        "neighbors_affected": [],
+        "connected_tiles": [
+          1
+        ],
+        "effect_text": "fine detail 74% of normal",
+        "checks": {
+          "overlap": [
+            {
+              "tile": 0,
+              "this": 0.776,
+              "neighbour": 0.776
+            },
+            {
+              "tile": 2,
+              "this": 0.817,
+              "neighbour": 0.812
+            }
+          ],
+          "edges": {
+            "edge_rel": 1.124,
+            "expected": 0.783,
+            "ref_z": 31
+          }
+        },
+        "verdict": "tissue",
+        "verdict_text": "softer-looking tissue, not blur: its sharpest edges are still sharp; sharpest edges 1.12\u00d7 as sharp as usual, where blur this strong would leave about 0.78\u00d7; the neighbouring stack sees the same"
+      },
+      "links": {},
+      "box": [
+        400.0,
+        0.0,
+        3.0,
+        912.0,
+        512.0,
+        4.0
+      ],
+      "focus_xy": [
+        592.0,
+        448.0
+      ],
+      "focus_box": [
+        400.0,
+        256.0,
+        784.0,
+        512.0
+      ],
+      "view_xy": null,
+      "effect": 0.265
+    },
+    {
+      "kind": "seam",
+      "setup": 1,
+      "z_start": 7,
+      "z_stop": 399,
+      "peak_z": 57,
+      "severity": 3.77,
+      "detail": {
+        "n_slices": 393,
+        "pair": [
+          1,
+          2
+        ],
+        "neighbour": 2,
+        "samples": 3,
+        "every": 100,
+        "rect": [
+          18,
+          494,
+          418,
+          494
+        ],
+        "unmatched": false,
+        "max_shift_um": 10.0,
+        "offset_um": 3.77,
+        "dy_um": -3.77,
+        "dx_um": 0.0,
+        "dz": 0,
+        "r_registered": -0.096,
+        "r_best": 0.985,
+        "misfit_um": 3.77,
+        "worst_sample": {
+          "za": 57,
+          "zb": 57,
+          "tissue_a": 0.998,
+          "tissue_b": 0.996,
+          "r_registered": -0.093,
+          "r_best": 0.985,
+          "dy_um": -3.77,
+          "dx_um": -0.0,
+          "dz": 0,
+          "at_limit": 0
+        },
+        "join": "right"
+      },
+      "scope": "sample-wide",
+      "likely_source": "the registration does not line up the stacks at this depth: check or redo the stitching",
+      "evidence": {
+        "global_z": [
+          7,
+          399
+        ],
+        "tiles_covering": 3,
+        "tiles_affected": [
+          1,
+          2
+        ],
+        "fraction_affected": 0.667,
+        "neighbors_affected": [
+          2
+        ],
+        "connected_tiles": [
+          1,
+          2
+        ],
+        "effect_text": "stack 2 off by 3.8 \u00b5m (x +0.0, y -3.8)"
+      },
+      "links": {},
+      "box": [
+        400.0,
+        0.0,
+        7.0,
+        912.0,
+        512.0,
+        400.0
+      ],
+      "focus_xy": [
+        912.0,
+        256.0
+      ],
+      "focus_box": [
+        800.0,
+        0.0,
+        912.0,
+        512.0
+      ],
+      "view_xy": null,
+      "effect": 0.628
+    },
+    {
+      "kind": "unrelated_frame",
+      "setup": 1,
+      "z_start": 240,
+      "z_stop": 240,
+      "peak_z": 240,
+      "severity": 1.0077272351,
+      "detail": {
+        "n_slices": 1,
+        "ncc_prev": 0.0092193018,
+        "ncc_next": -0.0077272351,
+        "tissue": 1.0,
+        "features": 1.0
+      },
+      "scope": "tile-local",
+      "likely_source": "camera or acquisition software: a stale frame, one out of order, or one written mirrored",
+      "evidence": {
+        "global_z": [
+          240,
+          240
+        ],
+        "tiles_covering": 3,
+        "tiles_affected": [
+          1
+        ],
+        "fraction_affected": 0.333,
+        "neighbors_affected": [],
+        "connected_tiles": [
+          1
+        ],
+        "effect_text": "a slice matching neither neighbour",
+        "checks": {
+          "mirror": {
+            "neighbour_z": 241,
+            "as_is": -0.002,
+            "flipped": {
+              "left-right": 0.001,
+              "up-down": -0.011,
+              "rotated 180\u00b0": -0.014
+            },
+            "neighbours": 0.868
+          }
+        },
+        "verdict": "acquisition",
+        "verdict_text": "matches neither neighbouring slice, even flipped: it does not belong here"
+      },
+      "links": {},
+      "box": [
+        400.0,
+        0.0,
+        240.0,
+        912.0,
+        512.0,
+        241.0
+      ],
+      "focus_xy": null,
+      "focus_box": null,
+      "view_xy": [
+        592.0,
+        192.0
+      ],
+      "effect": 1.0
+    }
+  ],
+  "seams": {
+    "pairs": 2,
+    "samples": 6,
+    "lined_up": 0.5,
+    "every": 100
+  },
+  "picture_gaps": [],
+  "pictures": [
+    {
+      "kind": "event",
+      "issue": [
+        "blur",
+        0,
+        150
+      ],
+      "file": "thumbs/event_blur_0_150.png",
+      "setup": 0,
+      "event_kind": "blur",
+      "panels": [
+        "slice 172 (flagged)",
+        "slice 211: normal sharpness, same kind of tissue, 39 slices away"
+      ],
+      "size_px": 255,
+      "corner_yx": [
+        0,
+        257
+      ],
+      "windows": [
+        [
+          293.0,
+          1886.0
+        ],
+        [
+          293.0,
+          1886.0
+        ]
+      ],
+      "side": {
+        "z0": 30,
+        "z1": 309,
+        "cols_per_slice": 1.5924,
+        "y": 64,
+        "window": [
+          295.9,
+          1990.7
+        ],
+        "file": "thumbs/event_blur_0_150_side.png"
+      },
+      "closeup": {
+        "panels": [
+          "slice 172 (flagged)",
+          "slice 211: normal sharpness, same kind of tissue"
+        ],
+        "size_px": 127,
+        "um": 79.8,
+        "windows": [
+          [
+            296.0,
+            1732.7
+          ],
+          [
+            289.0,
+            2184.4
+          ]
+        ],
+        "file": "thumbs/event_blur_0_150_close.png",
+        "edge_rel": 0.602,
+        "expected": 0.417
+      },
+      "overlap": {
+        "panels": [
+          "stack 0, slice 172 (flagged)",
+          "neighbouring stack 1, its slice 172: the same place"
+        ],
+        "size_px": 112,
+        "um": 70.3,
+        "centre_xy": [
+          456.0,
+          64.0
+        ],
+        "windows": [
+          [
+            293.0,
+            1724.4
+          ],
+          [
+            294.0,
+            1737.3
+          ]
+        ],
+        "file": "thumbs/event_blur_0_150_overlap.png",
+        "tile": 1,
+        "this": 0.157,
+        "neighbour": 0.158
+      }
+    },
+    {
+      "kind": "event",
+      "issue": [
+        "blur",
+        0,
+        300
+      ],
+      "file": "thumbs/event_blur_0_300.png",
+      "setup": 0,
+      "event_kind": "blur",
+      "panels": [
+        "slice 300 (flagged)",
+        "slice 272: normal sharpness, same kind of tissue, 28 slices away"
+      ],
+      "size_px": 255,
+      "corner_yx": [
+        0,
+        257
+      ],
+      "windows": [
+        [
+          292.0,
+          1721.8
+        ],
+        [
+          292.0,
+          1721.8
+        ]
+      ],
+      "side": {
+        "z0": 180,
+        "z1": 399,
+        "cols_per_slice": 1.5924,
+        "y": 64,
+        "window": [
+          294.1,
+          1910.1
+        ],
+        "file": "thumbs/event_blur_0_300_side.png"
+      },
+      "closeup": {
+        "panels": [
+          "slice 300 (flagged)",
+          "slice 272: normal sharpness, same kind of tissue"
+        ],
+        "size_px": 127,
+        "um": 79.8,
+        "windows": [
+          [
+            316.0,
+            1464.7
+          ],
+          [
+            287.0,
+            1871.5
+          ]
+        ],
+        "file": "thumbs/event_blur_0_300_close.png",
+        "edge_rel": 0.278,
+        "expected": 0.276
+      },
+      "overlap": {
+        "panels": [
+          "stack 0, slice 300 (flagged)",
+          "neighbouring stack 1, its slice 300: the same place"
+        ],
+        "size_px": 112,
+        "um": 70.3,
+        "centre_xy": [
+          456.0,
+          64.0
+        ],
+        "windows": [
+          [
+            326.0,
+            1485.4
+          ],
+          [
+            298.0,
+            2120.9
+          ]
+        ],
+        "file": "thumbs/event_blur_0_300_overlap.png",
+        "tile": 1,
+        "this": 0.073,
+        "neighbour": 5.689
+      }
+    },
+    {
+      "kind": "event",
+      "issue": [
+        "unrelated_frame",
+        1,
+        240
+      ],
+      "file": "thumbs/event_unrelated_frame_1_240.png",
+      "setup": 1,
+      "event_kind": "unrelated_frame",
+      "panels": [
+        "slice 239",
+        "slice 240 (flagged)",
+        "slice 241"
+      ],
+      "size_px": 255,
+      "corner_yx": [
+        65,
+        65
+      ],
+      "windows": [
+        [
+          295.0,
+          2162.0
+        ],
+        [
+          295.0,
+          2162.0
+        ],
+        [
+          295.0,
+          2162.0
+        ]
+      ]
+    },
+    {
+      "kind": "event",
+      "issue": [
+        "seam",
+        1,
+        7
+      ],
+      "file": "thumbs/event_seam_1_7.png",
+      "setup": 1,
+      "event_kind": "seam",
+      "panels": [
+        "as registered: stack 1 | stack 2",
+        "lined up: stack 2 moved 3.8 \u00b5m (x -0.0, y -3.8)"
+      ],
+      "size_px": 128,
+      "rows": [
+        {
+          "label": "side view",
+          "across": "x",
+          "across_dir": 1,
+          "down": "z",
+          "at": 0.0
+        },
+        {
+          "label": "from above",
+          "across": "y",
+          "across_dir": 1,
+          "down": "x",
+          "at": 0.5706
+        }
+      ]
+    },
+    {
+      "kind": "event",
+      "issue": [
+        "jitter",
+        1,
+        100
+      ],
+      "file": "thumbs/event_jitter_1_100.png",
+      "setup": 1,
+      "event_kind": "jitter",
+      "panels": [
+        "slice 99",
+        "slice 100 (flagged)",
+        "slice 101"
+      ],
+      "size_px": 255,
+      "corner_yx": [
+        65,
+        65
+      ],
+      "windows": [
+        [
+          288.0,
+          2060.0
+        ],
+        [
+          288.0,
+          2060.0
+        ],
+        [
+          288.0,
+          2060.0
+        ]
+      ]
+    },
+    {
+      "kind": "event",
+      "issue": [
+        "blur",
+        1,
+        3
+      ],
+      "file": "thumbs/event_blur_1_3.png",
+      "setup": 1,
+      "event_kind": "blur",
+      "panels": [
+        "slice 3 (flagged)",
+        "slice 31: normal sharpness, same kind of tissue, 28 slices away"
+      ],
+      "size_px": 255,
+      "corner_yx": [
+        257,
+        65
+      ],
+      "windows": [
+        [
+          288.0,
+          2058.0
+        ],
+        [
+          288.0,
+          2058.0
+        ]
+      ],
+      "side": {
+        "z0": 0,
+        "z1": 123,
+        "cols_per_slice": 1.5924,
+        "y": 448,
+        "window": [
+          295.7,
+          1875.4
+        ],
+        "file": "thumbs/event_blur_1_3_side.png"
+      },
+      "closeup": {
+        "panels": [
+          "slice 3 (flagged)",
+          "slice 31: normal sharpness, same kind of tissue"
+        ],
+        "size_px": 127,
+        "um": 79.8,
+        "windows": [
+          [
+            287.0,
+            1884.4
+          ],
+          [
+            311.0,
+            1999.6
+          ]
+        ],
+        "file": "thumbs/event_blur_1_3_close.png",
+        "edge_rel": 1.124,
+        "expected": 0.783
+      },
+      "overlap": {
+        "panels": [
+          "stack 1, slice 3 (flagged)",
+          "neighbouring stack 0, its slice 3: the same place"
+        ],
+        "size_px": 112,
+        "um": 70.3,
+        "centre_xy": [
+          456.0,
+          448.0
+        ],
+        "windows": [
+          [
+            284.0,
+            2146.0
+          ],
+          [
+            283.0,
+            2132.3
+          ]
+        ],
+        "file": "thumbs/event_blur_1_3_overlap.png",
+        "tile": 0,
+        "this": 0.776,
+        "neighbour": 0.776
+      }
+    },
+    {
+      "kind": "event",
+      "issue": [
+        "blur",
+        2,
+        150
+      ],
+      "file": "thumbs/event_blur_2_150.png",
+      "setup": 2,
+      "event_kind": "blur",
+      "panels": [
+        "slice 188 (flagged)",
+        "slice 211: normal sharpness, same kind of tissue, 23 slices away"
+      ],
+      "size_px": 255,
+      "corner_yx": [
+        257,
+        257
+      ],
+      "windows": [
+        [
+          300.0,
+          1851.0
+        ],
+        [
+          300.0,
+          1851.0
+        ]
+      ],
+      "side": {
+        "z0": 30,
+        "z1": 309,
+        "cols_per_slice": 1.5924,
+        "y": 448,
+        "window": [
+          295.9,
+          2118.1
+        ],
+        "file": "thumbs/event_blur_2_150_side.png"
+      },
+      "closeup": {
+        "panels": [
+          "slice 188 (flagged)",
+          "slice 211: normal sharpness, same kind of tissue"
+        ],
+        "size_px": 127,
+        "um": 79.8,
+        "windows": [
+          [
+            304.0,
+            1597.4
+          ],
+          [
+            303.0,
+            2294.1
+          ]
+        ],
+        "file": "thumbs/event_blur_2_150_close.png",
+        "edge_rel": 0.677,
+        "expected": 0.418
+      },
+      "overlap": {
+        "panels": [
+          "stack 2, slice 188 (flagged)",
+          "neighbouring stack 1, its slice 188: the same place"
+        ],
+        "size_px": 112,
+        "um": 70.3,
+        "centre_xy": [
+          856.0,
+          448.0
+        ],
+        "windows": [
+          [
+            293.4,
+            1683.4
+          ],
+          [
+            295.0,
+            1738.0
+          ]
+        ],
+        "file": "thumbs/event_blur_2_150_overlap.png",
+        "tile": 1,
+        "this": 0.186,
+        "neighbour": 0.182
+      }
+    },
+    {
+      "kind": "event",
+      "issue": [
+        "blur",
+        1,
+        150
+      ],
+      "file": "thumbs/event_blur_1_150.png",
+      "setup": 1,
+      "event_kind": "blur",
+      "panels": [
+        "slice 187 (flagged)",
+        "slice 210: normal sharpness, same kind of tissue, 23 slices away"
+      ],
+      "size_px": 255,
+      "corner_yx": [
+        257,
+        65
+      ],
+      "windows": [
+        [
+          296.0,
+          1923.0
+        ],
+        [
+          296.0,
+          1923.0
+        ]
+      ],
+      "side": {
+        "z0": 30,
+        "z1": 309,
+        "cols_per_slice": 1.5924,
+        "y": 448,
+        "window": [
+          300.8,
+          1995.4
+        ],
+        "file": "thumbs/event_blur_1_150_side.png"
+      },
+      "closeup": {
+        "panels": [
+          "slice 187 (flagged)",
+          "slice 210: normal sharpness, same kind of tissue"
+        ],
+        "size_px": 127,
+        "um": 79.8,
+        "windows": [
+          [
+            297.0,
+            1856.1
+          ],
+          [
+            301.0,
+            2029.8
+          ]
+        ],
+        "file": "thumbs/event_blur_1_150_close.png",
+        "edge_rel": 0.674,
+        "expected": 0.421
+      },
+      "overlap": {
+        "panels": [
+          "stack 1, slice 187 (flagged)",
+          "neighbouring stack 2, its slice 187: the same place"
+        ],
+        "size_px": 112,
+        "um": 70.3,
+        "centre_xy": [
+          856.0,
+          448.0
+        ],
+        "windows": [
+          [
+            297.0,
+            1757.8
+          ],
+          [
+            297.0,
+            1754.1
+          ]
+        ],
+        "file": "thumbs/event_blur_1_150_overlap.png",
+        "tile": 2,
+        "this": 0.179,
+        "neighbour": 0.181
+      }
+    }
+  ]
+}

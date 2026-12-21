@@ -46,6 +46,9 @@ replaced by an unrelated image, and one stack registered 3.8 µm off: a seam), a
 them in about five minutes, and writes `demo/report/report.html`. The report should
 list those five problems; it may add a single-slice flag judged not an error.
 
+The result is online: [the report](https://janeliascicomp.github.io/liconn-err/demo/simulated/report/report.html)
+and [the index page](https://janeliascicomp.github.io/liconn-err/demo/index.html) that lists analyses.
+
 ## Seeing the images in the report
 
 The report's lists, charts and pictures work anywhere. Its embedded Neuroglancer

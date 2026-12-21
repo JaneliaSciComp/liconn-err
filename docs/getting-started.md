@@ -16,7 +16,9 @@ uv run liconn-err demo demo/
 
 This simulates three small stacks with five known errors, analyzes them in
 about five minutes, and writes `demo/report/report.html`
-([CLI](reference/cli.md#liconn-err-demo)).
+([CLI](reference/cli.md#liconn-err-demo)). Its result is here:
+[the report](demo/simulated/report/report.html) and
+[the index page](demo/index.html).
 
 ## Analyze a dataset
 
