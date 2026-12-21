@@ -130,7 +130,7 @@ def test_analyze_cli_refuses_a_level_the_stacks_lack(analyzed, tmp_path):
     assert not (tmp_path / "o").exists()  # refused before anything is written
     args = ["analyze", str(xml), "--out", str(tmp_path / "o"), "--level", str(SYNTH_RUN.level)]
     res = CliRunner().invoke(app, [*args, "--z-start", "20", "--z-stop", "10"], env=env)
-    assert res.exit_code == 2 and "--z-stop" in res.output, res.output
+    assert res.exit_code == 2 and "--z-stop" in re.sub(r"\x1b\[[0-9;]*m", "", res.output), res.output
 
 
 def test_float_data_has_no_saturation_level():
