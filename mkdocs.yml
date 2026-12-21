@@ -1,0 +1,55 @@
+site_name: liconn-err
+site_description: Find problem slices in LICONN image stacks and check their cause.
+site_url: https://janeliascicomp.github.io/liconn-err/
+repo_url: https://github.com/JaneliaSciComp/liconn-err
+repo_name: liconn-err
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.expand
+    - content.code.copy
+    - content.action.edit
+  palette:
+    - scheme: default
+      primary: blue grey
+      toggle: { icon: material/brightness-7, name: dark mode }
+    - scheme: slate
+      primary: blue grey
+      toggle: { icon: material/brightness-4, name: light mode }
+
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - Running on a cluster: cluster.md
+  - Metrics: metrics.md
+  - Detection & attribution: detection.md
+  - Data & viewing: data.md
+  - Validation: validation.md
+  - Reference:
+      - CLI: reference/cli.md
+      - Python API: reference/python.md
+  - For developers: developer.md
+  - Roadmap: roadmap.md
+  - Contributing & doc policy: contributing.md
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc: { permalink: true }
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.details
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            show_source: false
+            docstring_style: google
+            members_order: source

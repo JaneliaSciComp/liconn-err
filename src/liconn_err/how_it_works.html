@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it's measured</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme: dark; --page: #0a0b0c; --surface-1: #111315; --surface-2: #1a1d20; --rule: #25282c;
+  --text: #ebe8e1; --text-2: #a8a59d; --muted: #77746d; --link: #f0b460; --line: #f3d29c; }
+:root[data-theme="light"] { color-scheme: light; --page: #f3f1ea; --surface-1: #fbfaf6; --surface-2: #e9e6dc;
+  --rule: #dcd8cc; --text: #17160f; --text-2: #4e4b43; --muted: #7c786e; --link: #8a4700; --line: #5a3300; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin: 0; background: var(--page); color: var(--text);
+  font: 15px/1.6 "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--link); text-decoration: none; } a:hover { text-decoration: underline; }
+code, .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.88em; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 24px 16px 64px; display: grid; grid-template-columns: 220px minmax(0, 1fr);
+  gap: 40px; }
+.top-bar { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;
+  border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+.brand { font: 600 13px "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0.12em; color: var(--link); }
+h1 { font-size: 20px; font-weight: 500; margin: 0; }
+.spacer { flex: 1; }
+.theme { font: 11px "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0.06em; text-transform: uppercase; background: none;
+  color: var(--text-2); border: 1px solid var(--rule); border-radius: 3px; padding: 4px 10px; cursor: pointer; }
+a.theme:hover { text-decoration: none; border-color: var(--link); }
+nav { position: sticky; top: 16px; align-self: start; font-size: 13px; max-height: calc(100vh - 32px); overflow-y: auto; }
+nav .h { font: 500 10px "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--muted); margin: 14px 0 4px; }
+nav a { display: block; color: var(--text-2); padding: 2px 0; }
+nav a:hover, nav a.here { color: var(--link); text-decoration: none; }
+main { min-width: 0; max-width: 820px; }
+.lead { font-size: 16px; color: var(--text); margin: 6px 0 12px; }
+.how-to { background: var(--surface-1); border: 1px solid var(--rule); border-radius: 6px; padding: 10px 16px; font-size: 13px;
+  color: var(--text-2); margin: 16px 0 8px; }
+.how-to ol { margin: 6px 0; padding-left: 20px; }
+section { border-top: 1px solid var(--rule); padding: 22px 0 8px; }
+h2 { font-size: 18px; font-weight: 600; margin: 0 0 6px; }
+h2 a.anchor { color: var(--muted); font-weight: 400; margin-left: 6px; opacity: 0; }
+h2:hover a.anchor { opacity: 1; }
+p.line { font-size: 17px; line-height: 1.5; color: var(--line); margin: 4px 0 10px; padding-left: 12px; border-left: 3px solid var(--link); }
+p.code { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+details.lvl { background: var(--surface-1); border: 1px solid var(--rule); border-radius: 6px; margin: 10px 0; padding: 0 16px; }
+details.lvl > summary { cursor: pointer; padding: 9px 0; font: 500 12px "IBM Plex Mono", ui-monospace, monospace;
+  letter-spacing: 0.04em; color: var(--text-2); list-style: none; }
+details.lvl > summary::-webkit-details-marker { display: none; }
+details.lvl > summary::before { content: "▸ "; color: var(--link); }
+details.lvl[open] > summary::before { content: "▾ "; }
+details.lvl[open] { padding-bottom: 6px; }
+details.math { background: var(--surface-2); }
+table { border-collapse: collapse; font-size: 13px; margin: 8px 0 12px; width: 100%; }
+th { text-align: left; font: 500 10px "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--muted); padding: 4px 10px 4px 0; border-bottom: 1px solid var(--rule); }
+td { padding: 5px 10px 5px 0; vertical-align: top; border-bottom: 1px solid var(--rule); }
+td:first-child { white-space: nowrap; }
+.quick td:first-child a { font-weight: 500; }
+ul, ol { padding-left: 22px; } li { margin: 3px 0; }
+.note { color: var(--text-2); font-size: 13px; }
+.where { font-size: 13px; color: var(--text-2); }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding: 2px 0;
+  scrollbar-width: thin; scrollbar-color: var(--rule) transparent; }
+/* Words with a meaning in the glossary: hover, focus or tap for it. */
+.t { text-decoration: underline dotted var(--muted); text-underline-offset: 3px; cursor: help; }
+.t:focus { outline: 1px solid var(--link); outline-offset: 1px; border-radius: 2px; }
+#tip { position: absolute; z-index: 10; max-width: 360px; background: var(--surface-2); border: 1px solid var(--rule);
+  border-radius: 6px; padding: 8px 12px; font-size: 13px; line-height: 1.45; color: var(--text);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35); }
+#tip[hidden] { display: none; }
+#tip b { display: block; margin-bottom: 2px; }
+#tip .see { display: block; margin-top: 6px; font-size: 12px; }
+dl.gloss { margin: 8px 0; }
+dl.gloss dt { font-weight: 600; margin-top: 12px; }
+dl.gloss dt code { font-weight: 500; }
+dl.gloss dd { margin: 2px 0 0 0; color: var(--text-2); }
+dl.gloss dd a.see { font-size: 12px; margin-left: 4px; }
+dl.gloss dt:target { color: var(--link); }
+@media (max-width: 900px) { .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; } nav { display: none; } }
+@media print { nav, .theme, #tip { display: none; } .wrap { display: block; } body { background: #fff; color: #000; } }
+</style>
+<script>try { const t = localStorage.getItem("liconn-err-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<script>window.MathJax = {tex: {inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]]}, chtml: {displayAlign: "left", displayIndent: "1em"}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body>
+<div class="wrap">
+<div class="top-bar"><span class="brand">LICONN-ERR</span><h1>how it's measured</h1>
+  <span class="spacer"></span><a class="theme" href="index.html">all analyses</a>
+  <button class="theme" id="all" type="button" title="Open or close every fold-out on the page">open all</button>
+  <button class="theme" id="theme" type="button">light</button></div>
+
+<nav aria-label="contents">
+  <div class="h">the idea</div>
+  <a href="#overview">In one paragraph</a>
+  <a href="#recipe">Compared with its own stack</a>
+  <a href="#tissue">What counts as tissue</a>
+  <a href="#fine-detail">Fine detail</a>
+  <div class="h">what is flagged</div>
+  <a href="#blur">Blur</a>
+  <a href="#directional-blur">Blur along one axis</a>
+  <a href="#shift">Sideways shift</a>
+  <a href="#sudden-change">Sudden change between slices</a>
+  <a href="#spacing">Spacing jump</a>
+  <a href="#brightness">Brightness jump</a>
+  <a href="#bad-slices">Bad slices</a>
+  <a href="#local">Local change and local motion</a>
+  <a href="#seams">Seams between stacks</a>
+  <div class="h">what the report says</div>
+  <a href="#problems">Problems and how far they spread</a>
+  <a href="#how-bad">How bad</a>
+  <a href="#cause">Cause check</a>
+  <div class="h">words</div>
+  <a href="#glossary">Glossary</a>
+</nav>
+
+<main>
+<section id="overview" style="border-top: 0; padding-top: 12px">
+<h2>In one paragraph<a class="anchor" href="#overview">#</a></h2>
+<p class="lead">Every <span class="t" data-t="slice">slice</span> of every <span class="t" data-t="stack">stack</span>
+is measured. Each measurement is compared with its normal: what the same stack usually measures at nearby depths. A
+slice is flagged when it is very unusual for its stack and the change is big enough to see. Flagged slices that belong
+together become one problem, rated by how bad it looks. For the worst problems, the full-resolution images are read
+again to find the cause: the microscope, the sample, or just how the tissue looks.</p>
+<div class="how-to">How to read this page:
+<ol><li>Each section starts with <b>one highlighted line</b> that says what it means, then a few plain sentences.</li>
+<li>Open <b>How it's computed</b> for the steps and the numbers, and <b>The math</b> for the formulas.</li>
+<li>Words with a <span class="t" data-t="dotted">dotted underline</span> show their meaning when you hover over them or tap
+them. All of them are in the <a href="#glossary">Glossary</a>.</li></ol>
+The thresholds and settings are filled in from the code's defaults whenever the index rewrites this page (this copy:
+{{written}}), so they are what the reports use. The other numbers are what was seen on the datasets. Every section has its
+own address, for example <code>how-it-works.html#blur</code>. Adding <code>?open</code>
+(<code>how-it-works.html?open#blur</code>) opens every fold-out.</div>
+
+<table class="quick">
+<tr><th>check</th><th>in one line</th><th>flagged when (defaults)</th></tr>
+<tr><td><a href="#blur">Blur</a></td><td>less fine detail than the stack's normal</td><td>score over {{threshold}}, and at least {{blur_min_loss}} of the fine detail gone</td></tr>
+<tr><td><a href="#directional-blur">Blur along one axis</a></td><td>fine detail weaker in one direction than usual</td><td>score over {{threshold}}, and the balance at least {{aniso_factor}}× off its usual</td></tr>
+<tr><td><a href="#shift">Sideways shift</a></td><td>the image jumped sideways from the slice before</td><td>score over {{threshold}}, more than {{jitter_um}} µm, and most of the tissue moved with it</td></tr>
+<tr><td><a href="#sudden-change">Sudden change</a></td><td>the slice stops matching the slice before</td><td>score over {{threshold}}, and more than {{disc_ratio}}× the usual mismatch</td></tr>
+<tr><td><a href="#spacing">Spacing jump</a></td><td>the distance to the slice before looks wrong</td><td>score over {{threshold}}, and more than {{step_min}} off the usual</td></tr>
+<tr><td><a href="#brightness">Brightness jump</a></td><td>the slice gets suddenly brighter or darker</td><td>score over {{threshold}}, and more than {{intensity_min}} change</td></tr>
+<tr><td><a href="#bad-slices">Bad slices</a></td><td>blank, repeated, mismatched or saturated</td><td>each by its own fixed test</td></tr>
+<tr><td><a href="#local">Local change / motion</a></td><td>one region stops matching, or moves on its own</td><td>{{local_min}} or more touching patches</td></tr>
+<tr><td><a href="#seams">Seam</a></td><td>two neighbouring stacks don't line up where they overlap</td><td>{{seam_um}} µm or {{seam_dz}} slices off</td></tr>
+</table>
+</section>
+
+<section id="recipe">
+<h2>Compared with its own stack<a class="anchor" href="#recipe">#</a></h2>
+<p class="line">Every check gives each slice one number and compares it with the normal for that stack at nearby
+depths.</p>
+<p>Images change a lot with depth and with the tissue, so there is no single "good" value for sharpness or brightness.
+Instead, each slice is compared with the slices around it in the same stack. The result is a score: how far the slice is
+from normal, in units of the stack's typical variation. A score over {{threshold}} means very unusual for that stack.</p>
+<p>A score alone is not enough. In a very steady stack even a tiny change scores high, so every check also needs a
+minimum size (for blur, at least {{blur_min_loss}} of the fine detail gone). The score decides what is flagged; the size
+decides <a href="#how-bad">how bad</a> it looks.</p>
+<details class="lvl"><summary>How it's computed</summary>
+<ol>
+<li><b>The normal</b> is the median of the measurement over the slices around this one, counting tissue slices only.
+There are two window sizes:
+<ul><li><b>short</b>, {{short_window}} slices, for changes that start suddenly;</li>
+<li><b>long</b>, {{long_window}} slices, for problems hundreds of slices thick. Inside such a problem, a short window
+sees only the problem and takes it as normal. The long window works as long as the problem fills less than half of it
+({{half_long}} slices).</li></ul></li>
+<li><b>The difference</b> is the measurement minus its normal.</li>
+<li><b>The typical variation</b> is 1.4826 × the median size of the differences over the whole stack. (For ordinary
+random noise, this equals the standard deviation, but it isn't thrown off by outliers.) It is recomputed up to three
+times, each time leaving out differences over 3.5 × the variation, so that a long problem can't inflate it and hide
+itself.</li>
+<li><b>The score</b> is the difference ÷ the typical variation.</li>
+<li>At the two ends of a stack, the short window is mirrored, so the first and last slices can still stand out.</li>
+</ol>
+<p class="note">Measurements that are ratios (like fine detail) are compared on a log scale, so that halving counts the
+same whether the value is high or low.</p>
+</details>
+<details class="lvl math"><summary>The math</summary>
+<p>For a measurement \(x_z\) at slice \(z\), with window \(w\) and the stack's tissue slices \(T\):</p>
+\[ b_z = \operatorname*{median}_{z' \in T,\ |z' - z| \le w/2} x_{z'}, \qquad r_z = x_z - b_z \]
+\[ \sigma = 1.4826 \cdot \operatorname*{median}_{z \in T} \bigl| r_z - \operatorname{median}(r) \bigr|
+  \quad \text{(recomputed up to three times over } |r_z - \operatorname{median}(r)| \le 3.5\,\sigma\text{)} \]
+\[ s_z = r_z / \sigma \]
+<p class="where">\(b_z\): the normal; \(r_z\): the difference; \(\sigma\): the typical variation; \(s_z\): the score.
+Consecutive flagged slices, with gaps of at most {{merge_gap}}, form one flagged range.</p>
+</details>
+<p class="code">Code: <code>detect.rolling_median</code>, <code>detect.robust_scale</code>, <code>detect.robust_z</code>,
+<code>detect.scores</code>; settings in <code>DetectConfig</code>.</p>
+</section>
+
+<section id="tissue">
+<h2>What counts as tissue<a class="anchor" href="#tissue">#</a></h2>
+<p class="line">Tissue = the patches of a slice that are bright enough and show real structure. A slice is checked only
+if at least {{min_tissue_cov}} of it is tissue.</p>
+<p>Only tissue is checked. Empty space, camera noise and the edges of the tissue would otherwise look like errors:
+noise looks like extra fine detail, and a tissue edge smeared in depth looks like blur. So each slice is cut into
+{{patch_um}} µm squares, called patches, and each patch is called tissue or not.</p>
+<details class="lvl"><summary>How it's computed</summary>
+<p>A slice of these stacks has 40 patches (5 × 8), each {{patch_um}} µm across ({{patch_px}} pixels at level 2). A patch
+is tissue when all three of these hold:</p>
+<ol>
+<li><b>Bright enough</b>: its mean brightness is at least the stack's tissue floor. The floor splits all the stack's patch
+brightnesses into an "empty" group and a "tissue" group (Otsu's method, on a log scale), if the two groups are at least
+{{floor_contrast}}× apart. In a stack that is tissue throughout, the floor is {{floor_rel}}× the median patch. Either
+way, it is never below {{dataset_floor_frac}}× the median floor of all the dataset's stacks, so a stack that is only
+background still gets a floor above that background.</li>
+<li><b>Not a hole</b>: it is at least {{min_rel_mean}}× as bright as the median patch of its slice. This leaves out the
+dark inside of blood vessels.</li>
+<li><b>Real structure</b>: its fine/coarse ratio (<code>hf</code>) is under {{tissue_max_hf}}. Noise spreads its
+power evenly over all sizes, so a patch of noise alone has a ratio of 5–30 however bright it is. Tissue is at about 1 or
+less. Blur only lowers the ratio, so blurred tissue still counts. (In Fly-B the empty background is as bright as the
+tissue floor, and before this test, 29% of its "tissue" patches were noise.)</li>
+</ol>
+<p>A slice is checked only when all of these hold:</p>
+<ul>
+<li>at least {{min_tissue_cov}} of its patches are tissue ({{cov_patches}} of 40). With only one or two, the measurements
+describe what those patches happen to show (two patches of aligned fibres look like blur along one axis), not how the
+slice was imaged;</li>
+<li>at least {{min_fg_frac}} of its pixels are brighter than the stack's brightness threshold;</li>
+<li>it is at least {{edge_margin}} slices from where the tissue ends. The light sheet smears a tissue surface in depth,
+which looks like blur;</li>
+<li>it isn't blank.</li>
+</ul>
+<p>A check that compares a slice with the one before it (the shift, the correlation, the spacing and the changes in one
+region) needs more: both slices need
+at least {{min_usable_cov}} of their patches to be tissue ({{usable_patches}} of 40). So does the slice itself for the check
+of fine detail along x against y (blur along one axis).
+A slice of mostly noise or empty space inside an otherwise good stack is skipped for those checks, and kept out
+of their normal, because there they would only measure the noise.</p>
+<p class="note">A patch's mean brightness is the same blurred or sharp, so blur can't make tissue "disappear" and hide
+itself. Not handled yet: a bright, smooth glow with no tissue in it (the last slices of some Fly-A stacks) still
+counts as tissue.</p>
+</details>
+<details class="lvl math"><summary>The math</summary>
+<p>For patch \(p\) of a slice, with mean brightness \(\bar I_p\) and fine/coarse ratio \(h_p\):</p>
+\[ \text{tissue}(p) \iff \bar I_p \ge F \ \wedge\ \bar I_p \ge {{min_rel_mean}} \cdot \operatorname*{median}_{p'} \bar I_{p'}
+  \ \wedge\ h_p < {{tissue_max_hf}} \]
+\[ F = \max\bigl(F_\text{stack},\ {{dataset_floor_frac}} \cdot \operatorname*{median}_\text{stacks} F_\text{stack}\bigr),
+  \qquad F_\text{stack} = \exp\bigl(\operatorname{Otsu}\{\log \bar I_p\}\bigr) \]
+<p class="where">\(F\): the tissue floor. \(F_\text{stack} = {{floor_rel}} \cdot \operatorname{median} \bar I_p\) instead,
+when the Otsu split's two groups are less than {{floor_contrast}}× apart. The slice's tissue coverage is the share of
+its patches with \(\bar I_p \ge F\) and \(h_p < {{tissue_max_hf}}\); it must be at least {{min_tissue_cov}}.</p>
+</details>
+<p class="code">Code: <code>qc.tissue_floor</code>, <code>qc.dataset_floor</code>, <code>qc.tissue_mask</code>,
+<code>qc.patch_summaries</code> (<code>tissue_cov</code>), <code>detect.tissue_mask</code> (the <code>valid</code> slices),
+<code>analyzer.TISSUE_MAX_HF</code>.</p>
+</section>
+
+<section id="fine-detail">
+<h2>Fine detail<a class="anchor" href="#fine-detail">#</a></h2>
+<p class="line">Fine detail = how much fine texture ({{period_high}} µm) a patch has, relative to its coarse structure
+({{period_low}} µm). Blur lowers it.</p>
+<p>Blur wipes out the finest structure first. Dividing the fine structure by the coarse structure of the same patch
+makes the number independent of how bright the patch is. A slice's fine detail is the median over its tissue patches, so
+a large object that covers a few patches, like a blood vessel, barely changes it. The reports say it as "fine detail 21%
+of normal": the slice's fine detail ÷ its stack's normal.</p>
+<details class="lvl"><summary>How it's computed</summary>
+<ol>
+<li>Each patch is split into waves of every size and direction (a Fourier transform, after subtracting its mean and
+tapering its edges: a Tukey window, α = {{window_alpha}}).</li>
+<li>The strength (power) of the waves is added up in three bands of size:
+<table><tr><th>band</th><th>cycles per µm</th><th>wave period</th></tr>
+<tr><td>coarse (low)</td><td>{{band_low}}</td><td>{{period_low}} µm (cell bodies)</td></tr>
+<tr><td>mid</td><td>{{band_mid}}</td><td>{{period_mid}} µm</td></tr>
+<tr><td>fine (high)</td><td>{{band_high}}</td><td>{{period_high}} µm</td></tr></table></li>
+<li>From these, three sharpness measures per patch. A slice's value of each is the median over its tissue patches:
+<table><tr><th>measure</th><th>what it is</th><th>lower means</th></tr>
+<tr><td><code>patch_hf</code></td><td>fine ÷ coarse power ("hf": high frequency). This is the slice's <b>fine detail</b>.</td><td>blurrier</td></tr>
+<tr><td><code>patch_mf</code></td><td>mid ÷ coarse power ("mf": mid frequency). It falls too as blur gets stronger.</td><td>blurrier</td></tr>
+<tr><td><code>patch_dcts</code></td><td>how spread out the patch's cosine-transform coefficients are: a sharpness measure used
+for light-sheet autofocus (DCTS, Royer et al. 2016). Blur gathers them at coarse sizes.</td><td>blurrier</td></tr></table></li>
+<li><b>Fine detail left</b> ("% of normal"): <code>patch_hf</code> at a slice ÷ its median over the stack's tissue slices
+within ±{{half_long}} slices, leaving out the flagged slices themselves.</li>
+</ol>
+<p class="note">The same ratios can be taken over the whole slice, but a blood vessel adds a lot of coarse structure and
+crosses neighbouring stacks at the same depth, so it looks like a blurry layer. That is why the median over patches is
+used.</p>
+</details>
+<details class="lvl math"><summary>The math</summary>
+<p>With \(\hat I_p(\mathbf k)\) the Fourier transform of patch \(p\) (mean removed, tapered) and \(f = |\mathbf k|\):</p>
+\[ P_p(B) = \sum_{\mathbf k:\ f \in B} \bigl|\hat I_p(\mathbf k)\bigr|^2, \qquad
+  h_p = \frac{P_p(\text{high})}{P_p(\text{low})}, \qquad m_p = \frac{P_p(\text{mid})}{P_p(\text{low})} \]
+\[ \texttt{patch_hf}_z = \operatorname*{median}_{p \in \text{tissue}} h_p, \qquad
+  D_z = \frac{\texttt{patch_hf}_z}{\operatorname*{median}_{z' \in T,\ |z'-z| \le {{half_long}},\ z' \notin \text{range}} \texttt{patch_hf}_{z'}} \]
+<p class="where">\(P_p(B)\): the power of patch \(p\) in band \(B\); \(h_p\), \(m_p\): its fine/coarse and mid/coarse
+ratios; \(D_z\): fine detail left (1 is normal; 0.21 reads "21% of normal").</p>
+</details>
+<p class="code">Code: <code>analyzer.patch_grid</code>, <code>qc.patch_summaries</code>, <code>detect.detail_rel</code>;
+bands in <code>analyzer.DEFAULT_BANDS_UM</code>.</p>
+</section>
+
+<section id="blur">
+<h2>Blur<a class="anchor" href="#blur">#</a></h2>
+<p class="line">Blur = a slice has clearly less fine detail than normal for its stack: at least {{blur_min_loss}} less.</p>
+<p>Three sharpness measures (<code>patch_hf</code>, <code>patch_mf</code> and <code>patch_dcts</code>, see
+<a href="#fine-detail">Fine detail</a>) are each compared with their normal, and the three scores are averaged into one
+blur score. Two blur scores run side by side. The short one ({{short_window}} slices) catches blur that starts suddenly.
+The long one ({{long_window}} slices) catches thick blurry layers, which the short one would take as normal.</p>
+<details class="lvl"><summary>How it's computed</summary>
+<ol>
+<li>Each of the three measures gets a score against its normal, over the short and over the long window. The scores are
+signed so that positive means blurrier. (<code>patch_hf</code> and <code>patch_mf</code> are compared on a log
+scale.)</li>
+<li>The blur score is the average of the three scores.</li>
+<li>A slice is flagged when its short blur score is over {{threshold}}, or its long blur score is over
+{{sustained_threshold}} for at least {{min_sustained}} slices in a row (gaps of up to {{merge_gap}} slices
+allowed).</li>
+<li>A flagged range is kept only if its worst slice has lost at least {{blur_min_loss}} of its fine detail (fine detail
+left {{blur_max_left}} or less). Without this, a very steady stack would flag dips too small to see.</li>
+</ol>
+<p class="note">Near where the tissue ends (within {{surface_slices}} slices), blur can come from the tissue surface
+itself: a tilted surface leaves slices partly empty. If the worst slice has less tissue than usual (under
+{{partial_coverage}}× the stack's usual tissue coverage), the problem is labelled "at the tissue surface", marked can't judge
+and listed last. If the slice is full of tissue, it is real loss of detail deep in the sample.</p>
+</details>
+<details class="lvl math"><summary>The math</summary>
+<p>With \(s^{w}_z(x)\) the score of measurement \(x\) at slice \(z\) over a window of \(w\) slices:</p>
+\[ B^{w}_z = -\tfrac13 \Bigl( s^{w}_z(\log \texttt{patch_hf}) + s^{w}_z(\log \texttt{patch_mf}) + s^{w}_z(\texttt{patch_dcts}) \Bigr) \]
+\[ \text{blur at } z \iff \bigl( B^{ {{short_window}} }_z > {{threshold}} \ \vee\ B^{ {{long_window}} } > {{sustained_threshold}}
+  \text{ on a run of} \ge {{min_sustained}} \text{ slices through } z \bigr) \ \wedge\ D_\text{worst} \le {{blur_max_left}} \]
+<p class="where">\(B\): the blur score (the minus sign makes positive mean blurrier, since blur lowers all three
+measures); \(D_\text{worst}\): fine detail left at the range's worst slice.</p>
+</details>
+<p class="code">Code: <code>detect.scores</code> (<code>blur_short</code>, <code>blur_long</code>,
+<code>is_blur</code>), <code>detect.BLUR_METRICS</code>, <code>DetectConfig.blur_min_loss</code>.</p>
+</section>
+
+<section id="directional-blur">
+<h2>Blur along one axis<a class="anchor" href="#directional-blur">#</a></h2>
+<p class="line">Blur along one axis = fine detail gets weaker in one direction (x or y) than in the other, more than
+is usual for the stack.</p>
+<p>Ordinary blur softens every direction alike. Movement during the exposure, or astigmatism, softens one direction
+more. That changes the balance between the fine detail running along x and along y.</p>
+<details class="lvl"><summary>How it's computed</summary>
+<ol>
+<li>For each tissue patch: the power of the finest structure ({{direction_periods}} µm) within 30° of the x direction ÷
+the same within 30° of the y direction (<code>patch_an</code>). The slice's value is the median over its tissue
+patches.</li>
+<li>A slice is flagged when this balance scores over {{threshold}} either way against its short normal (on a log scale),
+and is at least {{aniso_factor}}× off its long normal, either way.</li>
+<li>Slices flagged for blur are left out: strong blur leaves mostly noise in the fine sizes, which evens out the balance
+by itself.</li>
+</ol>
+</details>
+<details class="lvl math"><summary>The math</summary>
+\[ a_p = \frac{\sum_{\mathbf k:\ |\angle(\mathbf k, \hat x)| \le 30^\circ} |\hat I_p(\mathbf k)|^2}{\sum_{\mathbf k:\ |\angle(\mathbf k, \hat y)| \le 30^\circ} |\hat I_p(\mathbf k)|^2},
+  \qquad a_z = \operatorname*{median}_{p} a_p \]
+\[ \text{flag} \iff \bigl|s^{ {{short_window}} }_z(\log a)\bigr| > {{threshold}} \ \wedge\ \bigl|\log(a_z / b^{ {{long_window}} }_z)\bigr| \ge \log {{aniso_factor}} \]
+<p class="where">\(a\): the x/y balance; \(b^{ {{long_window}} }_z\): its long normal.</p>
+</details>
+<p class="code">Code: <code>analyzer.patch_grid</code> (<code>an</code>), <code>detect.scores</code>
+(<code>aniso_score</code>, <code>is_directional_blur</code>).</p>
+</section>
+
+<section id="shift">
+<h2>Sideways shift<a class="anchor" href="#shift">#</a></h2>
+<p class="line">Sideways shift = the image moved sideways compared with the slice before, more than the stack's slow
+drift, and the tissue moved with it.</p>
+<p>Two slices in a row show almost the same tissue, so one can be lined up on the other. The shift needed to line them
+up should change smoothly with depth. A sudden jump means the stage or the sample moved. In sparse tissue, one bright
+object can decide the whole image's shift while the tissue stays where it was, so the tissue is checked too: each
+tissue patch is lined up on its own.</p>
+<details class="lvl"><summary>How it's computed</summary>
+<ol>
+<li>The shift between a slice and the slice before is found by phase correlation, using structure up to
+{{phase_max_freq}} cycles/µm. It is measured to a fraction of a pixel.</li>
+<li>The jump is the distance between this shift and the median shift of the {{short_window}} slices around it.</li>
+<li>The score is the jump ÷ the stack's typical jump. A slice is flagged when the score is over {{threshold}} and the
+jump is more than {{jitter_um}} µm (half a pixel at level 2).</li>
+<li>Slices where blur, a brightness jump, or a blank or mismatched slice explains the change are not checked, nor is the
+slice after them: shifts measured on blurry or unrelated images are unreliable.</li>
+<li>Each tissue patch is lined up on the same patch of the slice before, after undoing the slice's shift. A patch still
+{{local_motion_um}} µm or more off (2 px at level 2), or too far off to measure (over {{pair_max_px}} px), did not move
+with the slice. A slice is flagged only when at most {{jitter_max_moving}} of its tissue patches did not.</li>
+</ol>
+<p class="note">The <a href="#cause">cause check</a> asks whether the whole image moved together (the stage: an imaging
+error) or only part of it (the sample moved).</p>
+</details>
+<details class="lvl math"><summary>The math</summary>
+\[ R(\mathbf k) = \frac{\hat I_z(\mathbf k)\, \hat I_{z-1}^*(\mathbf k)}{\bigl|\hat I_z(\mathbf k)\, \hat I_{z-1}^*(\mathbf k)\bigr|}
+  \quad (|\mathbf k| \le {{phase_max_freq}}\ \text{cycles/µm}), \qquad
+  \boldsymbol\Delta_z = \operatorname*{arg\,max}_{\mathbf x}\ \mathcal F^{-1}[R](\mathbf x) \]
+\[ e_z = \bigl\| \boldsymbol\Delta_z - \operatorname*{median}_{ {{short_window}} } \boldsymbol\Delta \bigr\|, \qquad
+  \text{flag} \iff e_z / \sigma_e > {{threshold}} \ \wedge\ e_z \cdot \text{pixel size} > {{jitter_um}}\ \text{µm}
+  \ \wedge\ m_z \le {{jitter_max_moving_frac}} \]
+<p class="where">\(\hat I_z\): the Fourier transform of slice \(z\); \(\boldsymbol\Delta_z\): its shift from the slice
+before; \(e_z\): the jump; \(\sigma_e\): the stack's typical jump; \(m_z\): the share of its tissue patches that did not
+move with it (<code>moving_frac</code>).</p>
+</details>
+<p class="code">Code: <code>spectral.phase_correlation</code>, <code>detect.scores</code> (<code>jitter_score</code>,
+<code>is_jitter</code>), <code>DetectConfig.jitter_min_um</code>, <code>DetectConfig.jitter_max_moving</code>,
+<code>analyzer.patch_pairs</code>, <code>qc.local_summaries</code> (<code>moving_frac</code>).</p>
+</section>
+
+<section id="sudden-change">
+<h2>Sudden change between slices<a class="anchor" href="#sudden-change">#</a></h2>
+<p class="line">Sudden change = a slice's structure stops matching the slice before, much more than usual.</p>
+<p>Two slices in a row, about 1 µm apart, share most of their structure. If the sample tears or moves, or slices are
+skipped, the match drops. The match is measured on mid-size structure ({{period_mid}} µm), after lining the slices up.
+A high match is not read as "good": two blurry slices match very well, because blur leaves only smooth structure.</p>
+<details class="lvl"><summary>How it's computed</summary>
+<ol>
+<li>The slice before is lined up on this one (its <a href="#shift">sideways shift</a> undone), and the two are
+correlated on mid-size structure (<code>ncc1_mid</code>).</li>
+<li>A slice is flagged when the drop scores over {{threshold}} against the short normal, and the mismatch
+(1 − correlation) is more than {{disc_ratio}}× its normal. Without the second test, a very steady stack would flag tiny
+dips.</li>
+<li>Slices where blur, a brightness jump, or a blank or mismatched slice explains the drop are not checked, nor is the
+slice after them.</li>
+</ol>
+</details>
+<details class="lvl math"><summary>The math</summary>
+\[ c_z = \frac{\sum_{\mathbf k \in \text{mid}} \operatorname{Re}\bigl(\hat I_z \hat I_{z-1}^{\prime *}\bigr)}
+  {\sqrt{\sum_{\mathbf k \in \text{mid}} |\hat I_z|^2 \ \sum_{\mathbf k \in \text{mid}} |\hat I'_{z-1}|^2}} \]
+\[ \text{flag} \iff -s^{ {{short_window}} }_z(c) > {{threshold}} \ \wedge\ \frac{1 - c_z}{1 - b^{ {{short_window}} }_z(c)} > {{disc_ratio}} \]
+<p class="where">\(c_z\): the mid-size correlation; \(\hat I'_{z-1}\): the slice before, shifted onto this one;
+\(b_z(c)\): the normal correlation.</p>
+</details>
+<p class="code">Code: <code>spectral.ring_correlation</code>, <code>spectral.band_ncc</code>, <code>detect.scores</code>
+(<code>discontinuity_score</code>, <code>decorrelation_ratio</code>).</p>
+</section>
+
+<section id="spacing">
+<h2>Spacing jump<a class="anchor" href="#spacing">#</a></h2>
+<p class="line">Spacing = how far apart two slices are, worked out from how different they look, using the tissue's
+own sideways texture as a ruler.</p>
+<p>Expanded tissue looks, on average, the same in every direction. So two slices a distance <i>d</i> apart differ about
+as much as one slice differs from itself shifted sideways by <i>d</i>, and that can be measured within one slice. A
+sudden change in this spacing means the stage stepped wrongly, or the sample moved.</p>
+<details class="lvl"><summary>How it's computed</summary>
+<ol>
+<li>The slice is correlated with the slice before, over structure of all sizes (after lining them up).</li>
+<li>From the slices' own waves (their power at each size), the correlation is worked out for one slice against itself
+shifted sideways by any distance. The spacing (<code>dz_um</code>) is the distance at which that correlation equals the
+measured one.</li>
+<li>A slice is flagged when the spacing scores over {{threshold}} either way against its short normal, and is more than
+{{step_min}} off its long normal. (A skipped plane doubles it.)</li>
+<li>Slices where blur, a brightness jump, or a blank or mismatched slice explains it are not checked, nor is the slice
+after them.</li>
+</ol>
+<p class="note">On real data the estimate reads low (about 0.55 µm for a 1 µm step in Mouse-A), because the light
+sheet's blur in depth makes neighbouring slices look closer. Changes along a stack are what count. It needs structure of
+all sizes: correlating one band of sizes only breaks the "same in every direction" link.</p>
+</details>
+<details class="lvl math"><summary>The math</summary>
+<p>With \(c_z\) the all-sizes correlation with the slice before and \(P(f)\) the slices' power at frequency \(f\), the
+correlation of a slice with itself shifted by \(d\) is (\(J_0\): a Bessel function):</p>
+\[ A(d) = \frac{\sum_f P(f)\, J_0(2\pi f d)}{\sum_f P(f)}, \qquad \widehat{dz}_z = d \ \text{ such that }\ A(d) = c_z \]
+\[ \text{flag} \iff \bigl|s^{ {{short_window}} }_z(\widehat{dz})\bigr| > {{threshold}} \ \wedge\
+  \Bigl|\frac{\widehat{dz}_z}{b^{ {{long_window}} }_z(\widehat{dz})} - 1\Bigr| > {{step_min_frac}} \]
+<p class="where">\(\widehat{dz}_z\): the spacing estimate; \(b^{ {{long_window}} }_z\): its long normal.</p>
+</details>
+<p class="code">Code: <code>spectral.lateral_distance_for_decorrelation</code>, <code>analyzer.SliceAnalyzer</code>
+(<code>dz_um</code>), <code>detect.scores</code> (<code>z_step_score</code>, <code>dz_rel</code>).</p>
+</section>
+
+<section id="brightness">
+<h2>Brightness jump<a class="anchor" href="#brightness">#</a></h2>
+<p class="line">Brightness jump = the slice's average brightness changes suddenly by more than {{intensity_min}}.</p>
+<p>A flickering laser or light, or a change in labelling, changes the whole slice's brightness from one slice to the
+next.</p>
+<details class="lvl"><summary>How it's computed</summary>
+<p>The slice's mean brightness is scored against its short normal. A slice is flagged when the score is over
+{{threshold}} either way and the mean is more than {{intensity_min}} off its normal.</p>
+</details>
+<details class="lvl math"><summary>The math</summary>
+\[ \text{flag} \iff \bigl|s^{ {{short_window}} }_z(\bar I)\bigr| > {{threshold}} \ \wedge\ \Bigl|\frac{\bar I_z}{b^{ {{short_window}} }_z(\bar I)} - 1\Bigr| > {{intensity_min_frac}} \]
+<p class="where">\(\bar I_z\): the slice's mean brightness.</p>
+</details>
+<p class="code">Code: <code>detect.scores</code> (<code>intensity_z</code>, <code>intensity_rel</code>).</p>
+</section>
+
+<section id="bad-slices">
+<h2>Bad slices<a class="anchor" href="#bad-slices">#</a></h2>
+<p class="line">Bad slices = a whole slice recorded wrongly: blank, a copy of the one before, matching neither neighbour,
+or saturated.</p>
+<p>These don't need a normal to compare with: each has a fixed test.</p>
+<details class="lvl"><summary>How it's computed</summary>
+<table><tr><th>shown as</th><th>test</th></tr>
+<tr><td>blank slice</td><td>more than half its pixels are 0, or it is completely flat</td></tr>
+<tr><td>repeated slice</td><td>its fine structure correlates with the slice before at over {{duplicate_ncc}}. Even
+the camera noise is the same, so it is a copy.</td></tr>
+<tr><td>mismatched slice</td><td>it correlates under {{unrelated_ncc}} with both the slice before and the slice after
+(normal neighbours correlate at about 0.9), and under {{unrelated_rel}}× the stack's usual neighbour correlation there
+(in dim, noisy parts, every pair of slices correlates weakly). A drop on one side only is a
+<a href="#sudden-change">sudden change</a> instead.</td></tr>
+<tr><td>saturation</td><td>more than {{saturation}} of its pixels are at the camera's maximum</td></tr>
+</table>
+<p class="note">A mismatched slice is also checked for having been saved mirrored: flipped back, does it match its
+neighbour? (See <a href="#cause">Cause check</a>.)</p>
+</details>
+<p class="code">Code: <code>detect.scores</code> (<code>dropped_frame</code>, <code>duplicate_frame</code>,
+<code>saturation</code>), <code>detect.unrelated_frames</code>.</p>
+</section>
+
+<section id="local">
+<h2>Local change and local motion<a class="anchor" href="#local">#</a></h2>
+<p class="line">Local change / motion = a group of touching patches stops matching the slice before, or moves on its own,
+while the rest of the image doesn't.</p>
+<p>The whole-slice checks average over the image, so they can miss one region that tears or drifts on its own (the gel
+creeping, a bubble passing). Here each patch is compared with the same patch of the slice before.</p>
+<details class="lvl"><summary>How it's computed</summary>
+<p>Each tissue patch is compared with the same patch of the slice before: how far it moved beyond the whole slice's
+shift, and how well it correlates on mid-size structure once both shifts are undone.</p>
+<ul>
+<li><b>Local change</b>: {{local_min}} or more touching patches whose mismatch (1 − correlation) is at least 3× their own
+normal (over {{local_window}} slices) and 3× the slice's median mismatch, whose correlation is under 0.5, and whose fine
+detail hasn't halved (that would be blur).</li>
+<li><b>Local motion</b>: {{local_min}} or more touching patches that moved at least {{local_motion_um}} µm beyond the
+whole slice's shift, and at least 4× their own normal.</li>
+</ul>
+</details>
+<p class="code">Code: <code>analyzer.patch_pairs</code>, <code>qc.local_summaries</code>, <code>detect.scores</code>.</p>
+</section>
+
+<section id="seams">
+<h2>Seams between stacks<a class="anchor" href="#seams">#</a></h2>
+<p class="line">Seam = two neighbouring stacks image the same tissue where they overlap, but it only lines up after
+moving one of them by {{seam_um}} µm or {{seam_dz}} slices or more.</p>
+<p>Where stacks overlap, the stitched volume should show one tissue. If the registration is off, or the sample moved or
+swelled between the two stacks' acquisitions, structures break or appear twice at the stack edge. This belongs to the
+pair, not to either stack's imaging, so it has its own command (<code>liconn-err seams</code>).</p>
+<details class="lvl"><summary>How it's computed</summary>
+<ol>
+<li>For each pair of stacks sharing an edge, every {{seam_every}} slices of the depth they share: take stack
+<i>a</i>'s overlap strip, and stack <i>b</i>'s view of the same place through the registration.</li>
+<li>Keep the fine structure of each (the image minus a copy of itself blurred by {{seam_detail_um}} µm), and find the best match
+(correlation) over sideways shifts of up to {{seam_max_um}} µm and depth offsets of up to {{seam_max_dz}} slices.</li>
+<li>Use a sample only where both strips are at least {{seam_min_tissue}} tissue and neither slice is blurry, bad or out of
+tissue: blur alone lowers the match.</li>
+<li>A sample is off when its best match needs a shift of {{seam_um}} µm or {{seam_dz}} slices and is at least
+{{seam_gain}} better than as registered, or when nothing matches {{seam_match}} within the search. Pairs are judged on
+running medians of {{seam_window}} samples; {{seam_samples}} or more off in a row make a seam.</li>
+</ol>
+</details>
+<p class="code">Code: <code>seams.measure</code>, <code>seams.seam_events</code>; settings in <code>SeamConfig</code>
+and <code>DetectConfig.seam_*</code>.</p>
+</section>
+
+<section id="problems">
+<h2>Problems and how far they spread<a class="anchor" href="#problems">#</a></h2>
+<p class="line">Problem = the flagged ranges that are one thing: the same kind at the same depth across stacks, or one
+stack's own.</p>
+<p>A flagged range is one stack's run of flagged slices. The registration places all stacks at one shared depth, so a
+problem seen in many stacks (a blurry layer of the sample, say) is counted once. How far it spreads hints at its cause:
+the same depth everywhere points to the sample, one stack alone points to its imaging.</p>
+<details class="lvl"><summary>How it's computed</summary>
+<p><b>How far it spreads</b>, for each flagged range: count the stacks that have tissue at that depth (±{{z_tolerance}}
+slices), and how many of them have the same kind flagged there.</p>
+<table><tr><th>spread</th><th>rule</th></tr>
+<tr><td>most stacks at this depth</td><td>{{min_tiles}} or more stacks have tissue at that depth, and at least {{sample_wide}} of them
+are affected</td></tr>
+<tr><td>a group of stacks</td><td>{{min_cluster}} or more affected stacks, connected through neighbours</td></tr>
+<tr><td>two neighbouring stacks</td><td>this stack and one affected neighbour</td></tr>
+<tr><td>one stack</td><td>only this stack</td></tr>
+<tr><td>undetermined</td><td>fewer than two stacks have tissue, or show the problem, at that depth</td></tr></table>
+<p><b>Problems</b>: flagged ranges of the same kind and the same spread whose depths overlap (within {{group_gap}}
+slices) are one problem. A stack's own (one-stack) ranges of one kind are one problem per stack. Bad slices at a
+stack's first or last slice, and blur at the tissue surface, are grouped by position instead.</p>
+</details>
+<p class="code">Code: <code>attribution.attribute</code>, <code>report.group_issues</code>; settings in
+<code>AttributionConfig</code>.</p>
+</section>
+
+<section id="how-bad">
+<h2>How bad<a class="anchor" href="#how-bad">#</a></h2>
+<p class="line">How bad = how visible the problem is (from its own measurement, not its score), and over how many
+slices.</p>
+<p>The score says how unusual a slice is for its stack, so it can't rank problems: a steady stack scores a small change
+high. Instead, each problem is rated by its size in its own terms (fine detail lost, µm shifted, and so on), on one scale
+where 0.2 is "visible up close" and 0.5 is "obvious".</p>
+<details class="lvl"><summary>How it's computed</summary>
+<table><tr><th>kind</th><th>measurement</th><th>visible up close</th><th>obvious</th></tr>
+{{effect_rows}}</table>
+<ul>
+<li><b>major</b>: obvious over at least {{major_slices}} stack-slices (slices added up over the problem's stacks), or a
+bad slice in the middle of a stack;</li>
+<li><b>minor</b>: visible up close; or obvious, but over fewer slices; or a bad slice only at each stack's first or last
+slice;</li>
+<li><b>faint</b>: barely visible.</li>
+</ul>
+<p>Those three say how visible a problem is. <b>Can't judge</b> is not a fourth level: the problem was measured at the
+tissue surface, or on a slice that is mostly empty or mostly haze (its worst flagged range: under 50% of the slice
+tissue, or structure in under 25% of it; not for bad slices and seams), where a measurement says little, so it is not
+rated and is listed after the rated ones.</p>
+<p>A problem the cause check calls <b>not an error</b> gets no rating and is listed last. Sudden changes have no size
+measure yet, and are rated minor.</p>
+</details>
+<details class="lvl math"><summary>The math</summary>
+\[ E = \min\Bigl(1,\ 0.5 \cdot \frac{m}{m_\text{obvious}}\Bigr), \qquad
+  \text{visible up close} \iff E \ge 0.2, \qquad \text{obvious} \iff E \ge 0.5 \]
+<p class="where">\(m\): the problem's worst measurement; \(m_\text{obvious}\): where its kind is obvious (the table);
+\(E\): its effect, 0 to 1.</p>
+</details>
+<p class="code">Code: <code>attribution.effect</code>, <code>attribution.OBVIOUS_AT</code>, <code>attribution.tier</code>.</p>
+</section>
+
+<section id="cause">
+<h2>Cause check<a class="anchor" href="#cause">#</a></h2>
+<p class="line">Cause = for the worst problems, the full-resolution images are read again to tell what is behind it:
+the microscope, the sample, or just how the tissue looks.</p>
+<p>A score says a slice is unusual, not why. Tissue can look unusual too: a vessel, a bundle of fibres or a dark region
+has less fine detail. Two ideas tell them apart. First, neighbouring stacks image the same tissue where they overlap, at
+another time and from another part of their field of view: a change caused by the tissue shows in both. Second, real
+blur widens every edge, even the sharpest ones, while tissue that just looks soft still has some sharp edges.</p>
+<details class="lvl"><summary>How it's computed (blur)</summary>
+<ol>
+<li><b>Same tissue, two stacks.</b> In each overlap with a neighbour, compare the fine detail around the flagged slice
+(±{{overlap_half}} slices) with the fine detail {{overlap_gap}} slices above and below, in this stack's strip and in the
+neighbour's view of it. If this stack's strip drops under {{soft_strip}} of its usual, it is soft. Under {{worse}}× the
+neighbour's: this stack's imaging. Within {{same_lo}}–{{same_hi}}× of the neighbour's: the same in both.</li>
+<li><b>Sharpest edges.</b> Take a full-resolution crop around the worst spot, {{edge_crop_um}} µm across. Its sharpest edges are
+the 99.5th percentile of its brightness gradient, divided by its range of brightness. Compare them with the same spot
+in a comparison slice: one of normal sharpness, with the same kind of tissue, at least {{reference_margin}} slices away.
+Blurring clean tissue shows how much real blur of the same strength dulls the sharpest edges:
+<table><tr><th>fine detail left</th>{{calib_head}}</tr><tr><td>sharpest edges</td>{{calib_row}}</tr></table>
+Edges no more than {{edge_blur_margin}} above that: real blur. Edges at least {{edge_tissue_margin}} above that (and at
+least 0.9× usual), or at least {{edges_intact}}× usual: the tissue.</li>
+</ol>
+<table><tr><th>cause</th><th>when (blur)</th></tr>
+<tr><td>imaging error</td><td>blurrier than the neighbouring stack on the same tissue, or even its sharpest edges are
+blurred</td></tr>
+<tr><td>neighbours have it too</td><td>the neighbouring stack is just as soft on the same tissue: the sample, the light
+path at that depth, or the tissue itself having less small structure there; not one stack's imaging</td></tr>
+<tr><td>not an error</td><td>the sharpest edges are intact: the tissue just looks softer</td></tr>
+<tr><td>inconclusive</td><td>the two checks disagree, or there was nothing like for like to compare with</td></tr></table>
+</details>
+<details class="lvl"><summary>How it's computed (other kinds)</summary>
+<ul>
+<li><b>Spacing jump</b>: the share of tissue patches that stopped matching (a mismatch 1.5× their own normal). At least
+{{field_wide}}: the whole image, as after a stage step (an imaging error). At most {{local_frac}}: one region (not an
+error). In between: whether the spacing also jumps at the stack's edges. Where the image's shift was not its tissue's
+(see <a href="#shift">sideways shift</a>), the patches were compared misaligned and all stop matching, so that share
+says nothing: inconclusive, unless the edges decide.</li>
+<li><b>Sideways shift</b>: the share of tissue patches that did not move with the image (the same share detection
+uses). At most {{local_frac}}: the whole image moved together, as the stage does (an imaging error). More: the sample
+moved.</li>
+<li><b>Mismatched slice</b>: with the coarse lighting removed, it is correlated with its neighbour as recorded and
+flipped three ways. If it matches flipped back as well as neighbours usually do, it was "saved mirrored".</li>
+<li><b>Repeated or blank slices</b>: always an imaging error (camera or software).</li>
+</ul>
+<p>Problems are checked in order of rank: every problem's worst range first, then up to {{events_per_issue}} per problem
+that spans several stacks, up to {{max_events}} ranges in all. A problem's cause is the most common one among its checked
+ranges.</p>
+</details>
+<p class="code">Code: <code>evidence.gather</code>, <code>evidence.overlap_test</code>, <code>evidence.edge_test</code>,
+<code>evidence.verdict</code>, <code>evidence.EDGE_CALIBRATION</code>; settings in <code>EvidenceConfig</code>.</p>
+</section>
+
+<section id="glossary">
+<h2>Glossary<a class="anchor" href="#glossary">#</a></h2>
+<p class="note">Hover over or tap an underlined word anywhere on the page to see its meaning here. Each entry has its own
+address, for example <code>how-it-works.html#g-normal</code>.</p>
+<dl class="gloss">
+<dt id="g-band" data-match="bands|band" data-see="#fine-detail">band</dt>
+<dd>A range of structure sizes: coarse {{period_low}} µm (cell bodies), mid {{period_mid}} µm, fine {{period_high}}
+µm.</dd>
+<dt id="g-cause" data-match="cause" data-see="#cause">cause</dt>
+<dd>What made a problem, from reading the full-resolution images again: imaging error, neighbours have it too, sample
+moved, not an error, or inconclusive.</dd>
+<dt id="g-comparison-slice" data-match="comparison slice" data-see="#cause">comparison slice</dt>
+<dd>For a blur problem: another slice of the same stack, with normal sharpness and the same kind of tissue, at least
+{{reference_margin}} slices away, to compare the blurry spot with.</dd>
+<dt id="g-correlation" data-match="correlation|correlates|correlated" data-see="#sudden-change">correlation</dt>
+<dd>How alike two images are, from −1 to 1: 1 means the same structure in the same places, 0 means unrelated.</dd>
+<dt id="g-dotted" data-match="-">dotted underline</dt>
+<dd>A word with a meaning in this glossary: hover over it or tap it to see it.</dd>
+<dt id="g-fine-detail" data-match="fine detail" data-see="#fine-detail">fine detail</dt>
+<dd>How much fine texture ({{period_high}} µm) a patch has, relative to its coarse structure ({{period_low}} µm): a
+slice's <code>patch_hf</code>. Blur lowers it.</dd>
+<dt id="g-fine-detail-left" data-match="fine detail left" data-see="#fine-detail">fine detail left</dt>
+<dd>A slice's fine detail ÷ its stack's normal fine detail nearby. 1 is normal; 0.21 reads "fine detail 21% of
+normal".</dd>
+<dt id="g-flagged" data-match="flagged" data-see="#recipe">flagged</dt>
+<dd>A slice is flagged by a check when its score passes the check's threshold and the change is big enough. Flagged is
+not yet "an error": see cause.</dd>
+<dt id="g-flagged-range" data-match="flagged ranges|flagged range" data-see="#recipe">flagged range</dt>
+<dd>One stack's run of flagged slices of one kind (gaps of up to {{merge_gap}} slices allowed), for example "stack 139,
+slices 241–389".</dd>
+<dt id="g-fourier" data-match="Fourier transform" data-see="#fine-detail">Fourier transform</dt>
+<dd>A way to split an image into waves of every size and direction. The power at a size (its waves' squared strength)
+says how much structure of that size the image has.</dd>
+<dt id="g-hf" data-match="-" data-see="#tissue"><code>hf</code></dt>
+<dd>One patch's fine/coarse ratio: the power of its fine structure ({{period_high}} µm) ÷ that of its coarse structure
+({{period_low}} µm). Noise alone gives 5–30, tissue about 1 or less, blurred tissue less still.</dd>
+<dt id="g-how-bad" data-match="how bad" data-see="#how-bad">how bad</dt>
+<dd>A problem's rating, major, minor or faint (or can't judge, where there is too little tissue to rate it): how visible it is (from its own measurement) and over how many
+slices.</dd>
+<dt id="g-level" data-match="level 2" data-see="#fine-detail">level 2</dt>
+<dd>The analysis reads a 4× smaller copy of the images (pyramid level 2: {{pixel_um}} µm pixels instead of 0.157 µm). Only
+the cause check reads full resolution.</dd>
+<dt id="g-log" data-match="log scale" data-see="#recipe">log scale</dt>
+<dd>Comparing logarithms means a change by a factor counts the same at any level: halving from 0.4 to 0.2 scores like
+halving from 0.2 to 0.1.</dd>
+<dt id="g-normal" data-match="normal|normals" data-see="#recipe">normal</dt>
+<dd>What a measurement usually is in this stack around this depth: its median over the nearby tissue slices of the same
+stack ({{short_window}} slices for the short normal, {{long_window}} for the long). Every check compares a slice with
+it.</dd>
+<dt id="g-overlap" data-match="overlap|overlaps" data-see="#seams">overlap</dt>
+<dd>The strip at a stack's edge that its neighbour images too: the same tissue, seen by two stacks at different
+times.</dd>
+<dt id="g-patch" data-match="patches|patch" data-see="#tissue">patch</dt>
+<dd>A square of a slice, {{patch_um}} µm across ({{patch_px}} × {{patch_px}} pixels at level 2). A slice of these stacks has 40 (5 ×
+8).</dd>
+<dt id="g-patch_an" data-match="-" data-see="#directional-blur"><code>patch_an</code></dt>
+<dd>The x/y balance of fine detail: in each tissue patch, the finest structure's power along x ÷ along y; the median over
+the slice's tissue patches.</dd>
+<dt id="g-patch_dcts" data-match="-" data-see="#fine-detail"><code>patch_dcts</code></dt>
+<dd>A sharpness measure used for light-sheet autofocus (DCTS, Royer et al. 2016): how spread out a patch's
+cosine-transform coefficients are. Blur gathers them at coarse sizes. The median over the slice's tissue patches; lower
+is blurrier.</dd>
+<dt id="g-patch_hf" data-match="-" data-see="#fine-detail"><code>patch_hf</code></dt>
+<dd>A slice's fine detail: in each tissue patch, the power of fine structure ({{period_high}} µm) ÷ the power of coarse
+structure ({{period_low}} µm), then the median over the slice's tissue patches. "hf": high frequency. Lower is
+blurrier.</dd>
+<dt id="g-patch_mf" data-match="-" data-see="#fine-detail"><code>patch_mf</code></dt>
+<dd>Like <code>patch_hf</code>, with mid-size structure ({{period_mid}} µm) ÷ coarse. "mf": mid frequency. It falls too as
+blur gets stronger. Lower is blurrier.</dd>
+<dt id="g-phase-correlation" data-match="phase correlation" data-see="#shift">phase correlation</dt>
+<dd>A way to find the shift between two images: compare their Fourier transforms, keeping only where things are (the
+phase) and not how bright they are. The result peaks at the shift.</dd>
+<dt id="g-problem" data-match="problems|problem" data-see="#problems">problem</dt>
+<dd>One row of the report: the flagged ranges that are one thing, like the same blurry layer seen in 28 stacks. Numbered
+P1, P2, … worst first.</dd>
+<dt id="g-registration" data-match="registration" data-see="#seams">registration</dt>
+<dd>Where each stack sits relative to the others (from BigStitcher). It places the stacks at one shared depth, and
+stitches them.</dd>
+<dt id="g-score" data-match="scores|score" data-see="#recipe">score</dt>
+<dd>How unusual a slice is for its stack: (its value − its normal) ÷ the stack's typical variation. Over {{threshold}} is
+very unusual. The reports call it "how unusual".</dd>
+<dt id="g-slice" data-match="-">slice</dt>
+<dd>One 2-D image of a stack, at one depth.</dd>
+<dt id="g-stack" data-match="-">stack</dt>
+<dd>One 3-D image: the microscope images one field of view at a time, slice after slice in depth. A dataset is many stacks
+side by side, stitched together.</dd>
+<dt id="g-stack-slices" data-match="stack-slices" data-see="#how-bad">stack-slices</dt>
+<dd>Slices added up over a problem's stacks: a problem 20 slices thick in 3 stacks covers 60 stack-slices.</dd>
+<dt id="g-tissue-coverage" data-match="tissue coverage" data-see="#tissue">tissue coverage</dt>
+<dd>The share of a slice's patches that are tissue. A slice is checked only at {{min_tissue_cov}} or more.</dd>
+<dt id="g-tissue-floor" data-match="tissue floor" data-see="#tissue">tissue floor</dt>
+<dd>The brightness a patch needs to count as tissue. It is set per stack, from the brightness of all its patches (empty
+versus tissue).</dd>
+<dt id="g-tissue-patch" data-match="tissue patches|tissue patch" data-see="#tissue">tissue patch</dt>
+<dd>A patch that counts as tissue: bright enough (at least the tissue floor), not a hole, and with real structure, not
+only noise.</dd>
+<dt id="g-typical-variation" data-match="typical variation" data-see="#recipe">typical variation</dt>
+<dd>How much a measurement usually differs from its normal in this stack: 1.4826 × the median difference. For ordinary
+random noise this equals the standard deviation, but outliers don't throw it off.</dd>
+</dl>
+</section>
+</main>
+</div>
+<div id="tip" role="tooltip" hidden></div>
+<script>
+const btn = document.getElementById("theme");
+const paint = () => { btn.textContent = document.documentElement.dataset.theme === "light" ? "dark" : "light"; };
+btn.addEventListener("click", () => {
+  const t = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem("liconn-err-theme", t); } catch (e) {}
+  paint();
+});
+paint();
+const folds = [...document.querySelectorAll("details.lvl")];
+const all = document.getElementById("all");
+const label = () => { all.textContent = folds.every(d => d.open) ? "close all" : "open all"; };
+all.addEventListener("click", () => { const open = !folds.every(d => d.open); folds.forEach(d => { d.open = open; }); label(); });
+folds.forEach(d => d.addEventListener("toggle", label));
+if (new URLSearchParams(location.search).has("open")) { folds.forEach(d => { d.open = true; }); label(); }
+addEventListener("beforeprint", () => folds.forEach(d => { d.open = true; }));
+// The contents follow the section in view.
+const links = new Map([...document.querySelectorAll("nav a")].map(a => [a.getAttribute("href").slice(1), a]));
+const seen = new IntersectionObserver(entries => {
+  for (const e of entries) if (e.isIntersecting) {
+    links.forEach(a => a.classList.remove("here"));
+    links.get(e.target.id)?.classList.add("here");
+  }
+}, {rootMargin: "0px 0px -70% 0px"});
+document.querySelectorAll("main section").forEach(s => seen.observe(s));
+
+// Glossary words: each code name (patch_hf, ...) wherever it is, and each word or phrase at its first use in a
+// section, gets a dotted underline and shows its glossary entry on hover, focus or tap. Text holding math (a
+// backslash) is left alone, so MathJax still finds it.
+const gloss = new Map();
+for (const dt of document.querySelectorAll("dl.gloss dt")) {
+  const key = dt.id.slice(2), see = dt.dataset.see;
+  const seeName = see ? document.querySelector(`${see} h2`)?.firstChild.textContent : "";
+  gloss.set(key, {name: dt.textContent, html: dt.nextElementSibling.innerHTML, see, seeName, match: dt.dataset.match || dt.textContent});
+}
+const mark = (el, key) => { el.classList.add("t"); el.dataset.t = key; el.tabIndex = 0; };
+for (const code of document.querySelectorAll("main code")) {
+  const key = code.textContent.trim();
+  if (gloss.has(key) && !code.closest("dl.gloss, p.code")) mark(code, key);
+}
+document.querySelectorAll(".t[data-t]").forEach(el => { el.tabIndex = 0; });
+const words = [...gloss].flatMap(([key, g]) => g.match === "-" ? [] : g.match.split("|").map(w => ({key, w})))
+  .sort((a, b) => b.w.length - a.w.length);
+const SKIP = "code, a, h1, h2, summary, th, dt, .t, .how-to, script, style, mjx-container, #glossary, nav";
+for (const sec of document.querySelectorAll("main section")) {
+  const done = new Set();
+  const walk = document.createTreeWalker(sec, NodeFilter.SHOW_TEXT, {acceptNode: n =>
+    n.parentElement.closest(SKIP) || n.nodeValue.includes("\\") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT});
+  const nodes = [];
+  while (walk.nextNode()) nodes.push(walk.currentNode);
+  for (let node of nodes) {
+    for (;;) {
+      let best = null;
+      for (const {key, w} of words) {
+        if (done.has(key)) continue;
+        const m = new RegExp(`(^|[^\\w-])(${w.replace(/[.*+?^${}()|[\]\\%]/g, "\\$&")})(?![\\w-])`, "i").exec(node.nodeValue);
+        if (m && (!best || m.index + m[1].length < best.at)) best = {key, at: m.index + m[1].length, len: m[2].length};
+      }
+      if (!best) break;
+      done.add(best.key);
+      const word = node.splitText(best.at), rest = word.splitText(best.len), span = document.createElement("span");
+      word.replaceWith(span);
+      span.append(word);
+      mark(span, best.key);
+      node = rest;
+    }
+  }
+}
+const tip = document.getElementById("tip");
+let hideTimer = 0, shownFor = null;
+const show = el => {
+  const g = gloss.get(el.dataset.t);
+  if (!g) return;
+  clearTimeout(hideTimer);
+  shownFor = el;
+  tip.innerHTML = `<b>${g.name}</b>${g.html}` + (g.see && !el.closest(g.see) ? `<a class="see" href="${g.see}">more: ${g.seeName}</a>` : "") +
+    `<a class="see" href="#g-${el.dataset.t}">in the glossary</a>`;
+  tip.hidden = false;
+  const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+  const left = Math.min(Math.max(r.left, 8), innerWidth - w - 8);
+  const below = r.bottom + 6 + h < innerHeight;
+  tip.style.left = `${left + scrollX}px`;
+  tip.style.top = `${(below ? r.bottom + 6 : r.top - h - 6) + scrollY}px`;
+};
+const hide = (now = false) => {
+  clearTimeout(hideTimer);
+  hideTimer = setTimeout(() => { tip.hidden = true; shownFor = null; }, now ? 0 : 250);
+};
+document.addEventListener("mouseover", ev => {
+  const el = ev.target.closest(".t");
+  if (el) show(el);
+  else if (ev.target.closest("#tip")) clearTimeout(hideTimer);
+});
+document.addEventListener("mouseout", ev => { if (ev.target.closest(".t, #tip")) hide(); });
+document.addEventListener("focusin", ev => { const el = ev.target.closest(".t"); if (el) show(el); });
+document.addEventListener("focusout", ev => { if (ev.target.closest(".t")) hide(); });
+document.addEventListener("click", ev => {
+  const el = ev.target.closest(".t");
+  if (el) { if (shownFor === el && !tip.hidden) hide(true); else show(el); }
+  else if (!ev.target.closest("#tip")) hide(true);
+});
+document.addEventListener("keydown", ev => { if (ev.key === "Escape") hide(true); });
+</script>
+</body></html>

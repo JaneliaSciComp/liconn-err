@@ -1,0 +1,45 @@
+/* "Ask Claude" (chat.js): a panel at the bottom right, over the page, with the key and model above the chat. It uses
+   the page's colours: --page, --surface-1, --rule, --axis, --link and --text-primary, -secondary and -muted. */
+.chat-panel { position: fixed; right: 16px; bottom: 16px; z-index: 950; box-sizing: border-box; display: flex; flex-direction: column;
+  width: min(440px, calc(100vw - 32px)); height: min(640px, calc(100vh - 32px)); background: var(--surface-1);
+  color: var(--text-primary); border: 1px solid var(--axis); border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  font-size: 13px; line-height: 1.45; overflow: hidden; min-width: 300px; min-height: 280px;
+  max-width: calc(100vw - 8px); max-height: calc(100vh - 8px); }
+/* The resize grip, over the chat's lower right corner: three diagonal lines. */
+.chat-grip { position: absolute; right: 0; bottom: 0; width: 16px; height: 16px; z-index: 3; cursor: nwse-resize; touch-action: none;
+  background: linear-gradient(135deg, transparent 0 55%, var(--axis) 55% 62%, transparent 62% 70%, var(--axis) 70% 77%,
+    transparent 77% 85%, var(--axis) 85% 92%, transparent 92%); }
+.chat-grip:hover { filter: brightness(1.6); }
+.chat-panel.minimized .chat-grip { display: none; }
+.chat-panel[hidden] { display: none; }
+.chat-panel.minimized { height: auto !important; min-height: 0; }
+.chat-panel.minimized .chat-setup, .chat-panel.minimized .chat-box { display: none; }
+.chat-panel.minimized .chat-head { border-bottom: none; }
+.chat-head { display: flex; align-items: baseline; gap: 10px; padding: 8px 10px 6px 12px; border-bottom: 1px solid var(--rule);
+  cursor: move; touch-action: none; user-select: none; }  /* drag it by here */
+.chat-head b { font-weight: 600; }
+.chat-status { flex: 1; color: var(--text-muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-min { background: none; border: none; color: var(--text-secondary); font-size: 16px; line-height: 1; cursor: pointer; padding: 0 4px; }
+.chat-min:hover { color: var(--text-primary); }
+.chat-new { font: 11px "IBM Plex Mono", ui-monospace, monospace; background: none; color: var(--text-secondary);
+  border: 1px solid var(--rule); border-radius: 3px; padding: 1px 7px; cursor: pointer; }
+.chat-new:hover { color: var(--text-primary); border-color: var(--axis); }
+.chat-close { background: none; border: none; color: var(--text-secondary); font-size: 18px; line-height: 1; cursor: pointer; padding: 0 4px; }
+.chat-close:hover { color: var(--text-primary); }
+.chat-setup { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 8px 10px; border-bottom: 1px solid var(--rule); }
+.chat-setup input { min-width: 0; font: 12px "IBM Plex Mono", ui-monospace, monospace; background: var(--page); color: var(--text-primary);
+  border: 1px solid var(--rule); border-radius: 3px; padding: 4px 6px; }
+.chat-key-form { display: flex; gap: 4px; min-width: 0; margin: 0; }
+.chat-key-form[hidden], .chat-key-in[hidden] { display: none; }
+.chat-key-form .chat-key { flex: 1; }
+.chat-setup .chat-user { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none; }
+.chat-use, .chat-key-in button { font: 11px "IBM Plex Mono", ui-monospace, monospace; background: none; color: var(--text-secondary);
+  border: 1px solid var(--rule); border-radius: 3px; padding: 1px 8px; cursor: pointer; }
+.chat-use:hover, .chat-key-in button:hover { color: var(--text-primary); border-color: var(--axis); }
+.chat-key-in { align-self: center; font-size: 12px; color: var(--text-muted); }
+.chat-note { grid-column: 1 / -1; font-size: 11.5px; color: var(--text-muted); }
+.chat-note a { color: var(--link); }
+.chat-box { flex: 1; min-height: 0; display: flex; }
+.chat-box deep-chat { flex: 1; }
+.chat-loading { margin: 12px; color: var(--text-muted); }
+@media (max-width: 520px) { .chat-setup { grid-template-columns: 1fr; } }
