@@ -23,6 +23,11 @@ the cause of the worst ones. The results are:
   to scroll through or view in 3D over the raw stacks
   ([Live error overlays](data.md#live-error-overlays)).
 
+![A report: stack map, filters and the first problem](img/demo-report.png)
+
+This is the report of a [simulated dataset](demo/simulated/report/report.html) with five known errors
+(`liconn-err demo`).
+
 ## What it looks for
 
 | problem | how it shows up |

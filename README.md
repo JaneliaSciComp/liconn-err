@@ -49,6 +49,18 @@ list those five problems; it may add a single-slice flag judged not an error.
 The result is online: [the report](https://janeliascicomp.github.io/liconn-err/demo/simulated/report/report.html)
 and [the index page](https://janeliascicomp.github.io/liconn-err/demo/index.html) that lists analyses.
 
+The report lists each problem with how bad it is, its cause and a picture:
+
+![The demo report: stack map, filters and the first problem](docs/img/demo-report.png)
+
+A seam, as registered and lined up, from the side and from above:
+
+![A seam between two stacks in the demo report](docs/img/demo-seam.png)
+
+The index page lists every analysis with its worst problems:
+
+![The index page for the demo](docs/img/demo-index.png)
+
 ## Seeing the images in the report
 
 The report's lists, charts and pictures work anywhere. Its embedded Neuroglancer
