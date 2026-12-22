@@ -823,7 +823,7 @@ function renderHeader() {
   document.getElementById("meta").innerHTML =
     `${how("level", `level ${DATA.level}`)}${a ? ` <span class="muted as-is">(xy ÷${a.xy_factor} · ${a.px_um.toFixed(2)} µm px)</span>` : ""} · <b>${DATA.tiles.length}</b> stacks · <b>${DATA.n_global}</b> slices deep · ` +
     `<b>${nI}</b> problem${nI === 1 ? "" : "s"}${single ? ` <span class="muted">(${single} in single stacks)</span>` : ""} · <b>${n}</b> flagged range${n === 1 ? "" : "s"} · <b>${f}</b> stack outlier${f === 1 ? "" : "s"}` +
-    (DATA.seams && DATA.seams.lined_up !== null ? ` · overlaps line up at <b>${Math.round(100 * DATA.seams.lined_up)}%</b> of ${DATA.seams.samples} samples` : "");
+    (DATA.seams && DATA.seams.lined_up !== null ? ` · overlaps line up at <b>${Math.round(100 * DATA.seams.lined_up)}%</b> of ${DATA.seams.samples} samples${DATA.seams.registration ? ` <span title="The seams are judged with this XML's registration. The viewer still places the stacks as the analyzed XML does.">(registration: ${esc(DATA.seams.registration)})</span>` : ""}` : "");
   document.getElementById("meta").title = DATA.dataset;
   document.getElementById("n-issues").textContent = nI;
   document.getElementById("n-findings").textContent = f;

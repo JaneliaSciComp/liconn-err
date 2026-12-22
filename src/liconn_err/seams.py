@@ -183,8 +183,9 @@ def sample(arr_a, arr_b, q: np.ndarray, rect: tuple, za: int, m: int, cfg: SeamC
 
 
 @lru_cache(maxsize=2)
+@lru_cache(maxsize=2)
 def _dataset(xml: str) -> Dataset:
-    return Dataset.from_xml(xml)
+    return Dataset.from_xml(xml)  # kept per worker: a split dataset's xml is tens of MB
 
 
 def _pair_worker(xml: str, a: int, b: int, level: int, cfg: SeamConfig, floor: float, threads: int) -> dict:
@@ -209,9 +210,17 @@ def _pair_worker(xml: str, a: int, b: int, level: int, cfg: SeamConfig, floor: f
 
 
 def neighbour_pairs(ds: Dataset, setups: list[int]) -> list[tuple[int, int]]:
-    """Each pair of overlapping stacks once, (lower id, higher id)."""
-    have = set(setups)
-    return sorted({(min(a, b), max(a, b)) for a in setups for b in ds.neighbors(a) if b in have})
+    """Each pair of stacks whose xy footprints overlap once, (lower id, higher id). In a split dataset, pairs of
+    blocks cut from different stacks: blocks of one stack share its images, so they say nothing about a seam."""
+    ids = np.array(sorted(setups))
+    box = np.array([ds.tiles[s].world_bbox_xy for s in ids])
+    parent = np.array([ds.tiles[s].parent for s in ids])
+    pairs = []
+    for i in range(len(ids) - 1):
+        j = np.arange(i + 1, len(ids))
+        hit = (box[j, 0] < box[i, 2]) & (box[i, 0] < box[j, 2]) & (box[j, 1] < box[i, 3]) & (box[i, 1] < box[j, 3])
+        pairs += [(int(ids[i]), int(ids[k])) for k in j[hit & (parent[j] != parent[i])]]
+    return pairs
 
 
 def measure(
@@ -221,19 +230,30 @@ def measure(
     threads: int | None = None,
     overwrite: bool = False,
     log: Callable[[str], None] = print,
+    xml: str | Path | None = None,
 ) -> dict:
     """Sample every pair of neighbouring stacks of the analysis in `out` and write `out`/seams.json. Pairs already
-    measured with the same settings are kept unless `overwrite`."""
+    measured with the same settings are kept unless `overwrite`.
+
+    With `xml`, the registration is read from that XML of the same images instead (another stitching of them, or
+    their split dataset, whose blocks are sampled where they come from the analyzed stacks) and the result goes to
+    `out`/seams.<xml name>.json: the `seams` command compares the two."""
     from .qc import dataset_floor  # qc imports report-level modules; keep this module light to import
 
     out = Path(out)
     cfg = cfg or SeamConfig()
     run = json.loads((out / "run.json").read_text())
-    ds = Dataset.from_xml(run["xml"])
     level, setups = run["run"]["level"], run["setups"]
     floor = dataset_floor(out, setups) or 0.0
-    key = {"xml": run["xml"], "level": level, "config": asdict(cfg), "floor": floor}
     path = out / SEAMS
+    if xml is not None:
+        xml = str(Path(xml).resolve())
+        path = out / f"seams.{Path(xml).stem}.json"
+        run = {**run, "xml": xml}
+    ds = _dataset(run["xml"])
+    if xml is not None:
+        setups = [s for s, t in ds.tiles.items() if t.parent in set(setups)]
+    key = {"xml": run["xml"], "level": level, "config": asdict(cfg), "floor": floor}
     old = json.loads(path.read_text()) if path.exists() and not overwrite else {}
     done = {(p["a"], p["b"]): p for p in old.get("pairs", [])} if {k: old.get(k) for k in key} == key else {}
     pairs = neighbour_pairs(ds, setups)
@@ -242,7 +262,7 @@ def measure(
     result = {**key, "columns": list(COLUMNS), "pairs": [done[p] for p in pairs if p in done]}
 
     def save() -> None:
-        tmp = path.with_name(f".{SEAMS}.tmp")
+        tmp = path.with_name(f".{path.name}.tmp")
         tmp.write_text(json.dumps(result))
         tmp.replace(path)
 
@@ -261,9 +281,49 @@ def measure(
     return result
 
 
+USE = "seams.use.json"
+"""Names the XML whose registration the report's seams come from, when it is not the analyzed one (`adopt`)."""
+
+
+def adopt(out: str | Path, xml: str | Path | None) -> None:
+    """Have the report take its seams from the check of `xml` (`measure(out, xml=xml)`); None goes back to the
+    analyzed XML's."""
+    path = Path(out) / USE
+    if xml is None:
+        path.unlink(missing_ok=True)
+    else:
+        path.write_text(json.dumps({"xml": str(Path(xml).resolve())}))
+
+
+def registration_dataset(out: str | Path) -> Dataset | None:
+    """The dataset of the adopted XML, whose tiles the adopted seams' `blocks` name; None when none is adopted."""
+    path = Path(out) / USE
+    return _dataset(json.loads(path.read_text())["xml"]) if path.exists() else None
+
+
 def load(out: str | Path) -> dict | None:
-    path = Path(out) / SEAMS
-    return json.loads(path.read_text()) if path.exists() else None
+    """The seam samples the report uses: `seams.json`, or those of the adopted XML put in the analyzed stacks'
+    terms: each pair of blocks as a pair of the stacks they are cut from, its slices numbered in those stacks
+    (`blocks` and `z0` keep the blocks and where they start, for the picture)."""
+    out = Path(out)
+    ds = registration_dataset(out)
+    if ds is None:
+        path = out / SEAMS
+        return json.loads(path.read_text()) if path.exists() else None
+    path = out / f"seams.{ds.xml_path.stem}.json"
+    return in_stack_terms(json.loads(path.read_text()), ds) if path.exists() else None
+
+
+def in_stack_terms(seams: dict, ds: Dataset) -> dict:
+    """The samples of another XML's check (`measure(out, xml=...)`, `ds` its dataset) in the analyzed stacks' terms."""
+    iza, izb = seams["columns"].index("za"), seams["columns"].index("zb")
+    pairs = []
+    for p in seams["pairs"]:
+        ta, tb = ds.tiles[p["a"]], ds.tiles[p["b"]]
+        z0 = [int(round(t.crop_min_xyz[2] / ds.downsampling(t.setup, seams["level"])[0])) for t in (ta, tb)]
+        rows = [[*r[:iza], r[iza] + z0[0], *r[iza + 1 : izb], r[izb] + z0[1], *r[izb + 1 :]] for r in p["samples"]]
+        pairs.append({**p, "a": ta.parent, "b": tb.parent, "samples": rows, "blocks": [p["a"], p["b"]], "z0": z0})
+    return {**seams, "pairs": pairs, "registration": ds.xml_path.name}
 
 
 # ---- Seams as flagged ranges ----------------------------------------------------------------------------------
@@ -303,6 +363,19 @@ def usable_rows(seams: dict, p: dict, scores: dict, metrics_z: dict, min_tissue:
             and _usable(scores[a], metrics_z[a], r["za"]) and _usable(scores[b], metrics_z[b], r["zb"])]  # fmt: skip
 
 
+def saved_scores(out: str | Path, setups: list[int]) -> tuple[dict, dict]:
+    """Each stack's usable-slice masks as the last report saved them (scores/tile_<id>.csv), and its slice numbers:
+    what `summary` needs, without running detection again. Stacks with no saved scores are left out."""
+    scores, zs = {}, {}
+    for s in setups:
+        path = Path(out) / "scores" / f"tile_{s}.csv"
+        if path.exists():
+            tab = np.genfromtxt(path, delimiter=",", names=True)
+            scores[s] = {k: tab[k] > 0 for k in tab.dtype.names if k == "valid" or k.startswith("is_")}
+            zs[s] = tab["z"].astype(int)
+    return scores, zs
+
+
 def smoothed(rows: list[dict], window: int) -> list[dict]:
     """Each sample with its offsets and matches replaced by their medians over `window` consecutive samples around
     it (fewer at the ends): a steady offset stays, one sample's noise goes."""
@@ -325,6 +398,7 @@ def summary(seams: dict, scores: dict, metrics_z: dict, z_um: float, cfg: Detect
     return {
         "pairs": sum(1 for p in seams["pairs"] if p["samples"]), "samples": len(rows),
         "lined_up": round(ok / len(rows), 3) if rows else None, "every": seams["config"]["every"],
+        **({"registration": seams["registration"]} if "registration" in seams else {}),
     }  # fmt: skip
 
 
@@ -367,6 +441,7 @@ def seam_events(
                 "r_registered": round(float(np.median([r["r_registered"] for r in run])), 3),
                 "r_best": round(float(np.median([r["r_best"] for r in run])), 3),
                 "misfit_um": round(float(np.median(fits)), 2), "worst_sample": worst,
+                **({"blocks": p["blocks"], "z0": p["z0"]} if "blocks" in p else {}),
             }  # fmt: skip
             events.append(Event("seam", a, z_start, z_stop, int(worst["za"]), round(max(fits), 2), detail))
     return events
@@ -407,10 +482,11 @@ def seam_picture(ds: Dataset, e: dict, level: int, path: Path, cfg: SeamConfig |
     from .preview import GAP, GAP_VALUE, _to_uint8, window, write_png
 
     d = e["detail"]
-    a, b = d["pair"]
+    name_a, name_b = d["pair"]
+    a, b = d.get("blocks", d["pair"])  # with an adopted split XML: the blocks, in `ds` (registration_dataset)
     w = d["worst_sample"]
     y0, y1, x0, x1 = d["rect"]
-    za = int(w["za"])
+    za = int(w["za"]) - d.get("z0", (0, 0))[0]
     px_um, z_um = ds.pixel_size_um(a, level)
     q = pair_map(ds, a, b, level)
     arr_a, arr_b = ds.open(a, level), ds.open(b, level)
@@ -453,7 +529,7 @@ def seam_picture(ds: Dataset, e: dict, level: int, path: Path, cfg: SeamConfig |
     top_a = _sample_at(arr_a, zz, yy, xx)
 
     shifts = [(0.0, 0.0, 0.0)]
-    labels = [f"as registered: stack {a} | stack {b}"]
+    labels = [f"as registered: stack {name_a} | stack {name_b}"]
     if not d["unmatched"] and w["r_best"] >= DetectConfig().seam_min_match and not w["at_limit"]:
         dz = float(w["dz"])
         shifts.append((w["dy_um"] / px_um, w["dx_um"] / px_um, dz))
@@ -462,7 +538,7 @@ def seam_picture(ds: Dataset, e: dict, level: int, path: Path, cfg: SeamConfig |
             if dz
             else ""
         )
-        labels.append(f"lined up: stack {b} moved {np.hypot(w['dy_um'], w['dx_um']):.1f} µm{xy_text(w)}{depth}")
+        labels.append(f"lined up: stack {name_b} moved {np.hypot(w['dy_um'], w['dx_um']):.1f} µm{xy_text(w)}{depth}")
     cols = [(cut_b(*sh), b_at(zz, yy, xx, *sh)) for sh in shifts]
     # Each stack at its own contrast, from the same tissue (the overlap from above, in each column's view).
     lim_a = window(top_a)

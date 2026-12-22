@@ -17,6 +17,13 @@ is the `ViewSetup` id, `setup`):
     - `bdv.n5`: `dataset.n5/setup<id>/timepoint<t>/s<level>`, stored in xyz
       order and transposed to (z, y, x) on read.
 
+A split dataset (BigStitcher's `dataset.split.xml`, loader
+`split.viewerimgloader`) cuts every stack into overlapping blocks, each with
+its own registration. It reads as its blocks (`Tile.source` is the stack a
+block is cut from). `liconn-err seams DIR --xml dataset.split.xml` checks its
+alignment against an analysis of the stacks; analyzing the blocks themselves
+as stacks is not supported by the report.
+
 A stack's world position is the composition of its registration affines
 (outermost transform listed first). Its z offset, divided by the calibration
 z-scale, gives its position on the shared depth axis used for attribution

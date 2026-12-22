@@ -81,7 +81,7 @@ from .qc import (
 )
 from .run import load_patches, meta_path, metrics_path, patches_path, save_metrics
 from .seams import load as load_seams
-from .seams import seam_events, seam_picture
+from .seams import registration_dataset, seam_events, seam_picture
 from .seams import summary as seam_summary
 
 MAX_LINK_TILES = 9
@@ -726,7 +726,7 @@ def event_pictures(rep: dict, out: Path, log: Callable[[str], None] = lambda _: 
             continue
         try:
             s = e["setup"]
-            info = seam_picture(rep["ds"], e, result["level"], out / PICTURES / name) if e["kind"] == "seam" else event_picture(
+            info = seam_picture(registration_dataset(out) or rep["ds"], e, result["level"], out / PICTURES / name) if e["kind"] == "seam" else event_picture(
                 rep["ds"], e, result["level"], out / PICTURES / name, rep["scores"][s]["valid"],
                 int(rep["metrics"][s]["z"][0]), mirrored(e.get("evidence", {}).get("checks") or {}, EvidenceConfig()),
                 reference_for(rep, e) if e["kind"] == "blur" else None,
@@ -1297,7 +1297,8 @@ def assistant_about(result: dict, issues: list[dict]) -> str:
     """What a report is, in one paragraph: its dataset and what was found (its notes for assistants, Ask Claude)."""
     sm = result.get("seams") or {}
     seams = (
-        f" Overlaps between stacks line up at {100 * sm['lined_up']:.0f}% of {sm['samples']} samples."
+        f" Overlaps between stacks line up at {100 * sm['lined_up']:.0f}% of {sm['samples']} samples"
+        f"{' (registration: ' + sm['registration'] + ')' if sm.get('registration') else ''}."
         if sm.get("lined_up") is not None
         else ""
     )
