@@ -1,0 +1,2051 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Find problem slices in LICONN image stacks and check their cause.">
+      
+      
+      
+        <link rel="canonical" href="https://janeliascicomp.github.io/liconn-err/detection/">
+      
+      
+        <link rel="prev" href="../metrics/">
+      
+      
+        <link rel="next" href="../data/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Detection & attribution - liconn-err</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#detection-and-attribution" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="liconn-err" class="md-header__button md-logo" aria-label="liconn-err" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            liconn-err
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Detection & attribution
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="indigo"  aria-label="dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="indigo"  aria-label="light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/JaneliaSciComp/liconn-err" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    liconn-err
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="liconn-err" class="md-nav__button md-logo" aria-label="liconn-err" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    liconn-err
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/JaneliaSciComp/liconn-err" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    liconn-err
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cluster/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running on a cluster
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Detection & attribution
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Detection & attribution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#scores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scores
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#flagged-ranges-and-their-kinds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flagged ranges and their kinds
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#attribution-how-far-a-flagged-range-spreads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attribution: how far a flagged range spreads
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Attribution: how far a flagged range spreads">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#usual-causes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Usual causes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#one-sided-blur-across-the-field" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One-sided blur across the field
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cause-check-imaging-error-sample-or-tissue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cause check: imaging error, sample or tissue
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Cause check: imaging error, sample or tissue">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#comparison-slice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparison slice
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#side-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Side view
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problems
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Problems">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ranking-how-bad-it-looks-not-how-high-it-scores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ranking: how bad it looks, not how high it scores
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stack-outliers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stack outliers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#seams-between-stacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seams between stacks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trends-what-no-single-slice-shows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trends: what no single slice shows
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data & viewing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    For developers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing & doc policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#scores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scores
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#flagged-ranges-and-their-kinds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flagged ranges and their kinds
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#attribution-how-far-a-flagged-range-spreads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attribution: how far a flagged range spreads
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Attribution: how far a flagged range spreads">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#usual-causes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Usual causes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#one-sided-blur-across-the-field" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One-sided blur across the field
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cause-check-imaging-error-sample-or-tissue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cause check: imaging error, sample or tissue
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Cause check: imaging error, sample or tissue">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#comparison-slice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparison slice
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#side-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Side view
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problems
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Problems">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ranking-how-bad-it-looks-not-how-high-it-scores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ranking: how bad it looks, not how high it scores
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stack-outliers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stack outliers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#seams-between-stacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seams between stacks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trends-what-no-single-slice-shows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trends: what no single slice shows
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/JaneliaSciComp/liconn-err/edit/main/docs/detection.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="detection-and-attribution">Detection and attribution<a class="headerlink" href="#detection-and-attribution" title="Permanent link">&para;</a></h1>
+<p>Finding an error has two steps, and the report keeps their words apart:</p>
+<ol>
+<li><strong>Flagging.</strong> Every slice of every stack is measured. A slice is <em>flagged</em> when
+   it is unusual for its own stack. The unit is a <strong>flagged range</strong>: one stack's
+   consecutive flagged slices of one kind.</li>
+<li><strong>Cause check.</strong> For a problem's worst flagged ranges, the full-resolution
+   images are read again. Its result is the problem's <strong>cause</strong>.</li>
+</ol>
+<p>A <strong>problem</strong> is one row of the report: the flagged ranges that belong together.</p>
+<h2 id="scores">Scores<a class="headerlink" href="#scores" title="Permanent link">&para;</a></h2>
+<p>Each metric series is compared, per stack, with a robust rolling baseline
+(median filter). The residual is divided by a MAD-based sigma, which is
+iteratively clipped so that a long anomalous run does not inflate it. There are
+two baselines:</p>
+<ul>
+<li><strong>short</strong> (<code>short_window</code>, default 31 slices): sudden changes such as jitter
+  spikes, single bad slices, or the onset of a stripe;</li>
+<li><strong>long</strong> (<code>long_window</code>, default 801 slices): sustained deficits such as a
+  blurry stripe hundreds of slices thick. It only works while the stripe covers
+  less than half the window.</li>
+</ul>
+<p>The <strong>blur score</strong> is the mean of the oriented z-scores of the patch metrics
+<code>patch_hf</code>, <code>patch_mf</code> and <code>patch_dcts</code>, where positive means blurrier. The
+whole-slice ratios mistake vessels for blur; see
+<a href="../metrics/#whole-slice-vs-patch-sharpness">Metrics</a>. Power ratios are scored
+in log space, because blur and content change them multiplicatively.</p>
+<p>Only <strong>tissue slices</strong> are scored: the score column <code>valid</code>
+(<code>detect.tissue_mask</code>). A slice is out of tissue when too little of it is
+tissue, by either of two measures: <code>fg_frac</code> (pixels above the stack's Otsu
+threshold) under <code>min_fg_frac</code> (5%), or <code>tissue_cov</code> (patches with structure
+above the stack's tissue floor; <a href="../metrics/#tissue-patches">Tissue patches</a>)
+under <code>min_tissue_cov</code> (10%). The <code>edge_margin</code> (40) slices
+next to an out-of-tissue slice, and blank slices (<code>std</code> = 0), are left out
+too. At a tissue surface the axial PSF smears the edge, which looks like
+blur. Both floors are absolute: blur lowers contrast and therefore <code>fg_frac</code>,
+so a rule relative to neighbouring slices would mask the stripes themselves.
+<code>tissue_cov</code> does not move with blur at all, since a patch's mean stays the
+same.</p>
+<p>Measures <strong>between two slices</strong> (the shift, the mid-band correlation with the
+slice before, the spacing, and the local changes) need more: both slices need
+at least <code>min_usable_cov</code> (50%: 20 of the 40 patches) tissue, and so does the
+slice for the x/y balance of fine detail (blur along one axis). A slice that is
+mostly noise or empty space inside an otherwise good stack is still scored for
+blur and for what one slice can show otherwise, but a shift, a correlation or
+a spacing taken between it and a neighbour measures the noise, so it is skipped
+for those, and its values stay out of their baselines. Without <code>tissue_cov</code> (no
+patch grids) the rule does not apply.</p>
+<h2 id="flagged-ranges-and-their-kinds">Flagged ranges and their kinds<a class="headerlink" href="#flagged-ranges-and-their-kinds" title="Permanent link">&para;</a></h2>
+<p>A <strong>flagged range</strong> is one stack's consecutive flagged slices of one kind, for
+example "stack 139, slices 241–389". <code>events.json</code> stores them under <code>events</code>,
+with the kind's key below. The report shows each kind by a plainer name
+(<code>attribution.KIND_NAME</code>); a kind without one is shown with spaces.</p>
+<table>
+<thead>
+<tr>
+<th>kind</th>
+<th>shown as</th>
+<th>rule (defaults)</th>
+<th>detail fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dropped_frame</code></td>
+<td>blank slice</td>
+<td><code>zero_frac</code> &gt; 0.5 or <code>std</code> = 0</td>
+<td></td>
+</tr>
+<tr>
+<td><code>duplicate_frame</code></td>
+<td>repeated slice</td>
+<td><code>ncc1_high</code> &gt; 0.98: the noise is identical, so the slice is a repeat of the one before</td>
+<td></td>
+</tr>
+<tr>
+<td><code>saturation</code></td>
+<td>saturation</td>
+<td><code>sat_frac</code> &gt; 1e-3</td>
+<td></td>
+</tr>
+<tr>
+<td><code>intensity</code></td>
+<td>brightness jump</td>
+<td>short-baseline |z| &gt; 4 and relative change &gt; 15%</td>
+<td><code>rel_change</code></td>
+</tr>
+<tr>
+<td><code>blur</code></td>
+<td>less fine detail</td>
+<td>short blur score &gt; 4, or long blur score &gt; 3 for ≥ 15 consecutive slices, and at least 15% of the fine detail lost at the range's worst slice (<code>blur_min_loss</code>: <code>detail_rel</code> ≤ 0.85; below)</td>
+<td><code>sustained</code>, <code>detail_rel</code></td>
+</tr>
+<tr>
+<td><code>jitter</code></td>
+<td>sideways shift</td>
+<td>shift residual (vs rolling median shift) z &gt; 4 and &gt; 0.31 µm (<code>jitter_min_um</code>; half a pixel at level 2), with the tissue moving with it: at most half of the tissue patches not (<code>moving_frac</code> ≤ 0.5, <code>jitter_max_moving</code>; below)</td>
+<td><code>max_shift_px</code>, <code>max_shift_um</code></td>
+</tr>
+<tr>
+<td><code>discontinuity</code></td>
+<td>sudden change between slices</td>
+<td>drop in shift-compensated <code>ncc1_mid</code> with z &gt; 4, <strong>and</strong> mid-band decorrelation (1 − ncc) ≥ 1.8× its rolling baseline, so tiny dips in a very stable series don't count</td>
+<td></td>
+</tr>
+<tr>
+<td><code>z_step</code></td>
+<td>spacing jump</td>
+<td><code>dz_um</code> short-baseline |z| &gt; 4 and more than 30% off the long baseline</td>
+<td><code>dz_rel</code>, <code>dz_um</code></td>
+</tr>
+<tr>
+<td><code>stripes</code></td>
+<td>stripes</td>
+<td><strong>off by default</strong> (<code>detect_stripes</code>; see below). <code>patch_sx</code> or <code>patch_sy</code> (in log) short-baseline z &gt; 4, and at least 50% above its long baseline (<code>stripe_min_rel</code>)</td>
+<td><code>axis</code>, <code>rel_change</code></td>
+</tr>
+<tr>
+<td><code>directional_blur</code></td>
+<td>less fine detail along one axis</td>
+<td><code>patch_an</code> (in log) short-baseline |z| &gt; 4, and at least 50% off its long baseline either way (<code>aniso_min_rel</code>); not on blurry slices, where noise evens out the balance</td>
+<td><code>aniso_rel</code>, <code>softer_along</code></td>
+</tr>
+<tr>
+<td><code>local_discontinuity</code></td>
+<td>sudden change in one region</td>
+<td>at least <code>local_min_patches</code> (2) connected tissue patches whose content stops matching the slice before: decorrelation (1 − mid-band patch correlation, after undoing the slice's and the patch's own shift) 3× both its own baseline and the slice's median, correlation under 0.5, fine detail not halved (<code>qc.local_summaries</code>)</td>
+<td><code>patches</code>, <code>patch_row</code>, <code>patch_col</code></td>
+</tr>
+<tr>
+<td><code>local_motion</code></td>
+<td>local motion</td>
+<td>at least 2 connected tissue patches shifted 1.26 µm or more (<code>qc.LOCAL_MOTION_UM</code>; 2 px at level 2) beyond the whole slice's shift, and 4× their own baseline: part of the sample moved, not the stage</td>
+<td><code>patches</code>, <code>shift_px</code>, <code>shift_um</code></td>
+</tr>
+<tr>
+<td><code>unrelated_frame</code></td>
+<td>mismatched slice</td>
+<td><code>ncc1_all</code> &lt; 0.3 with the slice before and after (with the only neighbour at the first or last slice), both in tissue, and under half the stack's usual neighbour correlation there (<code>unrelated_rel</code>, rolling median over 31 pairs): in dim, noisy parts every pair correlates weakly (about 0.15 in Fly-B) and none is mismatched. Normal neighbours correlate at about 0.9. A one-sided drop is a <code>discontinuity</code> instead</td>
+<td><code>ncc_prev</code>, <code>ncc_next</code></td>
+</tr>
+<tr>
+<td><code>seam</code></td>
+<td>seam between stacks</td>
+<td>two stacks sharing an edge line up, where they overlap, only after a sideways shift of ≥ 1.5 µm (<code>seam_min_um</code>) or a depth offset of ≥ 3 slices (<code>seam_min_dz</code>) that raises their match by ≥ 0.2 (<code>seam_min_gain</code>), or match nowhere within the search (under 0.4, <code>seam_min_match</code>): running medians over 5 samples (<code>seam_window</code>), off in ≥ 2 consecutive samples (<code>seam_min_samples</code>); from <code>liconn-err seams</code> (<a href="#seams-between-stacks">Seams between stacks</a>)</td>
+<td><code>pair</code>, <code>offset_um</code>, <code>dz</code>, <code>misfit_um</code>, <code>r_registered</code>, <code>r_best</code>, <code>unmatched</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Stripes are off by default.</strong> On all six datasets every slice the stripe
+rule flagged (82 flagged ranges) held a straight, bright vessel wall or tissue
+edge along an image axis. These put power on the same spectral line that a
+shadow cast along the light sheet does. Requiring the stripe to span a row of
+patches does not separate them, because a long vessel wall crosses the whole
+field too. Synthetic shadows score about 20× the usual, against 3–10× for
+vessel walls, but no real light-sheet stripe has been seen yet to set a cut-off
+from. The <code>patch_sx</code> / <code>patch_sy</code> columns and the stripe scores are still
+computed; set <code>detect_stripes</code> to try it.</p>
+<p>Blur, brightness jumps, blank slices and mismatched slices make shift,
+correlation and spacing estimates unreliable. <code>jitter</code>, <code>discontinuity</code> and
+<code>z_step</code> are therefore suppressed on those slices and on the slice after them.
+A mismatched slice is also left out of every other score.</p>
+<p>Baselines are rolling medians over tissue slices only (<code>valid</code>): empty slices
+beyond the tissue, where <code>patch_hf</code> is about 14 against about 0.2 in tissue,
+are left out and bridged by interpolation, so they cannot pull the baseline
+near a surface. The short (31-slice) baselines pad the stack ends by mirroring, so an odd first
+or last slice is compared with the slices next to it. Padding by repeating the
+end slice made it its own baseline, so nothing at the first or last ~15 slices
+could stand out. The long (801-slice) baseline keeps repeating the end value:
+mirroring 400 slices would move the onset of a stripe near a stack end.
+Consecutive flagged slices (gaps ≤ <code>merge_gap</code>) become one flagged range. Its
+<code>severity</code> is the peak score, shown as <strong>how unusual</strong>. For most kinds that
+is a robust z-score. For the others it is the measure the rule tests: 1 for a
+blank slice, <code>ncc1_high</code> for a repeated one, <code>sat_frac</code> for saturation,
+1 − the lower neighbour correlation for a mismatched slice, and the number of
+patches (<code>local_discontinuity</code>) or the shift in pixels (<code>local_motion</code>) for
+the local kinds. So "how unusual" compares flagged ranges of one kind, not
+across kinds.</p>
+<p>The flagging thresholds live in <code>DetectConfig</code>; the others (how far a range
+spreads, how bad, the cause check) are listed in
+<a href="../developer/#where-the-thresholds-live">For developers</a>.</p>
+<p><strong>How unusual versus what you see.</strong> The score says how unusual a slice is
+<em>for its stack</em>: a robust z-score, in robust SDs of that stack's normal
+variation (for a bad slice, how poorly it matches its neighbours). A very steady
+stack can therefore score high for a small change. So each blur flagged range
+also records <code>detail_rel</code>: the fine-detail power (<code>patch_hf</code>) at its worst
+slice, divided by the median over the stack's other valid slices within
+±<code>long_window</code>/2. In the report it reads "fine detail 21% of normal · obvious".
+Below 50% the blur is obvious; 50–80% shows when zoomed in; above 80% it is
+subtle and may be tissue content. On Mouse-A the stripe's flagged ranges range
+from 21% to 72%.</p>
+<p><strong>Blur or other tissue?</strong> Each blur range also records <code>mid_rel</code>, the same
+figure for the mid-size detail (<code>patch_mf</code>, 4 to 13 µm). Blur takes the fine
+detail before the mid-size detail; a change of tissue takes both alike. The
+report shows the two divided, on the problem's worst range, as "blur-like by 27% (fine ÷ mid-size detail = 0.73)": the fine detail fell
+27% further than the mid-size detail (<code>report.fine_over_mid</code>). Well under 1 points to blur,
+near 1 to tissue ("not blur-like"). It is a readout, not a rule, and changes no rating. The
+pages' third slider ("Hide “less fine detail” problems that look like different tissue, not blur. How strict:") keeps the problems of less
+fine detail that are blur-like by at least the chosen amount. Under a strong
+loss the fine detail left is mostly noise, which blur leaves, and the figure
+goes back toward 1, so a problem with under 25% of its fine detail left
+(<code>report.STRONG_LOSS</code>) passes the slider whatever its figure. On the eight
+reference analyses the problems rated major have a median of 0.73 and the
+others 0.93; it has not been checked against cases judged by eye
+(<a href="../validation/">Validation</a>).</p>
+<p><strong>A blur range must also have lost at least 15% of its fine detail</strong>
+(<code>blur_min_loss</code>), at its worst-scoring slice: <code>detail_rel</code> at most 0.85. Every
+other kind already needs a minimum size besides its score (a shift of 0.31 µm, a
+30% spacing change, a 15% brightness change); blur needed only the score, so a
+very steady stack flagged dips too small to see. Mouse-A's stack 188 varies by
+4.6% from slice to slice, so one slice at 81% of its neighbours' fine detail
+scored 4.3, though it kept 90% of the stack's usual: a faint problem of one
+slice. The minimum removed it, and 113 of Fly-A's 835 blur ranges and 64
+of Fly-B's 612; the other datasets' blur ranges all lost more. The rule is
+applied in <code>detect.scores</code>, so the slices it unflags are no longer left out of
+the other scores either.</p>
+<p>The same measure is kept for every slice, as the score column
+<code>fine_detail_rel</code>: fine detail against the median of the stack's valid slices
+within ±<code>long_window</code>/2, leaving out every slice flagged for blur, so a long
+blur does not lower its own normal level. It is a readout, not a rule: the
+viewer's <code>QC: fine detail lost (%)</code> layer shows 100 × (1 − <code>fine_detail_rel</code>)
+under the mouse (<a href="../data/#what-is-at-a-spot">What is at a spot</a>), so a blurry
+slice the rules miss still reads as blurry. The report's <em>Fine detail lost vs.
+the stack's usual</em> chart draws the same values, with a cut-off that lights
+every slice past it, to compare a plain rule with the flags
+(<a href="../validation/#a-plain-fine-detail-cut-off">Validation</a>).</p>
+<h2 id="attribution-how-far-a-flagged-range-spreads">Attribution: how far a flagged range spreads<a class="headerlink" href="#attribution-how-far-a-flagged-range-spreads" title="Permanent link">&para;</a></h2>
+<p>Stacks are placed on a shared <strong>depth</strong> axis using the BigStitcher
+registration (the composed calibration and stitching affines); the code and
+<code>events.json</code> call it <code>global_z</code>. For each flagged range the detector counts
+the stacks that cover the same depth (± <code>z_tolerance</code>) and how many of them
+have the same kind flagged there. A stack covers a depth only where it has
+tissue: one that is empty there cannot show the problem, so it does not count
+against it. The result is the flagged range's <strong>scope</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>scope</th>
+<th>rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>most stacks at this depth (<code>sample-wide</code>)</td>
+<td>≥ <code>min_tiles_for_sample_wide</code> stacks cover that depth and ≥ <code>sample_wide_fraction</code> (50%) of them are affected</td>
+</tr>
+<tr>
+<td>a group of stacks (<code>multi-tile</code>)</td>
+<td>not most stacks, but the affected stacks connected to this one through xy-neighbours number ≥ <code>min_cluster</code> (3)</td>
+</tr>
+<tr>
+<td>two neighbouring stacks (<code>regional</code>)</td>
+<td>this stack plus one affected neighbour</td>
+</tr>
+<tr>
+<td>one stack (<code>tile-local</code>)</td>
+<td>only this stack</td>
+</tr>
+<tr>
+<td>undetermined</td>
+<td>fewer than two stacks cover that depth (e.g. a single stack was analyzed)</td>
+</tr>
+</tbody>
+</table>
+<p>A stack covers a depth when it has tissue there, or shows the same kind of problem there: blank, repeated and
+saturated slices are flagged in empty space too, so five stacks that each start with a blank slice are sample-wide.</p>
+<p>The scope has no column or badge of its own. In the report it is a hover on a
+problem's stack count and on a flagged range's stack; <code>summary.md</code> calls it
+"how far it spreads". <code>events.json</code> (and the Python API) stores it as
+<code>sample-wide</code>, <code>multi-tile</code>, <code>regional</code>, <code>tile-local</code> and <code>undetermined</code>
+(the names in brackets above; the prose below uses sample-wide, multi-stack and
+stack-local for short). "Most stacks at this depth" counts only the stacks
+that have tissue there, so it can be a small share of the whole dataset.</p>
+<h3 id="usual-causes">Usual causes<a class="headerlink" href="#usual-causes" title="Permanent link">&para;</a></h3>
+<p>The table gives the <strong>usual causes</strong> by kind and scope (<code>likely_source</code> in
+<code>events.json</code>), assuming an imaging error. When the cause check says <strong>not an
+error</strong> or <strong>sample moved</strong>, the problem's usual causes follow the cause instead
+(<code>attribution.verdict_source</code>): for example, a spacing jump that is not an
+error reads "the tissue's structure changes there: not a stage step".</p>
+<table>
+<thead>
+<tr>
+<th>kind</th>
+<th>sample-wide / multi-stack</th>
+<th>regional</th>
+<th>stack-local</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>blur</code></td>
+<td>sample preparation (the "blurry stripe"); light sheet when one-sided (below)</td>
+<td>local sample defect or illumination obstruction</td>
+<td>by fine detail left at the worst slice: below 50%, focus failure (usually fixable by re-imaging); 50–80%, possible focus problem or tissue content; above 80%, likely tissue content</td>
+</tr>
+<tr>
+<td><code>jitter</code></td>
+<td>systematic stage/scan behaviour</td>
+<td>vibration / stage jitter</td>
+<td>vibration / stage jitter during this stack</td>
+</tr>
+<tr>
+<td><code>z_step</code></td>
+<td>sample deformation or systematic z-stage behaviour</td>
+<td>local deformation</td>
+<td>z-stage step error; for one or two slices, "possible z-stage step between slices k−1 and k; unconfirmed"</td>
+</tr>
+<tr>
+<td><code>intensity</code></td>
+<td>labelling/absorption change at that depth</td>
+<td>local labelling or obstruction</td>
+<td>illumination/laser fluctuation</td>
+</tr>
+<tr>
+<td><code>discontinuity</code></td>
+<td>sample tear or deformation</td>
+<td>local motion</td>
+<td>sample or stage motion, possibly skipped slices</td>
+</tr>
+<tr>
+<td><code>stripes</code></td>
+<td>absorbing or scattering material in the light sheet's path at that depth (debris, bubbles, the gel surface)</td>
+<td>something in the light sheet's path here</td>
+<td>the same, in this stack</td>
+</tr>
+<tr>
+<td><code>directional_blur</code></td>
+<td>motion during the exposure (stage or sample), or astigmatism</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>local_discontinuity</code></td>
+<td>a tear, local sample or gel motion, or something passing through (bubble, debris)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>local_motion</code></td>
+<td>sample or gel motion, not the stage</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>dropped_frame</code>, <code>duplicate_frame</code>, <code>unrelated_frame</code></td>
+<td>camera / acquisition software</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>saturation</code></td>
+<td>gain or laser power too high</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>The multi-stack scope exists because real stripes are graded. In Mouse-A the
+stripe is strongest along one edge of the sample (high-frequency power down to
+11–40% of normal) and fades to about 85% on the far side. Fewer than half the
+stacks cross the threshold, but they form one connected block at the same
+depth.</p>
+<p><strong>Blur where the tissue ends.</strong> A blur flagged range within <code>surface_slices</code>
+(70) slices of where the tissue ends (<code>to_surface_top</code> / <code>to_surface_bottom</code> in
+its detail, counted to the nearest slice with <code>fg_frac</code> under the floor) is one
+of two things, told apart by <code>coverage_rel</code>: how much of its worst slice is
+tissue (<code>tissue_cov</code>), relative to the stack's usual.</p>
+<ul>
+<li><strong>Partly empty slices</strong> (<code>coverage_rel</code> under <code>partial_coverage</code>, 0.9): a
+  tilted surface. These get <code>evidence.at_surface</code> and the usual cause "partly
+  empty slices at the tissue surface", are grouped per side and listed last.</li>
+<li><strong>Full slices:</strong> real loss of detail where the tissue ends. These get
+  <code>evidence.near_tissue_end</code> and a usual cause naming degradation deep in the
+  sample (scattering, aberration) or damaged tissue at its edge. They are
+  grouped per side but ranked like any other problem. On Mouse-B, stacks 358 and
+  359 lose fine detail over the last ~100 slices of tissue, down to 10% of
+  normal, while their slices stay full (see <a href="../validation/">Validation</a>).</li>
+</ul>
+<p>Neither is dropped: check in xz.</p>
+<p>The blur row follows what the microscope team has seen: blur at the same
+depth across many stacks is usually a sample-prep problem, while focus failures
+localized to one stack are fixable. The other rows are heuristics to check
+against real cases.</p>
+<h2 id="one-sided-blur-across-the-field">One-sided blur across the field<a class="headerlink" href="#one-sided-blur-across-the-field" title="Permanent link">&para;</a></h2>
+<p>Blur that is stronger on one side of every stack's field of view points to the
+optics: a light sheet degrading as it crosses the tissue, or a focus tilt.
+Blur built into the tissue at that depth would look the same everywhere in
+the field. From the per-patch grids, each slice gets the fine-detail power
+(<code>hf</code>) of the stack's low-x third (the third with the smallest image x, on the
+left in the viewer) over its high-x third (right). It also gets the low-y
+third (top) over the high-y third (bottom), from <code>qc.field_gradient</code>, smoothed
+over <code>short_window</code>. 1× means both thirds are alike; above 1× the low side has
+more fine detail. Only tissue patches count, at the stack's tissue floor
+(<code>qc.tissue_mask</code>; see <a href="../metrics/#tissue-patches">Tissue patches</a>). It used
+only a test against the slice's own brightness, so once a slice was more than
+half empty, the empty patches' noise read as fine detail: a fly stack's empty
+third came out 133× "sharper" than its tissue third.</p>
+<p>A single stack is too noisy to judge. Tissue differs across the field, so one
+third can look 1.5× sharper at about a fifth of clean depths. The report
+therefore only summarizes it across stacks:</p>
+<ul>
+<li>A cross-stack blur problem is <strong>one-sided</strong> when the median change from each
+  stack's usual ratio (rolling median over <code>long_window</code>) is at least 1.3×, and
+  at least 60% of the stacks agree (<code>report.one_sided</code>). It then reads, for
+  example, "left has 2.43× the right's fine detail (usually 1.33×; low x vs
+  high x); 25 of 28 stacks shift this way". Its usual causes then say the
+  blur points to the light sheet degrading across the field rather than only
+  the sample; its flagged ranges keep the table's text.
+  Problems at the tissue surface are left out: partly empty slices are
+  one-sided by nature.</li>
+<li>A one-sided problem shows a <strong>picture</strong> (<code>report.one_sided_pictures</code>, written
+  by <code>report</code> under <code>thumbs/</code>). Each row shows two crops of ONE slice, from
+  the low third and the high third, at the same contrast; the bottom row is
+  the same stack at a depth where it is as usual, at least <code>long_window</code>/2
+  slices away. Both crops come from one exposure, so only their place in the
+  field differs. The stack is the problem's typical one at the depth of its
+  worst-looking flagged range (its ratio closest to the median over the
+  problem's stacks), not that flagged range's own stack, whose ratio can be
+  inflated by tissue content. In Mouse-A that is stack 144 at depth 341
+  (2.04×, median 2.19×) against depth 1757 (1.09×).</li>
+<li>Every picture is drawn at the 1st-99.5th percentile of its crops (<code>preview.window</code>) and keeps that range
+  (<code>windows</code> in <code>events.json</code>'s pictures): a click on a crop, a slice of a side view or a row of a one-sided picture
+  sets the viewer's contrast to the range that crop was drawn with, so the viewer shows what the picture does
+  (the stacks' image layers only; seam pictures open nothing).</li>
+<li>Blur along one axis is pictured as its slice next to the nearest unflagged tissue slice, both
+  around the tissue's centre (<code>preview.event_picture</code>).</li>
+<li>Flagged ranges get pictures too (<code>report.event_pictures</code>,
+  <code>preview.event_picture</code>; up to 400 per report, <code>report.MAX_EVENT_PICTURES</code>),
+  crops of 160 µm at one contrast: every problem's worst flagged range first,
+  then the rest in the stepper's order (<code>report.picture_order</code>), so no problem
+  goes without one because an earlier problem has many flagged ranges. A flagged range without
+  a picture says why: past the limit, a kind with no picture yet (saturation,
+  stripes), no normal slice with tissue near enough to
+  compare with, or unreadable slices (<code>picture_gaps</code> in <code>events.json</code>). A
+  problem shows its own picture (one-sided blur) or its worst flagged range's;
+  stepping to another of its flagged ranges, or jumping to its first or last
+  slice, shows that one's instead, and the <strong>Every flagged range</strong> table has a
+  thumbnail of each. A blur flagged range shows its worst spot next to the
+  same spot at its <strong>comparison slice</strong>: normal sharpness and the same kind of
+  tissue (see <a href="#comparison-slice">Comparison slice</a>), and under them a
+  <strong>side view</strong> through the worst spot (see <a href="#side-view">Side view</a>). The sharpest-edges part
+  of the cause check compares with the same slice. Bad slices, sideways
+  shifts, local changes, spacing jumps and brightness jumps show the slice
+  before, the flagged slice and the slice after.</li>
+<li>The <strong>sharpness balance</strong> chart plots the median over stacks of both ratios
+  by depth. Clicking it opens a typical stack at that depth, the one
+  whose own ratio is closest to the median, whole in view, with its two
+  compared thirds boxed in white over <code>short_window</code> slices.</li>
+</ul>
+<h2 id="cause-check-imaging-error-sample-or-tissue">Cause check: imaging error, sample or tissue<a class="headerlink" href="#cause-check-imaging-error-sample-or-tissue" title="Permanent link">&para;</a></h2>
+<p>A score says a slice is unusual for its stack, not why. Tissue can look unusual
+too: a vessel (a dark lumen beside a bright wall), a dark region, a fibre tract
+or the tissue's edge lowers fine detail or throws off the spacing estimate.
+<code>report</code> therefore runs a <strong>cause check</strong> on the worst flagged ranges
+(<code>evidence.gather</code>; which ones, under <strong>not checked</strong> below). It reads the
+full-resolution images again, in small crops, and caches the results in
+<code>evidence.json</code>. The check has four parts:</p>
+<ol>
+<li><strong>Same tissue, two stacks</strong> (blur; spacing jumps without the per-patch measures).
+   Neighbouring stacks image the same strip of tissue in their overlap, at the
+   same depth, from another part of their field and at another time. The
+   change is measured in this stack's part of the strip and in the
+   neighbour's view of it. A change the tissue causes shows in both; one from
+   this stack's imaging does not. For a spacing jump, the strips also show whether
+   the jump reaches the stack's edges: a stage step moves the whole image.</li>
+<li>
+<p><strong>Sharpest edges</strong> (blur, anywhere in the stack). Real blur widens every
+   edge, the sharpest included, while soft-looking tissue keeps sharp borders.
+   At full resolution around the worst spot, the 99.5th percentile of
+   the gradient over the intensity range is compared with the same spot at the
+   <a href="#comparison-slice">comparison slice</a>: normal sharpness and the same kind
+   of tissue, 20 or more slices outside the flagged slices. It is then
+   compared with what blur of the same strength does to it: blurring clean
+   Mouse-B tissue by 0.15–2 µm gives (<code>evidence.EDGE_CALIBRATION</code>):</p>
+<table>
+<thead>
+<tr>
+<th>fine detail left</th>
+<th>90%</th>
+<th>66%</th>
+<th>35%</th>
+<th>9%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sharpest edges</td>
+<td>0.90×</td>
+<td>0.73×</td>
+<td>0.56×</td>
+<td>0.40×</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p><strong>Whole image or one region</strong> (spacing jumps, sideways shifts; from the
+   per-patch measures, no reads). A stage step lowers the correlation in every
+   patch (<code>field_frac</code>), and a stage jitter moves every patch together
+   (<code>moving_frac</code>). Where the slice's shift was not its tissue's (<code>moving_frac</code>
+   over <code>jitter_max_moving</code>, marked <code>misaligned</code>), the patches were compared
+   misaligned and all decorrelate, so a spacing jump there is inconclusive
+   unless the stack's edges decide. Detection already needs most of the tissue to move with a
+   sideways shift (<code>jitter_max_moving</code>): in sparse tissue the slice's shift can
+   follow one bright object while the tissue stays where it was (Fly-B stack
+   308: shifts of 3–15 px on 40 slices, with 12 to 16 of its 13–17 tissue
+   patches not moving).</p>
+</li>
+<li><strong>Mirrored slice</strong> (mismatched slices, every one). With the coarse
+   illumination removed (<code>mirror_highpass_um</code>, 10 µm), the flagged slice is
+   correlated with the nearest unflagged slice, as recorded and
+   flipped left–right, up–down and by 180°. Flipped back, a slice saved
+   mirrored matches its neighbour as well as neighbouring slices match each
+   other (at least <code>mirror_match</code>, 0.8, of it, and 0.3 above as recorded). The
+   picture then adds the slice flipped back.</li>
+</ol>
+<p>The check's result is the <strong>cause</strong> (<code>verdict</code> in <code>events.json</code>; shown as
+<code>evidence.VERDICT_LABEL</code>):</p>
+<ul>
+<li><strong>imaging error</strong> (<code>acquisition</code>): the microscope recorded it badly. The stack
+  is blurrier than the neighbouring stack on the same tissue, or even its
+  sharpest edges are blurred, or the whole image jumps (a spacing jump) or
+  shifts (stage jitter), or a slice was saved wrong (mirrored, matching neither
+  neighbour even flipped, repeated or blank).</li>
+<li><strong>neighbours have it too</strong> (<code>depth</code>): the neighbouring stack is just as
+  affected on the same tissue. So it is the sample or the light path at that
+  depth, or the tissue itself having less small structure there (the
+  neighbour images the same tissue, so it cannot tell these apart); not one
+  stack's recording, and re-imaging one stack won't change it.
+  The two can only be told apart when stacks start at clearly different
+  heights, or by re-imaging. In Mouse-A the stacks start within 29 slices of
+  each other.</li>
+<li><strong>sample moved</strong> (<code>sample</code>): part of the image shifted on its own (a shift
+  that is not the stage).</li>
+<li><strong>not an error</strong> (<code>tissue</code>): the image is as sharp as usual there; the tissue
+  just looks softer. The sharpest edges are intact, or a spacing jump is
+  confined to one region. The problem has no tier (<code>tier</code> is null in
+  <code>events.json</code>; <code>looks</code> keeps the one it would have): how bad applies to
+  errors. It shows its measurement without a badge or "obvious", is left out
+  of the major, minor and faint counts and filters (the report's and the
+  index's), and is listed last (see
+  <a href="#ranking-how-bad-it-looks-not-how-high-it-scores">Ranking</a>).</li>
+<li><strong>inconclusive</strong> (<code>unclear</code>): the check ran but settled nothing: its parts
+  disagree, or there was nothing to compare with. For blur, that includes no
+  <a href="#comparison-slice">comparison slice</a> nearby.</li>
+<li><strong>not checked</strong> (<code>unchecked</code>): a check exists for the kind
+  (<code>evidence.TESTED_KINDS</code>), but the budget did not reach this problem. The
+  budget (<code>evidence.pick_events</code>) goes to every problem's worst-looking
+  flagged range first, in the problems' ranked order; then to up to 3 in all
+  for each problem that spans several stacks (<code>events_per_issue</code>); up to 300
+  flagged ranges per report (<code>max_events</code>), plus every bad slice up to 200
+  (<code>max_frames</code>). So it reaches as many problems as it can, worst first,
+  before it deepens any. On a large dataset (Fly-A) it still runs out,
+  and the rest read not checked.</li>
+<li><strong>no check for this kind</strong> (<code>notest</code>): only blur, spacing jumps, sideways
+  shifts and bad slices have a check so far.</li>
+</ul>
+<p>A problem's cause is the most common one among its checked flagged ranges. The
+report shows it as a badge under the problem's reason, with the first clause
+of why ("blurrier than the neighbouring stack on the same tissue", "softer-looking
+tissue, not blur", "saved mirrored (left-right)"), and can filter by it.
+<strong>details</strong> has the check in full, with how many flagged ranges said what.</p>
+<p>For blur, the picture shows what the check compared, at full resolution, under
+the analysis-level crops (<code>report.blur_closeups</code>). At the analysis level, 4×
+coarser, blur that loses half the fine detail can look like smooth tissue; at
+full resolution the borders tell them apart. Two pairs of crops, 80 µm across
+(<code>preview.CLOSEUP_UM</code>, the edge test's crop) and each at its own contrast:</p>
+<ul>
+<li><strong>the sharpest-edge crops</strong>: the worst spot at the flagged slice and at the
+  comparison slice, with the edge result ("sharpest edges 0.35× as sharp as at
+  the normal slice, where blur this strong would leave about 0.46×");</li>
+<li><strong>the same tissue in the neighbouring stack</strong>, when the blur reaches their
+  overlap (this stack's strip under 85% of its usual fine detail,
+  <code>evidence.SOFT_STRIP</code>; the softest such neighbour): the overlap's square
+  nearest the worst spot in both stacks at the same depth, with each one's fine
+  detail there. Softer in this stack only: its imaging. As soft in both: the
+  tissue, or that depth of the sample.</li>
+</ul>
+<p>Only the flagged ranges the check measured have them (on Mouse-A, 4 of its 31
+blur ranges, every blur problem's worst among them). Click a crop to view it in
+the viewer, close up.
+<code>summary.md</code> has a cause column, and the index shows each problem's cause.
+For sample-wide and multi-stack problems, "blurrier than the neighbouring
+stack" does not count: with one-sided blur, one stack's sharp side faces its
+neighbour's soft side, so the comparison measures field position.</p>
+<p>On the reference data the stripe is <strong>neighbours have it too</strong> ("the neighbouring
+stack is just as blurry on the same tissue; even the sharpest edges are
+blurred"). Its centre sits at the same depth across the whole 2.9 × 1.3 mm
+sample, with no tilt, and it worsens steadily along x within stacks and across
+the sample (stack worst-detail vs x: correlation −0.81). So it is not a fault
+during some stacks' imaging. Whether the sample or the light sheet's path at
+that height causes it is open. Mouse-B's deep end is an <strong>imaging error</strong>: stack
+359 is much blurrier than its neighbours on the same tissue. Mouse-B's spacing
+jumps are <strong>not an error</strong> (normal spacing at the stack edges), and so are the
+small Mouse-A dips (edges intact). See <a href="../validation/">Validation</a>.</p>
+<h3 id="comparison-slice">Comparison slice<a class="headerlink" href="#comparison-slice" title="Permanent link">&para;</a></h3>
+<p>A blur flagged range's picture and its sharpest-edges check compare its worst
+spot with the same spot at one other slice of the stack
+(<code>preview.matched_reference</code>, through <code>evidence.reference_for</code>). That slice
+must be like for like:</p>
+<ol>
+<li><strong>Normal sharpness:</strong> fine detail at least 0.8× the median over the stack's
+   tissue slices within ±400 slices (±<code>long_window</code>/2, as <code>detail_rel</code>), and
+   at least 20 slices outside the flagged slices.</li>
+<li><strong>The same kind of tissue</strong> at the worst spot. Each crop is described at
+   12 µm (<code>preview.coarse_profile</code>, <code>COARSE_UM</code>): its smoothed 10th, 25th,
+   75th and 90th percentiles over its median, the median's brightness, and its
+   orientation coherence from a structure tensor. <code>preview.tissue_distance</code>
+   compares two crops against <code>TISSUE_LIMITS</code>: 0.3 in spread, 0.6 in log
+   brightness, 0.2 in coherence.</li>
+</ol>
+<p>Of the 8 nearest slices at normal sharpness, the closest match wins.</p>
+<p>This replaced the nearest unflagged slice with tissue at least 20 slices away
+(<code>preview.reference_slice</code>, now only a fallback when a flagged range has no
+worst spot). An unflagged slice can be soft too: one fly stack's comparison
+slice had fine detail 0.015, itself blurry. And a change of tissue reads as
+blur, because the fine-detail measure counts texture: a fly fibre tract
+against a layer of cell bodies. The limits were tuned on reference pairs
+(<a href="../validation/#comparison-slice">Validation</a>).</p>
+<p>The picture's label says which slice it got:</p>
+<ul>
+<li>"slice N: normal sharpness, same kind of tissue, K slices away";</li>
+<li>"slice N: normal sharpness, but other tissue, K slices away", the nearest
+  normal slice, when none matches; the caption says the picture alone can't
+  show blur;</li>
+<li>"slice N: unflagged, K slices away", as before, when no slice is at normal
+  sharpness or the flagged range has no worst spot.</li>
+</ul>
+<p>With no like-for-like slice, the edge check returns <code>no_match</code>, and a blur
+problem's cause is <strong>inconclusive</strong>: "no similar tissue at normal sharpness
+nearby to compare its sharpness with". The exception is a stack blurrier than
+its neighbour on the same tissue: that needs no comparison slice, and reads
+<strong>imaging error</strong>. <code>EvidenceConfig.reference</code> names the rule, so cause checks
+cached under the old one are redone.</p>
+<h3 id="side-view">Side view<a class="headerlink" href="#side-view" title="Permanent link">&para;</a></h3>
+<p>Even like for like, the comparison slice is other tissue, so a soft look can
+be the tissue. A blur flagged range's picture therefore adds a cut down
+through its worst spot (<code>preview.side_view</code>): the crop's width along the row
+through the spot, depth left to right at true scale (each slice
+<code>z_step / pixel size</code> columns wide, 1.6 at level 2), from 120 slices before
+the flagged slices to 120 after (<code>SIDE_MARGIN</code>), at most 480 slices
+(<code>SIDE_MAX</code>) around the worst one. A band under it marks the flagged slices
+(white) and the worst one (grey). The same structures run from normal tissue
+through the flagged slices into normal tissue, so where they smear is the
+blur, with no other slice to compare with. Clicking it jumps the viewer to the
+slice under the pointer. It is one row read through a few hundred slices,
+about a second a picture.</p>
+<p>Two other ways were tried on Mouse-A's blur and rejected. Sharpening the
+flagged crop (a Wiener deconvolution of the blur measured between the two
+crops) adds halos and cannot bring back lost detail: at fine detail 19% of
+normal, the measure rises from 0.006 to 0.08 mostly as amplified noise.
+Blurring the comparison crop until its fine detail (<code>patch_hf</code>) matches the
+flagged crop's takes a Gaussian of only 0.3–0.9 µm, which leaves it looking
+unchanged, while the flagged crop looks clearly hazier: the measure counts the
+finest scale, but blur shows as haze and lost contrast at larger ones. It
+would have shown such blur as harmless.</p>
+<h2 id="problems">Problems<a class="headerlink" href="#problems" title="Permanent link">&para;</a></h2>
+<p>The report and <code>summary.md</code> lead with <strong>problems</strong>: the flagged ranges that
+belong together, merged (<code>report.group_issues</code>). A problem is one thing that
+looks wrong, counted once however many stacks it shows in, so a cause belongs
+to one thing. The report numbers them P1, P2, … in ranked order, and labels them
+so on its charts:</p>
+<ul>
+<li>Flagged ranges of the same kind and the same cross-stack scope (sample-wide,
+  multi-stack or regional) whose depth ranges overlap, within 25 slices, are
+  one problem seen in several stacks. The Mouse-A stripe's 30 flagged ranges
+  in 28 stacks are one problem ("28 of 30 stacks · depth 172–440 · 30 flagged
+  ranges").</li>
+<li>Stack-local and undetermined flagged ranges of a kind are one problem per
+  stack: a stack's own flagged ranges of that kind, whatever their depths,
+  with a button per flagged range. (They used to be one problem per kind,
+  whatever their stacks: "blur, stacks 171 and 188". Counts rose with the
+  change, Mouse-A from 3 to 4 problems and Fly-B from about 67 to about 490.
+  That is a changed definition, not more errors.) The report header and the
+  index footer say how many problems are in single stacks: "487 problems (362
+  in single stacks)".</li>
+<li>Two kinds are grouped by where they are instead of by depth: bad slices at a
+  stack's first or last slice (stacks start at different depths), and blur at
+  the tissue surface, one problem per side.</li>
+</ul>
+<p>Nothing is re-scored; <code>events.json</code> still lists every flagged range.</p>
+<h3 id="ranking-how-bad-it-looks-not-how-high-it-scores">Ranking: how bad it looks, not how high it scores<a class="headerlink" href="#ranking-how-bad-it-looks-not-how-high-it-scores" title="Permanent link">&para;</a></h3>
+<p>A score says how unusual a slice is for its stack, so it can't rank problems: a
+steady measurement scores high for a small change. Mouse-B's spacing jumps score
+24.8 for a spacing 1.64× the usual, while the Mouse-A stripe, which leaves 20%
+of the fine detail, scores 15.4. The score therefore only decides what is
+flagged. Problems are ranked by their <strong>effect</strong> (<code>attribution.effect</code>), read
+from each flagged range's own measurement on one 0–1 scale. The scale is
+linear in the measurement: 0.2 is visible up close, and 0.5 is obvious, at
+<code>OBVIOUS_AT</code>:</p>
+<table>
+<thead>
+<tr>
+<th>kind</th>
+<th>measurement</th>
+<th>visible up close (0.2)</th>
+<th>obvious (0.5)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>blur</code></td>
+<td>fine detail left (<code>detail_rel</code>)</td>
+<td>80%</td>
+<td>50%</td>
+</tr>
+<tr>
+<td><code>jitter</code></td>
+<td>shift (<code>max_shift_um</code>, at the analysis pixel size)</td>
+<td>0.4 µm</td>
+<td>1 µm</td>
+</tr>
+<tr>
+<td><code>intensity</code></td>
+<td>change</td>
+<td>20%</td>
+<td>50%</td>
+</tr>
+<tr>
+<td><code>z_step</code></td>
+<td>spacing off the usual</td>
+<td>0.4×</td>
+<td>1× (a skipped plane)</td>
+</tr>
+<tr>
+<td><code>saturation</code></td>
+<td>saturated pixels</td>
+<td>0.4%</td>
+<td>1%</td>
+</tr>
+<tr>
+<td><code>stripes</code></td>
+<td>axis-line power over its baseline</td>
+<td>1.4×</td>
+<td>2×</td>
+</tr>
+<tr>
+<td><code>directional_blur</code></td>
+<td>x/y fine-detail balance off its baseline</td>
+<td>1.3× either way</td>
+<td>2× either way</td>
+</tr>
+<tr>
+<td><code>local_discontinuity</code></td>
+<td>patches that stop matching</td>
+<td>2</td>
+<td>4 (a 2 × 2 group, 160 µm at s2)</td>
+</tr>
+<tr>
+<td><code>local_motion</code></td>
+<td>the region's own shift</td>
+<td>0.4 µm</td>
+<td>1 µm</td>
+</tr>
+<tr>
+<td>bad slices (<code>dropped_frame</code>, <code>duplicate_frame</code>, <code>unrelated_frame</code>)</td>
+<td></td>
+<td></td>
+<td>always (a whole slice is wrong)</td>
+</tr>
+<tr>
+<td><code>discontinuity</code></td>
+<td>none yet: counted as visible</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Each problem is then rated for <strong>how bad</strong> it is (<code>attribution.tier</code>; <code>tier</code>
+in <code>events.json</code>, where the lowest level is <code>note</code>, shown "faint"). It is how
+visible the problem is and over how many slices. It says how the
+problem looks only; the cause says what it is, and does not change the tier.
+<code>reason</code> says why, for example "fine detail 20% of normal · obvious, 3289
+slices in all":</p>
+<ul>
+<li><strong>major:</strong> obvious over at least <code>MAJOR_SLICES</code> (10) stack-slices (slices
+  summed over the problem's stacks), or a bad slice in the middle of a stack;</li>
+<li><strong>minor:</strong> visible up close; obvious, but over fewer slices; a bad slice only
+  at each stack's first or last slice (minor by position); or its size not
+  measured;</li>
+<li><strong>faint:</strong> barely visible.</li>
+</ul>
+<p><strong>Can't judge</strong> (<code>unjudged</code>) is not a fourth level but the lack of a rating:
+the problem is at the tissue surface, or has too little to judge it by:
+  the problem's worst flagged range was measured where under 50% of the slice
+  is tissue (<code>attribution.THIN_TISSUE</code>) or under 25% of its patches have
+  structure, the rest being haze (<code>THIN_FEATURES</code>). Fine detail, a shift or a
+  change measured there says little. A problem's worst range is chosen among
+  those that can be judged, so this applies only when all its ranges are
+  such slices. Bad slices (blank, repeated, mismatched)
+  and seams are exempt. The same two figures drive the report's sliders; this
+  cap is the default, the sliders hide more. On the references it took 32 of
+  the 47 major problems of the two fly datasets out of the rating (where the tissue
+  ends, deep haze) and none of the 14 in the six mouse datasets.</p>
+<p>Problems judged <strong>not an error</strong> come last, without a tier, ordered among
+themselves by the tier they would have (<code>looks</code>). The rest are
+ordered by how bad, seams after the imaging problems of their level (a
+registration can be redone, an acquisition cannot), with surface problems last in their level, then by
+visibility (obvious, visible up close, subtle), then by extent. In the report,
+the faint, the can't-judge and the not-an-error ones come after a divider ("faint, can't judge, or
+judged not an error"), and the list is paged (25 a page by default). On Mouse-A the stripe is
+the only major problem. The mirrored first slices are minor, and the small dip
+in stack 171 (82% of the fine detail left) is faint. Mouse-B's only major problem is the loss of detail where
+its tissue ends (stacks 358 and 359). Its blur dips (52% at worst) come before
+the spacing jumps, which are both visible up close but cover fewer slices.
+A problem's <strong>worst slice</strong> button jumps to its worst-looking flagged range,
+the one with the largest effect; <strong>first flagged slice</strong> and <strong>last flagged slice</strong> jump to
+where the problem starts (shallowest) and ends (deepest).</p>
+<p>The cut-offs are judgement calls, not yet calibrated against what the team
+would re-image or what downstream tracing tolerates
+(<a href="../roadmap/">Roadmap</a>).</p>
+<h2 id="stack-outliers">Stack outliers<a class="headerlink" href="#stack-outliers" title="Permanent link">&para;</a></h2>
+<p>Some problems don't show up along z within a stack, for example a stack that is
+out of focus at every depth. For these, each blur metric is also compared
+<strong>across stacks at the same depth</strong> (the median and MAD over stacks). Two kinds
+of <strong>stack outlier</strong> result (<code>tile_findings</code> in <code>events.json</code>):</p>
+<ul>
+<li><code>tile_blur</code>, shown "less fine detail than the other stacks": the stack's median
+  cross-stack blur score is above <code>tile_outlier_z</code> (3). Usual causes: tissue
+  content (for example many large nuclei) or a focus offset over the whole
+  stack; compare it with its neighbours across the stack edges.</li>
+<li><code>tile_z_step</code>, shown "spacing unlike the other stacks": the stack's median
+  <code>dz_um</code> differs from the dataset median by more than <code>tile_dz_rel</code> (10%).</li>
+</ul>
+<p>The "Blur vs. other stacks at the same depth" heatmap in <code>report.html</code> shows
+the per-slice cross-stack score.</p>
+<h2 id="seams-between-stacks">Seams between stacks<a class="headerlink" href="#seams-between-stacks" title="Permanent link">&para;</a></h2>
+<p>Where two neighbouring stacks overlap, both image the same tissue, so through
+the registration their overlaps should line up. Where they don't, the stitched
+volume has a <strong>seam</strong>: structures break or double at the stack edge. A seam is
+not an imaging error of either stack: the registration is off there, or the
+sample moved or swelled between the two stacks' acquisitions. Every other kind is
+flagged from one stack's own slices; a seam needs both stacks' images, so it has
+its own command, <code>liconn-err seams DIR</code> (<a href="../reference/cli/">CLI</a>), which writes
+<code>seams.json</code>. <code>report</code> turns it into flagged ranges whenever that file is there.</p>
+<p><strong>How it is measured</strong> (<code>seams.measure</code>, <code>SeamConfig</code>). For each pair of
+stacks sharing an edge, every 100 slices (<code>every</code>) of the depth they share, stack
+<em>a</em>'s overlap strip is compared with stack <em>b</em>'s view of the same place,
+resampled through both registrations (so rotations, shear and tilt, as in the
+fly data, are followed). The comparison is the normalised cross-correlation of
+fine detail (each image minus its 2.5 µm Gaussian blur), over sideways shifts of
+up to 10 µm (<code>max_shift_um</code>) and depth offsets of up to 6 slices (<code>max_dz</code>), with
+the peak refined to sub-pixel. Each sample records the match as registered and at
+its best, the shift and depth offset of the best, the share of each strip that is
+tissue (at the dataset's tissue floor), and whether the best sits at the edge of
+the search (the true offset may be larger). Stacks that touch only at a corner
+(an overlap under 100 µm long, <code>min_length_um</code>) are skipped: a small square gives
+noisy estimates, and their edge-sharing neighbours show the same. It reads small strips of the images
+at the analysis level: about 5–10 minutes for a 30-stack mouse dataset with four
+workers; a fly dataset of 500 stacks belongs on the cluster.</p>
+<p><strong>What is flagged</strong> (<code>seams.seam_events</code>, thresholds in <code>DetectConfig</code>). Samples
+count only where both strips are mostly tissue and neither slice is blurry, bad
+or out of tissue, since blur alone lowers the match. Each pair is judged on
+running medians over 5 consecutive samples (<code>seam_window</code>, 500 slices): a single
+sample's best depth wanders by a slice or two, as slices 1 µm apart look alike,
+while a registration error is a steady offset. A sample is off when the best
+match needs a sideways shift of at least 1.5 µm (10 pixels at full resolution) or
+a depth offset of at least 3 slices and is at least 0.2 better than as
+registered, or when nothing matches 0.4 within the search. Two or more off
+samples in a row of one pair make a seam flagged range, on the pair's
+lower-numbered stack, from half a step before the first to half after the last;
+its <code>pair</code> lists both stacks, and both count for how far it spreads and in the
+problem's stacks. Its measure is <code>misfit_um</code>: the sideways or depth offset (one
+slice taken as its spacing in µm), whichever is larger, or the search's 10 µm when
+nothing matches; 3 µm is obvious. Its <strong>how unusual</strong> is the largest misfit, in
+µm. The picture (<code>seams.seam_picture</code>) has two columns, as registered and lined
+up (<em>b</em> moved by the measured offset), drawn twice as large, each stack at its own
+contrast. Its top row is a cut straight down across the seam, depth downward at
+true scale, stack <em>a</em> left of the white ticks and <em>b</em> right: as registered,
+structures break or step at the ticks (a depth offset is a step); lined up, they
+continue. Its bottom row is the overlap from above, <em>a</em> in magenta and <em>b</em> in
+green: grey where they agree, doubled where they don't, which also shows offsets
+along the seam, which the cut cannot. The viewer jump frames the two stacks'
+whole overlap in the white box (<code>report.seam_place</code>), with the crosshair on the
+join: the edge of the flagged stack, drawn on top, where its image ends, one
+edge of the box (tick <strong>colour stacks</strong> to see the two stacks apart). The
+samples themselves use a strip inside the overlap, the search's margin left
+out.
+The report header and <code>summary.md</code> also give the share of usable samples that
+line up.</p>
+<p>On the mouse datasets most overlaps line up within about 1 µm, and a seam runs
+along one or two stack boundaries. The fly datasets have not been measured this
+way yet; sampled Fly-A overlaps with tissue line up within about 1 µm
+(<a href="../validation/#seams">Validation</a>).</p>
+<h2 id="trends-what-no-single-slice-shows">Trends: what no single slice shows<a class="headerlink" href="#trends-what-no-single-slice-shows" title="Permanent link">&para;</a></h2>
+<p>Every flagged range compares a slice with its stack's normal. Three things
+escape that, and <code>liconn-err trends DIR</code> (<a href="../reference/cli/">CLI</a>) looks for
+them in the saved metrics and <code>seams.json</code>, without reading images
+(<code>trends.py</code>, thresholds in <code>TrendConfig</code>). It writes <code>trends.json</code> and prints
+a line each; nothing is added to the report or to the flagged ranges yet.</p>
+<p><strong>A repeating pattern</strong> (<code>trends.strongest_line</code>, <code>shared_lines</code>). A measure
+that goes up and down every few slices, by too little for any slice to stand
+out, is a narrow line in that measure's spectrum along depth. For brightness,
+the two shifts, spacing, mid-band correlation and fine detail, each stack's
+longest run of usable slices (as the checks between two slices,
+<code>min_usable_cov</code>) has its rolling median over 61 slices taken out, and its
+spectrum is averaged over half-overlapping 512-slice segments. A line is a
+frequency whose power is at least 6 times the median of the bins 4 to 20 away
+on both sides, at periods of 2.2 to 16 slices (noise alone stays under 4 with
+five or more segments; shorter runs are not judged, and nearer the 61-slice
+window the spectrum falls away and reads as a line). Its size is that of the
+sine fitted at that frequency. The tissue differs from stack to stack, so a
+line at the same frequency in at least half the stacks is the instrument's.</p>
+<p><strong>Stacks sliding past each other</strong> (<code>trends.seam_drift</code>). A seam is flagged
+where two stacks' overlap lines up only after a shift of 1.5 µm. Whether that
+offset is constant or grows with depth says more: a constant offset is the
+registration, a growing one is the sample or the stage moving while the stacks
+were taken. For each pair, a line is fitted (Theil-Sen, which a few bad samples
+do not move) to the sideways offsets of its matching samples (best match at
+least 0.4, not at the search's limit, at least 8 of them); the result is the
+change over the depth sampled, per 1000 slices, and the samples' scatter about
+the line. A pair slides when the change is at least 1.5 µm.</p>
+<p><strong>Slices no rule flagged</strong> (<code>trends.spikes</code>). Tissue changes smoothly from
+slice to slice: a bright cell passing through raises a stack's brightness over
+tens of slices, which a score against the stack's normal reads as very unusual
+(thousands of such slices per dataset score over 8). A fault of one slice does
+not. So every saved measure, also the ones no rule reads (<code>frc_cutoff</code>,
+<code>spectral_slope</code>, the percentiles, the lag-2 correlations), is compared with
+both the slice before and the slice after: a spike is above both or below
+both, and its size is the smaller of the two differences (a step, such as the
+edge of a bright object, differs from one neighbour only). That is taken over
+the typical size of such differences, in the stack or in the 15 slices before
+or the 15 after it, whichever is largest (where a bright object passes through, every
+slice differs from its neighbours by more than the stack's usual). A slice at
+10 or more, in tissue, with no flagged range within 5 slices, is listed with
+the measures that stand out.</p>
+<p>Each has a form for use during acquisition: the spectrum of the last 512
+slices, the line through the overlap samples so far, and a slice judged when
+the next one has arrived. What they found on the reference datasets is under
+<a href="../validation/#trends">Validation</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.expand", "content.code.copy", "content.action.edit"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

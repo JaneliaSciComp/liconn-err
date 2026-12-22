@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>liconn-err · site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme: dark; --page: #0a0b0c; --surface-1: #111315; --surface-2: #1a1d20; --rule: #25282c;
+  --text: #ebe8e1; --text-2: #a8a59d; --muted: #77746d; --link: #f0b460;
+  --major: #e66767; --minor: #c98500; --sample: #c98500; --tissue: #199e70;
+  --text-primary: var(--text); --text-secondary: var(--text-2); --text-muted: var(--muted); --axis: #3a3e43; }
+:root[data-theme="light"] { color-scheme: light; --page: #f3f1ea; --surface-1: #fbfaf6; --surface-2: #e9e6dc;
+  --rule: #dcd8cc; --text: #17160f; --text-2: #4e4b43; --muted: #7c786e; --link: #8a4700;
+  --major: #e34948; --minor: #a86b00; --sample: #a86b00; --tissue: #1b8f63; --axis: #b8b3a5; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text);
+  font: 14px/1.5 "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1120px; margin: 0 auto; padding: 28px 16px 56px; }
+a { color: var(--link); text-decoration: none; } a:hover { text-decoration: underline; }
+.mono, .level, .cov, .tier, .date, .btn, .filters button, .n {
+  font-family: "IBM Plex Mono", ui-monospace, monospace; }
+.muted { color: var(--muted); font-size: 12px; }
+.top-bar { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; border-bottom: 1px solid var(--rule); padding-bottom: 16px; }
+.brand { font: 600 13px "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0.12em; color: var(--link); }
+h1 { font-size: 20px; font-weight: 500; margin: 0; }
+.top-bar .spacer { flex: 1; }
+.theme { font: 11px "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0.06em; text-transform: uppercase; background: none;
+  color: var(--text-2); border: 1px solid var(--rule); border-radius: 3px; padding: 4px 10px; cursor: pointer; }
+.stats { color: var(--text-2); font-size: 13px; margin: 14px 0 0; }
+.stats b { color: var(--text); font-weight: 600; }
+details.legend { color: var(--text-2); font-size: 13px; margin: 8px 0 0; max-width: 820px; }
+details.legend summary { cursor: pointer; color: var(--muted); font-size: 12px; }
+details.legend p { margin: 6px 0; }
+.keys { display: flex; gap: 28px; flex-wrap: wrap; margin: 8px 0; }
+.keys table { border-collapse: collapse; font-size: 12px; }
+.keys th { text-align: left; font: 500 10px "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted); padding: 0 0 4px; }
+.keys td { padding: 3px 12px 3px 0; vertical-align: top; }
+.keys td:first-child { white-space: nowrap; }
+.filters { display: flex; gap: 6px; flex-wrap: wrap; margin: 18px 0 4px; align-items: center; }
+.filters button { font-size: 11px; background: none; color: var(--text-2); border: 1px solid var(--rule); border-radius: 3px;
+  padding: 3px 9px; cursor: pointer; }
+.filters label { font-size: 12px; color: var(--muted); }
+.filters .brk { flex-basis: 100%; height: 0; }
+.filters .lim { display: inline-flex; align-items: center; gap: 8px; margin-right: 14px; }
+.filters .lim input { width: 150px; margin: 0; padding: 0; border: 0; background: none; }
+.filters .lim output { min-width: 3ch; }
+.filters .sort { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; }
+.filters select { font: 12px "IBM Plex Mono", ui-monospace, monospace; background: var(--surface-1); color: var(--text);
+  border: 1px solid var(--rule); border-radius: 3px; padding: 2px 6px; margin-left: 4px; }
+.filters .c { color: var(--muted); }
+.filters .sep { width: 1px; align-self: stretch; background: var(--rule); margin: 0 2px; }
+.filters input { font: 12px "IBM Plex Mono", ui-monospace, monospace; background: var(--surface-1); color: var(--text);
+  border: 1px solid var(--rule); border-radius: 3px; padding: 3px 8px; width: 150px; }
+table.problems tr[hidden], .more[hidden] { display: none; }
+.sort { margin-left: auto; font-size: 12px; color: var(--muted); }
+.sort select { font: 12px "IBM Plex Mono", ui-monospace, monospace; background: var(--surface-1); color: var(--text);
+  border: 1px solid var(--rule); border-radius: 3px; padding: 2px 6px; }
+.run { position: relative; background: var(--surface-1); border: 1px solid var(--rule); border-radius: 6px; margin: 12px 0;
+  padding: 12px 16px 10px; }
+.run[hidden] { display: none; }
+.run.linked:hover { border-color: var(--link); }
+.run .cover { position: absolute; inset: 0; z-index: 0; }
+.run a:not(.cover) { position: relative; z-index: 1; }
+.run header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.run h2 { font-size: 16px; font-weight: 600; margin: 0; }
+.meta { color: var(--text-2); font-size: 12px; }
+.spacer { flex: 1; }
+.level { color: var(--text); }
+.cov.partial { color: var(--minor); }
+.tier { font: 500 11px "IBM Plex Mono", ui-monospace, monospace; border: 1px solid currentColor; border-radius: 3px;
+  padding: 0 5px; display: inline-block; min-width: 46px; text-align: center; }
+.ends { display: inline-flex; flex-direction: column; vertical-align: top; }
+.endrow { display: flex; justify-content: space-between; font-size: 10px; opacity: 0.7; line-height: 1.2; }
+.tier.major { color: var(--major); } .tier.minor { color: var(--minor); } .tier.note, .tier.unjudged { color: var(--muted); } .tier.unjudged { border-style: dashed; }
+table.problems td .tier { min-width: 0; }
+table.problems { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 10px 0 8px; font-size: 13px; }
+table.problems col.c-what { width: 15%; } table.problems col.c-where { width: 15%; }
+table.problems col.c-tier { width: 20%; } table.problems col.c-pic { width: 240px; }
+table.problems a.pic { display: block; } table.problems a.pic img { display: block; width: 100%; border-radius: 2px; }
+table.problems a.pic .heads { display: grid; gap: 3px; font: 10px "IBM Plex Mono", ui-monospace, monospace; color: var(--muted);
+  white-space: nowrap; overflow: hidden; margin-bottom: 2px; }
+table.problems a.pic .heads span { overflow: hidden; text-overflow: ellipsis; }
+table.problems a.pic .heads .flagged { color: var(--major); }
+table.problems .nopic { font-size: 12px; }
+table.problems th { text-align: left; font: 500 10px "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted); padding: 0 10px 6px 0; border-bottom: 1px solid var(--rule); }
+table.problems td { padding: 7px 10px 7px 0; vertical-align: top; border-bottom: 1px solid var(--rule); }
+table.problems tbody tr:last-child td { border-bottom: none; }
+table.problems .sub { color: var(--text-2); font-size: 12px; margin-top: 1px; }
+table.problems td.why { color: var(--text-2); font-size: 12px; }
+.cause { font-weight: 500; } .cause::before { content: "● "; font-size: 10px; vertical-align: 1px; }
+.cause.acquisition { color: var(--major); } .cause.depth { color: var(--minor); } .cause.sample { color: var(--sample); }
+.cause.tissue { color: var(--tissue); } .cause.unclear, .cause.unchecked, .cause.notest { color: var(--muted); }
+@media (max-width: 760px) { table.problems col.c-what { width: 30%; } table.problems col.c-where, table.problems col.c-pic,
+  table.problems th:nth-child(2), table.problems td:nth-child(2), table.problems th:nth-child(5), table.problems td:nth-child(5) { display: none; } }
+.run footer { display: flex; gap: 10px; flex-wrap: wrap; align-items: baseline; border-top: 1px solid var(--rule);
+  padding-top: 8px; font-size: 12px; }
+.n.major { color: var(--major); } .n.minor { color: var(--minor); } .n.note { color: var(--muted); }
+.btn { font-size: 12px; font-weight: 500; letter-spacing: 0.04em; border: 1px solid var(--link); border-radius: 3px;
+  padding: 5px 14px; background: var(--link); color: var(--page); white-space: nowrap; }
+.btn:hover { text-decoration: none; filter: brightness(1.1); }
+.top-bar .theme + .theme { margin-left: -6px; }
+.for-assistants { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: normal; }
+table.problems a.plink { color: inherit; } table.problems a.plink:hover { color: var(--link); }
+/* The tour (tour.js): a dim page with one part cut out and outlined, and a card saying what that part does. It uses
+   the page's colours: --page, --surface-1, --rule, --axis, --link and --text-primary, -secondary and -muted. */
+:root { --tour-dim: rgba(0,0,0,0.62); }
+:root[data-theme="light"] { --tour-dim: rgba(23,22,15,0.42); }
+.tour-shade { position: fixed; inset: 0; z-index: 1000; }
+.tour-spot { position: fixed; z-index: 1001; pointer-events: none; border: 2px solid var(--link); border-radius: 6px;
+  box-shadow: 0 0 0 200vmax var(--tour-dim); transition: top .18s ease, left .18s ease, width .18s ease, height .18s ease; }
+.tour-card { position: fixed; z-index: 1002; box-sizing: border-box; width: min(360px, calc(100vw - 16px)); background: var(--surface-1);
+  color: var(--text-primary); border: 1px solid var(--axis); border-radius: 6px; padding: 12px 16px 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35); font-size: 13.5px; line-height: 1.5; }
+.tour-card .tour-n { font: 500 11px/1 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--text-muted); }
+.tour-card h3 { margin: 6px 0 4px; font-size: 15px; font-weight: 600; }
+.tour-card p { margin: 0; color: var(--text-secondary); }
+.tour-card .tour-nav { display: flex; gap: 8px; align-items: center; margin-top: 12px; }
+.tour-card button { font: 500 11px/1 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase;
+  background: none; color: var(--text-secondary); border: 1px solid var(--rule); border-radius: 3px; padding: 7px 10px; cursor: pointer; }
+.tour-card button:hover:not(:disabled) { color: var(--text-primary); border-color: var(--axis); }
+.tour-card button:disabled { opacity: 0.4; cursor: default; }
+.tour-card button.primary { color: var(--page); background: var(--link); border-color: var(--link); }
+.tour-card button.primary:hover { color: var(--page); filter: brightness(1.08); }
+.tour-card button.quiet { margin-left: auto; border-color: transparent; }
+.tour-card .keys { margin-top: 8px; font-size: 11.5px; color: var(--text-muted); }
+@media (prefers-reduced-motion: reduce) { .tour-spot { transition: none; } }
+
+/* "Ask Claude" (chat.js): a panel at the bottom right, over the page, with the key and model above the chat. It uses
+   the page's colours: --page, --surface-1, --rule, --axis, --link and --text-primary, -secondary and -muted. */
+.chat-panel { position: fixed; right: 16px; bottom: 16px; z-index: 950; box-sizing: border-box; display: flex; flex-direction: column;
+  width: min(440px, calc(100vw - 32px)); height: min(640px, calc(100vh - 32px)); background: var(--surface-1);
+  color: var(--text-primary); border: 1px solid var(--axis); border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  font-size: 13px; line-height: 1.45; overflow: hidden; min-width: 300px; min-height: 280px;
+  max-width: calc(100vw - 8px); max-height: calc(100vh - 8px); }
+/* The resize grip, over the chat's lower right corner: three diagonal lines. */
+.chat-grip { position: absolute; right: 0; bottom: 0; width: 16px; height: 16px; z-index: 3; cursor: nwse-resize; touch-action: none;
+  background: linear-gradient(135deg, transparent 0 55%, var(--axis) 55% 62%, transparent 62% 70%, var(--axis) 70% 77%,
+    transparent 77% 85%, var(--axis) 85% 92%, transparent 92%); }
+.chat-grip:hover { filter: brightness(1.6); }
+.chat-panel.minimized .chat-grip { display: none; }
+.chat-panel[hidden] { display: none; }
+.chat-panel.minimized { height: auto !important; min-height: 0; }
+.chat-panel.minimized .chat-setup, .chat-panel.minimized .chat-box { display: none; }
+.chat-panel.minimized .chat-head { border-bottom: none; }
+.chat-head { display: flex; align-items: baseline; gap: 10px; padding: 8px 10px 6px 12px; border-bottom: 1px solid var(--rule);
+  cursor: move; touch-action: none; user-select: none; }  /* drag it by here */
+.chat-head b { font-weight: 600; }
+.chat-status { flex: 1; color: var(--text-muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-min { background: none; border: none; color: var(--text-secondary); font-size: 16px; line-height: 1; cursor: pointer; padding: 0 4px; }
+.chat-min:hover { color: var(--text-primary); }
+.chat-new { font: 11px "IBM Plex Mono", ui-monospace, monospace; background: none; color: var(--text-secondary);
+  border: 1px solid var(--rule); border-radius: 3px; padding: 1px 7px; cursor: pointer; }
+.chat-new:hover { color: var(--text-primary); border-color: var(--axis); }
+.chat-close { background: none; border: none; color: var(--text-secondary); font-size: 18px; line-height: 1; cursor: pointer; padding: 0 4px; }
+.chat-close:hover { color: var(--text-primary); }
+.chat-setup { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 8px 10px; border-bottom: 1px solid var(--rule); }
+.chat-setup input { min-width: 0; font: 12px "IBM Plex Mono", ui-monospace, monospace; background: var(--page); color: var(--text-primary);
+  border: 1px solid var(--rule); border-radius: 3px; padding: 4px 6px; }
+.chat-key-form { display: flex; gap: 4px; min-width: 0; margin: 0; }
+.chat-key-form[hidden], .chat-key-in[hidden] { display: none; }
+.chat-key-form .chat-key { flex: 1; }
+.chat-setup .chat-user { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none; }
+.chat-use, .chat-key-in button { font: 11px "IBM Plex Mono", ui-monospace, monospace; background: none; color: var(--text-secondary);
+  border: 1px solid var(--rule); border-radius: 3px; padding: 1px 8px; cursor: pointer; }
+.chat-use:hover, .chat-key-in button:hover { color: var(--text-primary); border-color: var(--axis); }
+.chat-key-in { align-self: center; font-size: 12px; color: var(--text-muted); }
+.chat-note { grid-column: 1 / -1; font-size: 11.5px; color: var(--text-muted); }
+.chat-note a { color: var(--link); }
+.chat-box { flex: 1; min-height: 0; display: flex; }
+.chat-box deep-chat { flex: 1; }
+.chat-loading { margin: 12px; color: var(--text-muted); }
+@media (max-width: 520px) { .chat-setup { grid-template-columns: 1fr; } }
+
+</style>
+<script>try { const t = localStorage.getItem("liconn-err-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body><section id="for-assistants" class="for-assistants" aria-label="Notes for AI assistants"><h2>Notes for AI assistants</h2><p>This is the index of liconn-err analyses: problems found in LICONN light-microscopy datasets. Each card is one analysis (a dataset at one pyramid level) with its worst problems; open report opens its report, and each problem's name links to that problem in it (report.html#problem=P, P1 the worst). In a report, the hash shows any problem, flagged range or slice (its own notes say how).</p><p>A stack is one xy position of the microscope, imaged through all its depths; a slice is one image in a stack; depth is a slice&#x27;s height in the whole sample. A flagged range is one stack&#x27;s consecutive slices of one kind that are unusual for that stack. A problem is the flagged ranges that belong together (the same kind at the same depth in neighbouring stacks, or one stack&#x27;s ranges of one kind), counted once and numbered P1, P2, ... worst first. How bad: major (obvious over 10 or more slices, or a bad slice in the middle of a stack), minor (visible up close, or obvious in fewer slices), faint (barely visible). Those three are how visible it is. Can&#x27;t judge is not a fourth level: the problem was measured at the tissue surface or on a slice that is mostly empty or mostly haze, so it is not rated. No rating either for a problem judged not an error. Less fine detail is what is measured: it is blur only when the cause check says so. Blur-like by N% (shown for less fine detail): the fine detail fell N% further than the mid-size detail; blur takes the fine detail first, a change of tissue takes both alike (not blur-like); with under 25% of the fine detail left it says nothing. In the data it is fine left over mid-size left (0.73 is 27%). A hint, not validated, and no rating uses it. Cause check (the full-resolution images read again): imaging error (this stack&#x27;s imaging: softer than its neighbour on the same tissue, its sharpest edges softer too, or a slice saved wrong); neighbours have it too (the neighbouring stack is just as soft on the same tissue: the sample or the light path at that depth, or the tissue itself having less small structure there; re-imaging one stack won&#x27;t change it); sample moved (part of the tissue shifted on its own); not an error (the tissue&#x27;s look: its sharpest edges are intact); inconclusive; not checked (the check&#x27;s budget ran out before it); no check for this kind. Problems are ordered by how bad they look, not by how unusual their score is: seams between stacks come after the imaging problems of their tier, and problems judged not an error come last. So the worst problem is P1, and the worst imaging error is the first problem whose cause check says imaging error. Where it shows: one stack, two neighbouring stacks, a group of stacks, or most stacks at this depth (of the stacks that have tissue there).</p><p>The 6 worst problems across every analysis on this page, ranked as within a report (how bad it looks, then how visible, then how many slices in all), so the first is the worst problem in any dataset:</p><ol><li>simulated (report) <a href="simulated/report/report.html?v=1797891183#problem=1">P1</a>: less fine detail · major · fine detail 12% of normal · cause check: neighbours have it too · 3 stacks · depth 150-189</li><li>simulated (report) <a href="simulated/report/report.html?v=1797891183#problem=2">P2</a>: less fine detail · major · fine detail 1% of normal · cause check: imaging error · 1 stack · depth 300-329</li><li>simulated (report) <a href="simulated/report/report.html?v=1797891183#problem=3">P3</a>: mismatched slice · major · a slice matching neither neighbour · cause check: imaging error · 1 stack · depth 240-240</li><li>simulated (report) <a href="simulated/report/report.html?v=1797891183#problem=4">P4</a>: seam between stacks · major · stack 2 off by 3.8 µm (x +0.0, y -3.8) · cause check: no check for this kind · 2 stacks · depth 7-399</li><li>simulated (report) <a href="simulated/report/report.html?v=1797891183#problem=5">P5</a>: sideways shift · minor · shifted 6.28 µm · cause check: imaging error · 1 stack · depth 100-101</li><li>simulated (report) <a href="simulated/report/report.html?v=1797891183#problem=6">P6</a>: less fine detail · not an error · fine detail 74% of normal · cause check: not an error · 1 stack · depth 3-3</li></ol><p>Every analysis on this page, newest first, with its own worst problems:</p><ol><li><a href="simulated/report/report.html?v=1797891183">simulated (, , report)</a>: 6 problems, 4 major, 3 imaging errors, overlaps line up at 50%. Worst: <a href="simulated/report/report.html?v=1797891183#problem=1">P1</a>: less fine detail · major · fine detail 12% of normal · cause check: neighbours have it too · 3 stacks · depth 150-189; <a href="simulated/report/report.html?v=1797891183#problem=2">P2</a>: less fine detail · major · fine detail 1% of normal · cause check: imaging error · 1 stack · depth 300-329; <a href="simulated/report/report.html?v=1797891183#problem=3">P3</a>: mismatched slice · major · a slice matching neither neighbour · cause check: imaging error · 1 stack · depth 240-240</li></ol></section><main>
+<div class="top-bar"><span class="brand">LICONN-ERR</span><h1>analyses</h1><span class="muted">updated 2026-12-21 17:13</span>
+  <span class="spacer"></span><a class="theme" id="howto" href="how-it-works.html" title="Every check, from one line to its math">how it's measured</a>
+  <button class="theme" id="ask" type="button" title="Questions across every analysis, with your own Anthropic API key">ask claude</button>
+  <button class="theme" id="tour" type="button" title="Walk through the parts of this page">tour</button>
+  <button class="theme" id="theme" type="button">light</button></div>
+<p class="stats">1 experiment · 1 analysis · <b id="n-major">4</b> major problems · <b id="n-acq">3</b> imaging errors · click an analysis to open its report</p>
+<details class="legend"><summary>how to read this</summary>
+<p>Each card is one analysis (a dataset at one pyramid level) with its worst problems. The report has every problem,
+with pictures and a 3D viewer; <b>summary</b> is a plain table.</p>
+<div class="keys">
+<table><thead><tr><th colspan="2">the words</th></tr></thead><tbody>
+<tr><td><b>stack</b></td><td>one xy position of the microscope, imaged through all its depths: a pile of slices</td></tr>
+<tr><td><b>slice</b></td><td>one image in a stack</td></tr>
+<tr><td><b>depth</b></td><td>a slice's height in the whole sample, in slices from the shallowest stack's first slice</td></tr>
+<tr><td><b>flagged</b></td><td>every slice of every stack is measured (sharpness, shift, spacing, brightness, …); a slice is flagged when it is unusual for its own stack</td></tr>
+<tr><td><b>flagged range</b></td><td>one stack's consecutive flagged slices of one kind, e.g. stack 139, slices 241–389</td></tr>
+<tr><td><b>problem</b></td><td>one row: the flagged ranges that belong together, i.e. the same kind at the same depth in neighbouring stacks, or of one kind in single stacks</td></tr>
+<tr><td><b>cause check</b></td><td>for the worst problems, the full-resolution images are read again: the overlap with the neighbouring stack (the same tissue imaged twice), the sharpest edges, the whole image against one region, a slice flipped back. Its result is the <b>cause check</b> column</td></tr>
+<tr><td><b>fine detail 19% of normal</b></td><td>the slice has 19% of the fine detail its stack normally has</td></tr>
+</tbody></table>
+<table><thead><tr><th colspan="2">how bad: how visible, over how many slices, and where</th></tr></thead><tbody>
+<tr><td><span class="tier major">major</span></td><td>obvious over 10 or more slices (all its stacks together), or a bad slice in the middle of a stack</td></tr>
+<tr><td><span class="tier minor">minor</span></td><td>visible up close; obvious in under 10 slices; a bad slice only at a stack's first or last slice; or its size not measured</td></tr>
+<tr><td><span class="tier note">faint</span></td><td>barely visible</td></tr>
+<tr><td><span class="tier unjudged">can't judge</span></td><td>not a level of how bad: measured at the tissue surface, or on a slice that is mostly empty or mostly haze, so it is not rated</td></tr>
+<tr><td class="muted">no badge</td><td>not an error: the cause check found the tissue's look, so how bad does not apply and it is not counted</td></tr>
+</tbody></table>
+<table><thead><tr><th colspan="2">cause check: what it found</th></tr></thead><tbody>
+<tr><td><span class="cause acquisition">imaging error</span></td><td>the microscope recorded it badly: the neighbouring stack images the same tissue fine, even the sharpest edges are blurred, or a slice was saved wrong</td></tr>
+<tr><td><span class="cause depth">neighbours have it too</span></td><td>the neighbouring stack, imaging the same tissue, is just as affected: the sample or the light path at this depth, or the tissue itself having less small structure there; not one stack's recording. Re-imaging one stack won't change it</td></tr>
+<tr><td><span class="cause sample">sample moved</span></td><td>part of the tissue shifted on its own; a stage move shifts the whole image</td></tr>
+<tr><td><span class="cause tissue">not an error</span></td><td>the image is as sharp as usual (its sharpest edges are intact); the tissue just has less fine texture there</td></tr>
+<tr><td><span class="cause unclear">inconclusive</span></td><td>the check ran but settled nothing: its comparisons disagree, or there was nothing to compare with</td></tr>
+<tr><td><span class="cause unchecked">not checked</span></td><td>a check exists, but it only runs on each problem's 3 worst flagged ranges, up to 300 per report</td></tr>
+<tr><td><span class="cause notest">no check for this kind</span></td><td>only blur, spacing jumps, sideways shifts and bad slices have a cause check so far</td></tr>
+</tbody></table>
+</div>
+<p><b>picture</b>: the problem's worst flagged range, its worst slice next to a normal one (or, for a bad slice, the
+slices around it), at one contrast; click it for full size. Hover a cause for the numbers. The stack count turns
+amber when only part of a dataset was analyzed.</p>
+</details>
+<div class="filters" role="group" aria-label="Show problems">
+  <input type="search" id="q" placeholder="experiment…" aria-label="filter experiments by name">
+  <label>how bad <select data-f="tier"><option value="">any</option><option value="major">major (4)</option><option value="minor">minor (1)</option></select></label><label>what <select data-f="kind"><option value="">any</option><option value="blur">less fine detail (3)</option><option value="jitter">sideways shift (1)</option><option value="seam">seam between stacks (1)</option><option value="unrelated_frame">mismatched slice (1)</option></select></label><label>cause check <select data-f="verdict"><option value="">any</option><option value="acquisition">imaging error (3)</option><option value="depth">neighbours have it too (1)</option><option value="tissue">not an error (1)</option><option value="notest">no check for this kind (1)</option></select></label>
+  <span class="brk"></span>
+  <label class="lim" title="Keeps the problems whose worst (pictured) range was measured, at its worst slice, where at least this much of the slice was tissue; the rest are hidden (the share of its 40 patches that are tissue; for a check between two slices, the lower of the two). Shared with the reports.">keep problems on slices with at least
+    <input type="range" id="tissue-min" min="0" max="100" step="5" value="0"> <output id="tissue-out">0%</output> tissue</label>
+  <label class="lim" title="Keeps the problems whose worst (pictured) range was measured, at its worst slice, where at least this share of the slice's patches had features; the rest are hidden. Features (structure at the mid sizes, not smooth haze). Shared with the reports.">and structure in at least
+    <input type="range" id="features-min" min="0" max="100" step="5" value="0"> <output id="features-out">0%</output> of the slice</label>
+  <label class="lim" title="Optional: tells blur from a change of tissue, for the problems of less fine detail only. Blur removes the fine detail (2 to 4 µm) before the mid-size detail (4 to 13 µm); other tissue changes both alike. Blur-like by 20% means that at the problem's worst slice the fine detail fell 20% further than the mid-size detail. This keeps the problems that are blur-like by at least the chosen amount. Problems with under 25% of their fine detail left always stay (too little left to compare), and so do all other kinds. A hint, not validated against cases judged by eye. Shared with the reports.">Hide “less fine detail” problems that look like different tissue, not blur. How strict:
+    <span class="ends"><input type="range" id="blur-min" min="0" max="40" step="5" value="0"><span class="endrow"><span>off</span><span>strictest</span></span></span> <output id="blur-out">0%</output></label>
+  <span class="muted" id="shown"></span>
+  <label class="sort">sort <select id="sort" aria-label="sort analyses">
+    <option value="date">newest first</option>
+    <option value="worst">worst first</option>
+    <option value="problems">most problems</option>
+    <option value="acquisition">most imaging errors</option>
+    <option value="name">name</option>
+  </select></label>
+</div>
+<div id="runs">
+<article class="run linked" data-name="simulated" data-date=""><a class="cover" href="simulated/report/report.html?v=1797891183" aria-label="open the report" tabindex="-1"></a>
+  <header><h2>simulated</h2>
+    <span class="meta"><span class="date"></span> · <span class="level">report</span>
+      <span class="variant"></span> · <span class="cov" title="all stacks">3 of 3 stacks</span></span>
+    <span class="spacer"></span><a class="btn primary" href="simulated/report/report.html?v=1797891183">open report →</a></header>
+  <table class="problems">
+    <colgroup><col class="c-what"><col class="c-where"><col class="c-tier"><col><col class="c-pic"></colgroup>
+    <thead><tr><th>what</th><th>where</th><th>how bad</th><th>cause check</th><th>picture</th></tr></thead>
+    <tbody><tr data-tier="major" data-kind="blur" data-verdict="depth" data-effect="0.882" data-tissue="1.000" data-features="1.000" data-blur="1.00"><td><a class="plink" href="simulated/report/report.html?v=1797891183#problem=1" title="this problem in the report"><b>less fine detail</b></a></td><td title="most stacks at this depth">3 of 3 stacks<div class="sub">depth 150–189</div></td><td><span class="tier major">major</span><div class="sub">fine detail 12% of normal</div></td><td><span class="cause depth">neighbours have it too</span><div class="sub" title="the neighbouring stack is just as soft on the same tissue; edges between blurred and intact: sharpest edges 0.60× as sharp as usual, where blur this strong would leave about 0.42×">the neighbouring stack is just as soft on the same tissue</div></td><td><a class="pic" href="simulated/report/thumbs/event_blur_0_150.png" target="_blank" rel="noopener" style="width:147px" title="slice 172 (flagged) · slice 211: normal sharpness, same kind of tissue, 39 slices away"><span class="heads" style="grid-template-columns:repeat(2,1fr)"><span class=flagged>flagged</span><span>normal</span></span><img src="simulated/report/thumbs/event_blur_0_150.png" alt="slice 172 (flagged) · slice 211: normal sharpness, same kind of tissue, 39 slices away" loading="lazy"></a></td></tr><tr data-tier="major" data-kind="blur" data-verdict="acquisition" data-effect="0.986" data-tissue="1.000" data-features="1.000" data-blur="1.00"><td><a class="plink" href="simulated/report/report.html?v=1797891183#problem=2" title="this problem in the report"><b>less fine detail</b></a></td><td title="one stack">1 stack<div class="sub">depth 300–329</div></td><td><span class="tier major">major</span><div class="sub">fine detail 1% of normal</div></td><td><span class="cause acquisition">imaging error</span><div class="sub" title="blurrier than the neighbouring stack on the same tissue; sharpest edges 0.28× as sharp as usual, where blur this strong would leave about 0.28×">blurrier than the neighbouring stack on the same tissue</div></td><td><a class="pic" href="simulated/report/thumbs/event_blur_0_300.png" target="_blank" rel="noopener" style="width:147px" title="slice 300 (flagged) · slice 272: normal sharpness, same kind of tissue, 28 slices away"><span class="heads" style="grid-template-columns:repeat(2,1fr)"><span class=flagged>flagged</span><span>normal</span></span><img src="simulated/report/thumbs/event_blur_0_300.png" alt="slice 300 (flagged) · slice 272: normal sharpness, same kind of tissue, 28 slices away" loading="lazy"></a></td></tr><tr data-tier="major" data-kind="unrelated_frame" data-verdict="acquisition" data-effect="1.000" data-tissue="1.000" data-features="1.000" data-blur="1.00"><td><a class="plink" href="simulated/report/report.html?v=1797891183#problem=3" title="this problem in the report"><b>mismatched slice</b></a></td><td title="one stack">1 stack<div class="sub">depth 240–240</div></td><td><span class="tier major">major</span><div class="sub">a slice matching neither neighbour</div></td><td><span class="cause acquisition">imaging error</span><div class="sub" title="matches neither neighbouring slice, even flipped: it does not belong here">matches neither neighbouring slice, even flipped</div></td><td><a class="pic" href="simulated/report/thumbs/event_unrelated_frame_1_240.png" target="_blank" rel="noopener" style="width:222px" title="slice 239 · slice 240 (flagged) · slice 241"><span class="heads" style="grid-template-columns:repeat(3,1fr)"><span>slice 239</span><span class=flagged>flagged</span><span>slice 241</span></span><img src="simulated/report/thumbs/event_unrelated_frame_1_240.png" alt="slice 239 · slice 240 (flagged) · slice 241" loading="lazy"></a></td></tr><tr data-tier="major" data-kind="seam" data-verdict="notest" data-effect="0.628" data-tissue="1.000" data-features="1.000" data-blur="1.00"><td><a class="plink" href="simulated/report/report.html?v=1797891183#problem=4" title="this problem in the report"><b>seam between stacks</b></a></td><td title="most stacks at this depth">2 of 3 stacks<div class="sub">depth 7–399</div></td><td><span class="tier major">major</span><div class="sub">stack 2 off by 3.8 µm (x +0.0, y -3.8)</div></td><td><span class="cause notest">no check for this kind</span><div class="sub" title=""></div></td><td><a class="pic" href="simulated/report/thumbs/event_seam_1_7.png" target="_blank" rel="noopener" style="width:147px" title="as registered: stack 1 | stack 2 · lined up: stack 2 moved 3.8 µm (x -0.0, y -3.8)"><span class="heads" style="grid-template-columns:repeat(2,1fr)"><span>as registered</span><span>lined up</span></span><img src="simulated/report/thumbs/event_seam_1_7.png" alt="as registered: stack 1 | stack 2 · lined up: stack 2 moved 3.8 µm (x -0.0, y -3.8)" loading="lazy"></a></td></tr><tr data-tier="minor" data-kind="jitter" data-verdict="acquisition" data-effect="1.000" data-tissue="1.000" data-features="1.000" data-blur="1.00" class="extra"><td><a class="plink" href="simulated/report/report.html?v=1797891183#problem=5" title="this problem in the report"><b>sideways shift</b></a></td><td title="one stack">1 stack<div class="sub">depth 100–101</div></td><td><span class="tier minor">minor</span><div class="sub">shifted 6.28 µm</div></td><td><span class="cause acquisition">imaging error</span><div class="sub" title="the whole image shifted together, as a stage move does">the whole image shifted together, as a stage move does</div></td><td><a class="pic" href="simulated/report/thumbs/event_jitter_1_100.png" target="_blank" rel="noopener" style="width:222px" title="slice 99 · slice 100 (flagged) · slice 101"><span class="heads" style="grid-template-columns:repeat(3,1fr)"><span>slice 99</span><span class=flagged>flagged</span><span>slice 101</span></span><img src="simulated/report/thumbs/event_jitter_1_100.png" alt="slice 99 · slice 100 (flagged) · slice 101" loading="lazy"></a></td></tr><tr data-tier="" data-kind="blur" data-verdict="tissue" data-effect="0.265" data-tissue="1.000" data-features="1.000" data-blur="0.05" class="extra"><td><a class="plink" href="simulated/report/report.html?v=1797891183#problem=6" title="this problem in the report"><b>less fine detail</b></a></td><td title="one stack">1 stack<div class="sub">depth 3–3</div></td><td><div class="sub">fine detail 74% of normal</div></td><td><span class="cause tissue">not an error</span><div class="sub" title="softer-looking tissue, not blur: its sharpest edges are still sharp; sharpest edges 1.12× as sharp as usual, where blur this strong would leave about 0.78×; the neighbouring stack sees the same">softer-looking tissue, not blur</div></td><td><a class="pic" href="simulated/report/thumbs/event_blur_1_3.png" target="_blank" rel="noopener" style="width:147px" title="slice 3 (flagged) · slice 31: normal sharpness, same kind of tissue, 28 slices away"><span class="heads" style="grid-template-columns:repeat(2,1fr)"><span class=flagged>flagged</span><span>normal</span></span><img src="simulated/report/thumbs/event_blur_1_3.png" alt="slice 3 (flagged) · slice 31: normal sharpness, same kind of tissue, 28 slices away" loading="lazy"></a></td></tr></tbody>
+  </table>
+  <footer><span class="muted more">the worst 4 of 6 problems (4 in single stacks): the report has them all</span><span class="spacer"></span>
+    <span class="muted">8 flagged ranges · updated 2026-12-21 17:13</span>
+    <a href="simulated/report/summary.md?v=1797891182">summary</a></footer>
+</article>
+</div>
+<script id="index-data" type="application/json">[{"analysis":"simulated","experiment":"simulated","date":"","variant":"","level":"report","stacks":3,"problems":6,"major":4,"imaging_errors":3,"flagged_ranges":8,"lined_up":"50%","report":"simulated/report/report.html?v=1797891183","worst":[{"problem":"P1","link":"simulated/report/report.html?v=1797891183#problem=1","what":"less fine detail","how_bad":"major","measure":"fine detail 12% of normal","cause":"neighbours have it too","stacks":3,"depth":[150,189],"rank":[false,0,false,false,0,-120,-0.882],"fine_against_mid_size_detail":0.2,"on_page":["major","blur","depth",1.0,1.0,1.0]},{"problem":"P2","link":"simulated/report/report.html?v=1797891183#problem=2","what":"less fine detail","how_bad":"major","measure":"fine detail 1% of normal","cause":"imaging error","stacks":1,"depth":[300,329],"rank":[false,0,false,false,0,-30,-0.986],"fine_against_mid_size_detail":0.09,"on_page":["major","blur","acquisition",1.0,1.0,1.0]},{"problem":"P3","link":"simulated/report/report.html?v=1797891183#problem=3","what":"mismatched slice","how_bad":"major","measure":"a slice matching neither neighbour","cause":"imaging error","stacks":1,"depth":[240,240],"rank":[false,0,false,false,0,-1,-1.0],"on_page":["major","unrelated_frame","acquisition",1.0,1.0,1]},{"problem":"P4","link":"simulated/report/report.html?v=1797891183#problem=4","what":"seam between stacks","how_bad":"major","measure":"stack 2 off by 3.8 \u00b5m (x +0.0, y -3.8)","cause":"no check for this kind","stacks":2,"depth":[7,399],"rank":[false,0,true,false,0,-393,-0.628],"on_page":["major","seam","notest",1,1,1]},{"problem":"P5","link":"simulated/report/report.html?v=1797891183#problem=5","what":"sideways shift","how_bad":"minor","measure":"shifted 6.28 \u00b5m","cause":"imaging error","stacks":1,"depth":[100,101],"rank":[false,1,false,false,0,-2,-1.0],"on_page":["minor","jitter","acquisition",1.0,1.0,1]},{"problem":"P6","link":"simulated/report/report.html?v=1797891183#problem=6","what":"less fine detail","how_bad":"none (not an error)","measure":"fine detail 74% of normal","cause":"not an error","stacks":1,"depth":[3,3],"rank":[true,1,false,false,1,-1,-0.265],"fine_against_mid_size_detail":0.95,"on_page":["","blur","tissue",1.0,1.0,0.05]}]}]</script>
+</main>
+<script>
+// Filters: issues by tier, kind and evidence (several in one group: any of them; across groups: all), experiments
+// by name. Without an issue filter each card shows its first four issues; with one, every matching issue, and
+// cards without any are hidden.
+const SHOWN_ISSUES = 4;
+const F = {tier: "", kind: "", verdict: ""};
+// The tissue and features sliders are shared with the reports (same browser): a problem stays when its worst (pictured) range
+// has at least this share of tissue patches, and of patches with features.
+const LIMITS_KEY = "liconn-err-limits";
+const L = {tissue: 0, features: 0, blur: 0};
+function readLimits() {
+  try { const l = JSON.parse(localStorage.getItem(LIMITS_KEY)) || {}; L.tissue = Math.max(0, Math.min(1, +l.tissue || 0)); L.features = Math.max(0, Math.min(1, +l.features || 0)); L.blur = Math.max(0, Math.min(1, +l.blur || 0)); } catch (e) {}
+}
+readLimits();
+const limitOk = li => +li.dataset.tissue >= L.tissue - 1e-9 && +li.dataset.features >= L.features - 1e-9 && +li.dataset.blur >= L.blur - 1e-9;
+function syncLimits() {
+  const t = Math.round(L.tissue * 100), f = Math.round(L.features * 100), b = Math.round(L.blur * 100);
+  document.getElementById("blur-min").value = b; document.getElementById("blur-out").textContent = `${b}%`;
+  document.getElementById("tissue-min").value = t; document.getElementById("tissue-out").textContent = `${t}%`;
+  document.getElementById("features-min").value = f; document.getElementById("features-out").textContent = `${f}%`;
+}
+function filterRuns() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const active = Object.values(F).some(Boolean);
+  const limited = L.tissue > 0 || L.features > 0 || L.blur > 0;
+  const match = li => limitOk(li) && Object.entries(F).every(([k, v]) => !v || li.dataset[k] === v);
+  let shown = 0, major = 0, acq = 0, left = 0, all = 0;
+  document.querySelectorAll(".run").forEach(run => {
+    let hits = 0, listed = 0;
+    run.querySelectorAll("table.problems tr[data-kind]").forEach(li => {
+      const ok = match(li);
+      hits += ok;
+      all++;
+      if (limitOk(li)) { left++; major += li.dataset.tier === "major"; acq += li.dataset.verdict === "acquisition"; }
+      li.hidden = active ? !ok : !(ok && listed++ < SHOWN_ISSUES);
+    });
+    const more = run.querySelector(".more");
+    if (more) more.hidden = active || hits <= SHOWN_ISSUES;
+    run.hidden = (active || limited) && !hits || (q && !run.dataset.name.includes(q));
+    shown += !run.hidden;
+  });
+  document.getElementById("n-major").textContent = major;
+  document.getElementById("n-acq").textContent = acq;
+  syncLimits();
+  const total = document.querySelectorAll(".run").length;
+  const parts = [shown === total ? "" : `${shown} of ${total} analyses`, limited ? `${left} of ${all} problems shown` : ""];
+  document.getElementById("shown").textContent = parts.filter(Boolean).join(" · ");
+}
+document.querySelectorAll(".filters select[data-f]").forEach(sel => sel.addEventListener("change", () => {
+  F[sel.dataset.f] = sel.value;
+  applyFilters();
+}));
+document.getElementById("q").addEventListener("input", applyFilters);
+for (const [id, key] of [["tissue-min", "tissue"], ["features-min", "features"], ["blur-min", "blur"]]) {
+  document.getElementById(id).addEventListener("input", ev => {
+    L[key] = (Number(ev.target.value) || 0) / 100;
+    try { localStorage.setItem(LIMITS_KEY, JSON.stringify(L)); } catch (e) {}
+    applyFilters();
+  });
+}
+window.addEventListener("storage", ev => { if (ev.key === LIMITS_KEY) { readLimits(); applyFilters(); } });
+// Sorting counts only the problems the filters show: with "blur" picked, "worst first" ranks by the worst blur.
+// Worst first: the most major, then minor, then faint, then can't-judge problems, then the worst-looking one.
+const TIER_ORDER = ["major", "minor", "note", "unjudged"];
+function sortKey(run, by) {
+  const active = Object.values(F).some(Boolean);
+  const shown = [...run.querySelectorAll("table.problems tr[data-kind]")].filter(li => !active || !li.hidden);
+  if (by === "worst") return [...TIER_ORDER.map(t => -shown.filter(li => li.dataset.tier === t).length),
+    -Math.max(0, ...shown.map(li => +li.dataset.effect))];
+  if (by === "problems") return [-shown.length];
+  if (by === "acquisition") return [-shown.filter(li => li.dataset.verdict === "acquisition").length, -shown.length];
+  if (by === "name") return [run.dataset.name];
+  return [run.dataset.date ? -Date.parse(run.dataset.date) : 0, run.dataset.name];
+}
+function applySort() {
+  const by = document.getElementById("sort").value;
+  const host = document.getElementById("runs");
+  const cmp = (a, b) => { for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] < b[i] ? -1 : 1; return 0; };
+  [...host.querySelectorAll(".run")].map(r => [sortKey(r, by), r]).sort((x, y) => cmp(x[0], y[0]))
+    .forEach(([, r]) => host.appendChild(r));
+  try { localStorage.setItem("liconn-err-sort", by); } catch (e) {}
+}
+try { const s = localStorage.getItem("liconn-err-sort"); if (s) document.getElementById("sort").value = s; } catch (e) {}
+document.getElementById("sort").addEventListener("change", applySort);
+function applyFilters() { filterRuns(); applySort(); }
+applyFilters();
+const btn = document.getElementById("theme");
+const paint = () => { btn.textContent = document.documentElement.dataset.theme === "light" ? "dark" : "light"; };
+btn.addEventListener("click", () => {
+  const t = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem("liconn-err-theme", t); } catch (e) {}
+  paint();
+});
+paint();
+// ---- Tour: as in the report, each step outlines one part of the page and says what it does.
+const TOUR = [
+  [".stats", "Everything at a glance",
+   "How many experiments and analyses there are, and how many <b>major</b> problems and <b>imaging errors</b> they " +
+   "have in all. An analysis is one dataset at one pyramid level."],
+  ["details.legend", "What the words mean",
+   "Open it for stack, slice, flagged range and problem, for how bad (major, minor, faint; or can't judge) and for the causes."],
+  [".filters", "Find and sort",
+   "Find an experiment by name, show only some problems (how bad, what, cause), and sort the analyses: newest, " +
+   "worst or most imaging errors first. Sorting counts only the problems shown."],
+  [".run:not([hidden])", "One analysis",
+   "A dataset with its worst problems, worst first: what it is, where (stacks and depth), how bad, its cause and a " +
+   "picture of its worst flagged range (click it for full size). Click anywhere else on the card to open the report."],
+  [".run:not([hidden]) .btn", "The report",
+   "Every problem, charts of every score by stack and depth, pictures, and a viewer at full resolution. It has its " +
+   "own tour. <b>summary</b>, at the bottom of the card, is the same as a plain table."],
+  ["#ask", "Ask Claude",
+   "Questions across every analysis in your own words (“which dataset has the most imaging errors?”, “take me to " +
+   "the worst blur in Fly-B”), answered from this page's data; it can open a report at a problem. It needs your own " +
+   "Anthropic API key, kept in this tab only."],
+  ["#howto", "How it's measured",
+   "Every check explained, from one line (“blur = fine detail lost against the stack's normal”) to its math, " +
+   "with the numbers the reports use. Link a section to explain it to someone."],
+  ["#theme", "Light or dark", "Switch the page between dark and light."],
+];
+// The tour, shared by the report and the index (report.py and index.py put this file and tour.css into each
+// page): a dim page with one part cut out and outlined, and a card saying what that part does. `steps` are
+// [selector, title, html]; a selector may name fallbacks, "a || b": the first that is on the page. Parts that are
+// not on the page (hidden, or nothing to show) are skipped. `top()` is where the page's sticky header ends.
+function makeTour(steps, button, {root = document.body, top = () => 8} = {}) {
+  let shown = [], at = -1, els = null;
+  const target = sel => {
+    for (const one of sel.split(" || ")) {
+      const el = document.querySelector(one);
+      if (!el || el.closest("[hidden]")) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) return el;
+    }
+    return null;
+  };
+  const start = () => {
+    shown = steps.filter(s => target(s[0]));
+    if (!shown.length) return;
+    if (!els) {
+      els = {shade: document.createElement("div"), spot: document.createElement("div"), card: document.createElement("div")};
+      els.shade.className = "tour-shade";
+      els.spot.className = "tour-spot";
+      els.card.className = "tour-card";
+      els.card.setAttribute("role", "dialog");
+      els.card.setAttribute("aria-labelledby", "tour-title");
+      els.shade.addEventListener("click", end);
+      els.card.addEventListener("click", ev => {
+        const b = ev.target.closest("button[data-tour]");
+        if (b) b.dataset.tour === "end" ? end() : go(at + (b.dataset.tour === "next" ? 1 : -1));
+      });
+      root.append(els.shade, els.spot, els.card);
+    }
+    for (const el of Object.values(els)) el.hidden = false;
+    go(0);
+  };
+  const go = i => {
+    if (i < 0) return;
+    if (i >= shown.length) return end();
+    at = i;
+    const [sel, title, text] = shown[i];
+    const el = target(sel);
+    if (!el) return go(i + 1);
+    const r = el.getBoundingClientRect(), t = top();
+    if (r.top < t || r.bottom > innerHeight - 8) {
+      const tall = r.height > innerHeight - t - 220;
+      el.scrollIntoView({block: tall ? "start" : "center"});
+      if (tall) scrollBy(0, -t);
+    }
+    const last = i === shown.length - 1;
+    els.card.innerHTML = `<div class="tour-n">${i + 1} of ${shown.length}</div><h3 id="tour-title">${title}</h3>` +
+      `<p>${text}</p><div class="tour-nav"><button type="button" data-tour="back"${i ? "" : " disabled"}>back</button>` +
+      `<button type="button" class="primary" data-tour="next">${last ? "done" : "next"}</button>` +
+      `<button type="button" class="quiet" data-tour="end">close</button></div>` +
+      (i ? "" : '<div class="keys">← → to move, Esc to close</div>');
+    place();
+    els.card.querySelector('[data-tour="next"]').focus({preventScroll: true});
+  };
+  const place = () => {
+    if (at < 0) return;
+    const el = target(shown[at][0]);
+    if (!el) return;
+    const r = el.getBoundingClientRect(), pad = 6, gap = 12;
+    const y0 = Math.max(r.top - pad, 4), y1 = Math.min(r.bottom + pad, innerHeight - 4);
+    const x0 = Math.max(r.left - pad, 4), x1 = Math.min(r.right + pad, innerWidth - 4);
+    Object.assign(els.spot.style, {top: `${y0}px`, left: `${x0}px`,
+      width: `${Math.max(x1 - x0, 0)}px`, height: `${Math.max(y1 - y0, 0)}px`});
+    const card = els.card, cw = card.offsetWidth, ch = card.offsetHeight;
+    let x = x0, y;
+    if (innerHeight - y1 >= ch + gap + 8) y = y1 + gap;  // below
+    else if (y0 >= ch + gap + 8) y = y0 - ch - gap;  // above
+    else if (x0 >= cw + gap + 8) { x = x0 - cw - gap; y = y0; }  // left of it (the report's viewer, beside the page)
+    else if (innerWidth - x1 >= cw + gap + 8) { x = x1 + gap; y = y0; }
+    else { x = x0 + 16; y = y1 - ch - 16; }  // over its lower left: it fills the window
+    card.style.left = `${Math.min(Math.max(x, 8), innerWidth - cw - 8)}px`;
+    card.style.top = `${Math.min(Math.max(y, 8), innerHeight - ch - 8)}px`;
+  };
+  const end = () => {
+    if (at < 0) return;
+    at = -1;
+    for (const el of Object.values(els)) el.hidden = true;
+    button.focus({preventScroll: true});
+  };
+  button.addEventListener("click", start);
+  addEventListener("scroll", place, {passive: true});
+  addEventListener("resize", place);
+  // While the tour is open its keys come first, and the page's own (n, p, Esc) wait.
+  document.addEventListener("keydown", ev => {
+    if (at < 0) return;
+    if (ev.key === "Escape") { ev.preventDefault(); end(); }
+    else if (ev.key === "ArrowRight") { ev.preventDefault(); go(at + 1); }
+    else if (ev.key === "ArrowLeft") { ev.preventDefault(); go(at - 1); }
+    ev.stopPropagation();
+  }, true);
+  return {start, end};
+}
+
+makeTour(TOUR, document.getElementById("tour"));
+// "Ask Claude": a chat with Claude in the page, with the reader's own Anthropic API key, shared by the report and the
+// index (report.py and index.py put this file and chat.css into each page), as chunkmirage's code panel does. Deep
+// Chat (deepchat.dev) draws the conversation; the conversation itself runs here, with Anthropic's SDK: a question
+// goes to Claude with the page's tools, Claude asks for what it needs (find problems, show one), the page answers
+// from its own data, and so on until Claude replies. Both load from jsDelivr the first time the panel opens.
+// The conversation as the reader saw it, and the key, go from page to page in the tab (CHAT_CARRY, the tab's session
+// storage, for an hour), so a question asked on the index continues in the report it opened, key and all. The key goes
+// nowhere else but to Anthropic. Session storage is per tab and per site, and Fileglancer serves everyone's files from
+// one site, so another Fileglancer page opened in this tab could read it, as it could get the key from the browser's
+// password manager if the reader saved it there (the key box is a sign-in form, the key as the password, so a browser
+// can offer to): the reader's choice, with a spending limit on the key (getting started: Ask Claude). "change" removes
+// the key from the tab.
+const CHAT_LIBS = {
+  deepChat: "https://cdn.jsdelivr.net/npm/deep-chat@2.5.1/dist/deepChat.bundle.js",
+  sdk: "https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@0.131.0/+esm",
+};
+const CHAT_MODELS = ["claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"];
+const CHAT_STEPS = 12;  // tool rounds per question at most
+const CHAT_CARRY = "liconn-err-chat";  // session storage: {at, from, model, turns, key?}
+const CHAT_CARRY_MS = 3600e3;  // a conversation (and key) not touched for this long is not carried on
+const CHAT_PLACE = "liconn-err-chat-place";  // local storage: where the reader dragged the panel, and its size
+
+
+// `system`: what Claude is told once (stable, so it is cached); `tools`: the page's tools (Anthropic's format);
+// `run(name, input)`: one tool's result, as an object (thrown errors go back to Claude as errors); `context()`: what
+// is on screen now, added to each question; `intro`, `placeholder`: the chat's texts; `done()`: after each reply;
+// `ours(url)`: whether a page is one of this page's own (its reports, its index), which a link in the chat opens with
+// the conversation and the key.
+function makeChat(button, {root = document.body, system, tools, run, context = () => "", intro, placeholder, done = () => {},
+  ours = () => false}) {
+  let panel = null, client = null, key = "", controller = null, loading = null, picked = "";
+  let takeKey = () => false;  // the key from the box, if one is in it (set once the panel is built)
+  const messages = [];  // the whole conversation, as sent (thinking and tool blocks included), append-only
+  const turns = [];  // as the reader saw it, {role: "user" | "ai", text}: what goes on to the next page
+  const SDK = {};
+  // The key goes into storage only as this page is left (`withKey`), and the next page takes it out again as it
+  // loads: while a page is open the key is in its memory alone, not where another page of this origin could read it.
+  const carry = (withKey = false) => {
+    try {
+      sessionStorage.setItem(CHAT_CARRY, JSON.stringify({at: Date.now(), from: document.title, model: picked, turns,
+        ...(withKey && key ? {key} : {})}));
+    } catch (e) { /* no storage: each page starts afresh */ }
+  };
+  // What the page before, in this tab, left: the conversation, its turns as plain text (that page's tool steps stay
+  // there; the panel opens with it), and the key.
+  let carried = null;
+  try {
+    const c = JSON.parse(sessionStorage.getItem(CHAT_CARRY) || "null");
+    if (c && Array.isArray(c.turns) && Date.now() - c.at < CHAT_CARRY_MS) carried = c;
+    if (c && (c.key || !carried)) {  // taken: the key, and a conversation too old to carry on
+      if (carried) sessionStorage.setItem(CHAT_CARRY, JSON.stringify({...c, key: undefined}));
+      else sessionStorage.removeItem(CHAT_CARRY);
+    }
+  } catch (e) { /* none */ }
+  if (carried) {
+    key = typeof carried.key === "string" ? carried.key : "";
+    picked = typeof carried.model === "string" ? carried.model : "";
+    turns.push(...carried.turns.filter(t => t && (t.role === "user" || t.role === "ai") && typeof t.text === "string"));
+    turns.forEach((t, i) => messages.push({role: t.role === "ai" ? "assistant" : "user",
+      content: i === 0 ? `(Earlier, on another page, ${carried.from}:)\n${t.text}` : t.text}));
+  }
+  addEventListener("pagehide", () => carry(true));  // on to the next page in this tab
+
+  const open = () => {
+    if (!panel) build();
+    panel.hidden = false;
+    if (!loading) loading = load();  // again after a failed load
+    (key && panel.querySelector("deep-chat") || panel.querySelector(".chat-key")).focus();
+  };
+  const build = () => {
+    panel = document.createElement("section");
+    panel.className = "chat-panel";
+    panel.setAttribute("aria-label", "Ask Claude");
+    panel.innerHTML = `<div class="chat-head"><b>Ask Claude</b><span class="chat-status" aria-live="polite"></span>` +
+      `<button type="button" class="chat-new" title="start a new conversation">new</button>` +
+      `<button type="button" class="chat-min" aria-label="minimize" title="minimize: just this bar (again to restore)">–</button>` +
+      `<button type="button" class="chat-close" aria-label="close">×</button></div>` +
+      // A sign-in form, the key as its password (a password box: hidden from screenshots, screen readers and
+      // assistants reading the page) and a fixed name, so the browser's offer to save it labels it.
+      `<div class="chat-setup"><form class="chat-key-form" autocomplete="on">` +
+      `<input class="chat-user" type="text" name="username" autocomplete="username" value="Anthropic API key" tabindex="-1" aria-hidden="true">` +
+      `<input class="chat-key" type="password" name="password" autocomplete="current-password" spellcheck="false" ` +
+      `placeholder="Anthropic API key" title="Your own key, kept in this tab and sent only to Anthropic" aria-label="Anthropic API key">` +
+      `<button type="submit" class="chat-use">use</button></form>` +
+      `<div class="chat-key-in" hidden>Key in · <button type="button" class="chat-change">change</button></div>` +
+      `<input class="chat-model" list="chat-models" spellcheck="false" placeholder="${CHAT_MODELS[0]}" ` +
+      `title="The model: pick one from the list, or type another" aria-label="model">` +
+      `<datalist id="chat-models">${CHAT_MODELS.map(m => `<option value="${m}">`).join("")}</datalist>` +
+      `<div class="chat-note">The page keeps the key in this tab (as you move between these pages, for an hour; ` +
+      `change removes it) and sends it only to Anthropic; your browser may offer to save it. Questions and ` +
+      `what Claude looks up on this page go to Anthropic too. A key comes from ` +
+      `<a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>.</div></div>` +
+      `<div class="chat-box"><p class="chat-loading">Loading the chat…</p></div>` +
+      `<div class="chat-grip" title="drag to resize" aria-hidden="true"></div>`;
+    root.append(panel);
+    // Keys typed here stay here: the page's own (n and p step through flagged ranges) would take them, as the input
+    // inside Deep Chat's shadow DOM reaches the page as the <deep-chat> element, not as a text box.
+    for (const type of ["keydown", "keyup", "keypress"]) panel.addEventListener(type, ev => {
+      ev.stopPropagation();
+      if (type === "keydown" && ev.key === "Escape") { panel.hidden = true; button.focus(); }
+    });
+    place();
+    panel.querySelector(".chat-close").addEventListener("click", () => { panel.hidden = true; button.focus(); });
+    panel.querySelector(".chat-min").addEventListener("click", () => panel.classList.toggle("minimized"));
+    panel.querySelector(".chat-new").addEventListener("click", () => {
+      if (controller) controller.abort();
+      messages.length = 0;
+      turns.length = 0;
+      try { sessionStorage.removeItem(CHAT_CARRY); } catch (e) { /* none */ }
+      const chat = panel.querySelector("deep-chat");
+      if (chat && chat.clearMessages) chat.clearMessages();
+    });
+    const form = panel.querySelector(".chat-key-form"), keyBox = form.querySelector(".chat-key");
+    const keyIn = panel.querySelector(".chat-key-in"), modelBox = panel.querySelector(".chat-model");
+    modelBox.value = picked;
+    const shown = () => { form.hidden = !!key; keyIn.hidden = !key; };
+    // The key from the box, on "use" or Enter (a sign-in, which the browser may offer to save), or when a question is
+    // asked with one in it (a key the browser filled in). The form then gives way to "Key in", and the box is emptied
+    // a moment later, once the browser has taken what it would save.
+    takeKey = () => {
+      const v = keyBox.value.trim();
+      if (!v) return false;
+      key = v;
+      client = null;
+      shown();
+      setTimeout(() => { keyBox.value = ""; }, 3000);
+      return true;
+    };
+    form.addEventListener("submit", ev => { ev.preventDefault(); takeKey(); });
+    panel.querySelector(".chat-change").addEventListener("click", () => { key = ""; client = null; carry(); shown(); keyBox.focus(); });
+    shown();
+    modelBox.addEventListener("input", () => { picked = modelBox.value.trim(); });
+  };
+  // Dragged by its title bar and resized from its corner grip, kept where the reader left it, in the window.
+  const place = () => {
+    let at = null;
+    try { at = JSON.parse(localStorage.getItem(CHAT_PLACE) || "null"); } catch (e) { /* none */ }
+    if (at && at.w && at.h) Object.assign(panel.style, {width: `${at.w}px`, height: `${at.h}px`});
+    if (at && Number.isFinite(at.x) && Number.isFinite(at.y)) moveTo(at.x, at.y);
+    const head = panel.querySelector(".chat-head");
+    head.addEventListener("pointerdown", ev => {
+      if (ev.button !== 0 || ev.target.closest("button")) return;
+      const r = panel.getBoundingClientRect(), dx = ev.clientX - r.left, dy = ev.clientY - r.top;
+      const frames = [...document.querySelectorAll("iframe")];  // the viewer would take the pointer as it passes over
+      frames.forEach(f => { f.style.pointerEvents = "none"; });
+      try { head.setPointerCapture(ev.pointerId); } catch (e) { /* a pointer the browser no longer tracks */ }
+      const move = e => moveTo(e.clientX - dx, e.clientY - dy);
+      const up = () => {
+        head.removeEventListener("pointermove", move);
+        head.removeEventListener("pointerup", up);
+        frames.forEach(f => { f.style.pointerEvents = ""; });
+        remember();
+      };
+      head.addEventListener("pointermove", move);
+      head.addEventListener("pointerup", up);
+      ev.preventDefault();
+    });
+    // Resized from the grip at its lower right corner, which follows the pointer (the panel is pinned by its upper left
+    // corner first: pinned to the window's corner, a size change would move it instead).
+    const grip = panel.querySelector(".chat-grip");
+    grip.addEventListener("pointerdown", ev => {
+      if (ev.button !== 0) return;
+      const r = panel.getBoundingClientRect();
+      moveTo(r.left, r.top);
+      const frames = [...document.querySelectorAll("iframe")];
+      frames.forEach(f => { f.style.pointerEvents = "none"; });
+      try { grip.setPointerCapture(ev.pointerId); } catch (e) { /* a pointer the browser no longer tracks */ }
+      const move = e => Object.assign(panel.style, {
+        width: `${Math.max(300, Math.min(innerWidth - r.left - 4, e.clientX - r.left))}px`,
+        height: `${Math.max(280, Math.min(innerHeight - r.top - 4, e.clientY - r.top))}px`});
+      const up = () => {
+        grip.removeEventListener("pointermove", move);
+        grip.removeEventListener("pointerup", up);
+        frames.forEach(f => { f.style.pointerEvents = ""; });
+        remember();
+      };
+      grip.addEventListener("pointermove", move);
+      grip.addEventListener("pointerup", up);
+      ev.preventDefault();
+    });
+  };
+  const moveTo = (x, y) => {
+    const w = panel.offsetWidth || 440;
+    Object.assign(panel.style, {left: `${Math.min(Math.max(0, x), Math.max(0, innerWidth - w))}px`,
+      top: `${Math.min(Math.max(0, y), Math.max(0, innerHeight - 48))}px`, right: "auto", bottom: "auto"});
+  };
+  const remember = () => {
+    if (panel.hidden || panel.classList.contains("minimized")) return;
+    const r = panel.getBoundingClientRect(), moved = panel.style.left !== "";
+    try {
+      localStorage.setItem(CHAT_PLACE, JSON.stringify({w: Math.round(r.width), h: Math.round(r.height),
+        ...(moved ? {x: Math.round(r.left), y: Math.round(r.top)} : {})}));
+    } catch (e) { /* no storage: it opens at the corner */ }
+  };
+  const status = text => { if (panel) panel.querySelector(".chat-status").textContent = text; };
+  const model = () => panel.querySelector(".chat-model").value.trim() || CHAT_MODELS[0];
+
+  const load = async () => {
+    try {
+      const [{default: Anthropic}] = await Promise.all([import(CHAT_LIBS.sdk), import(CHAT_LIBS.deepChat)]);
+      SDK.Anthropic = Anthropic;
+    } catch (e) {
+      panel.querySelector(".chat-box").innerHTML = '<p class="chat-loading">The chat could not load (it comes from ' +
+        "cdn.jsdelivr.net): check the network, then close and reopen this panel.</p>";
+      loading = null;
+      return;
+    }
+    const chat = document.createElement("deep-chat");
+    Object.assign(chat, {
+      introMessage: {text: intro},
+      ...(turns.length ? {history: turns.map(t => ({role: t.role, text: t.text}))} : {}),
+      textInput: {placeholder: {text: placeholder}, styles: {container: {backgroundColor: "var(--page)", border: "1px solid var(--rule)", color: "var(--text-primary)"}}},
+      remarkable: {linkTarget: "_self"},  // a #problem=3 link moves this page; other links: the click handler below
+      chatStyle: {width: "100%", height: "100%", backgroundColor: "var(--surface-1)", border: "none", fontSize: "13px", fontFamily: "inherit"},
+      messageStyles: {default: {
+        shared: {bubble: {maxWidth: "94%", padding: "6px 10px", lineHeight: "1.45"}},
+        ai: {bubble: {backgroundColor: "var(--surface-2, var(--page))", color: "var(--text-primary)"}},
+        user: {bubble: {backgroundColor: "var(--link)", color: "var(--page)"}},
+      }, intro: {bubble: {backgroundColor: "var(--surface-2, var(--page))", color: "var(--text-secondary)"}},
+      error: {bubble: {backgroundColor: "rgba(230,103,103,0.15)", color: "var(--text-primary)"}}},
+      auxiliaryStyle: "a { color: var(--link); } p { margin: 0.3em 0; } ul, ol { margin: 0.3em 0; padding-left: 1.3em; }",
+      connect: {handler: async (body, signals) => {
+        signals.stopClicked.listener = () => controller && controller.abort();
+        const question = (body.messages || []).map(m => m.text).filter(Boolean).at(-1) || "";
+        if (!key) takeKey();
+        if (!key) return signals.onResponse({error: "Paste your Anthropic API key above first: it stays in this tab, for this visit."});
+        turns.push({role: "user", text: question});
+        try {
+          const answer = safeLinks(await ask(question));
+          turns.push({role: "ai", text: answer});
+          signals.onResponse({text: answer});
+        } catch (e) {
+          signals.onResponse({error: errorText(e)});
+        } finally {
+          status("");
+          carry();
+          done();
+        }
+      }},
+    });
+    // A link in an answer: a place in this page moves it; one of this page's own pages takes the conversation and
+    // the key along; any other page opens in a new tab, so the report stays and the key does not leave with it.
+    chat.addEventListener("click", ev => {
+      const a = ev.composedPath().find(n => n.tagName === "A" && n.href);
+      if (!a) return;
+      const url = new URL(a.href, location.href);
+      if (url.origin === location.origin && url.pathname === location.pathname) return;
+      ev.preventDefault();
+      if (url.origin === location.origin && ours(url)) handOff(url.href);
+      else window.open(url.href, "_blank", "noopener");
+    });
+    panel.querySelector(".chat-box").replaceChildren(chat);
+  };
+
+  // One question: to Claude with the tools, each tool use answered from the page, until Claude replies.
+  const ask = async question => {
+    client = client || new SDK.Anthropic({apiKey: key, dangerouslyAllowBrowser: true});
+    const now = context();
+    messages.push({role: "user", content: now ? `<on_screen>\n${now}\n</on_screen>\n\n${question}` : question});
+    controller = new AbortController();
+    for (let step = 0; step < CHAT_STEPS; step++) {
+      const m = model();
+      status(step ? "Claude is looking…" : "Claude is thinking…");
+      const params = {
+        model: m, max_tokens: 16000, messages, tools,
+        system: [{type: "text", text: system, cache_control: {type: "ephemeral"}}],  // tools and system: cached
+        cache_control: {type: "ephemeral"},  // and the conversation so far
+        output_config: {effort: "medium"},
+      };
+      // A request Claude declines is re-run on the model Anthropic picks (Haiku has no fallback).
+      if (!m.includes("haiku")) Object.assign(params, {betas: ["server-side-fallback-2026-07-01"], fallbacks: "default"});
+      const reply = await client.beta.messages.create(params, {signal: controller.signal});
+      messages.push({role: "assistant", content: reply.content});
+      const text = reply.content.filter(b => b.type === "text").map(b => b.text).join("\n\n").trim();
+      if (reply.stop_reason === "refusal") return (text ? text + "\n\n" : "") + "_Claude declined to answer this._";
+      if (reply.stop_reason === "pause_turn") continue;
+      const uses = reply.content.filter(b => b.type === "tool_use");
+      if (reply.stop_reason !== "tool_use" || !uses.length) {
+        return (text || "_No answer._") + (reply.stop_reason === "max_tokens" ? "\n\n_(cut off: too long)_" : "");
+      }
+      const results = [];
+      for (const use of uses) {
+        status(`Claude is looking: ${use.name.replace(/_/g, " ")}`);
+        try {
+          results.push({type: "tool_result", tool_use_id: use.id, content: JSON.stringify(await run(use.name, use.input || {}))});
+        } catch (e) {
+          results.push({type: "tool_result", tool_use_id: use.id, is_error: true, content: String((e && e.message) || e)});
+        }
+      }
+      messages.push({role: "user", content: results});  // every result of a step in one message
+    }
+    return `_Stopped after ${CHAT_STEPS} lookups without an answer: ask again, more narrowly._`;
+  };
+
+  const errorText = e => {
+    const A = SDK.Anthropic || {};
+    if (e && e.name === "AbortError" || A.APIUserAbortError && e instanceof A.APIUserAbortError) return "Stopped.";
+    if (A.AuthenticationError && e instanceof A.AuthenticationError) return "Anthropic refused the key: check it at console.anthropic.com (API keys).";
+    if (A.PermissionDeniedError && e instanceof A.PermissionDeniedError) return "This key may not use that model: pick another.";
+    if (A.NotFoundError && e instanceof A.NotFoundError) return `No model called ${model()}: pick one from the list.`;
+    if (A.RateLimitError && e instanceof A.RateLimitError) return "Too many requests for this key just now: wait a minute and ask again.";
+    if (A.APIConnectionError && e instanceof A.APIConnectionError) return "Could not reach Anthropic: check the network.";
+    if (A.APIError && e instanceof A.APIError) return `Anthropic answered with an error${e.status ? ` (${e.status})` : ""}: ${e.message}`;
+    return String((e && e.message) || e);
+  };
+  // Links Claude writes: places in this page (#problem=3), pages beside it (relative: the index's reports) and https
+  // pages; anything else (javascript:, data:, //elsewhere) becomes plain text.
+  const safeLinks = text => text.replace(/\[([^\]]*)\]\(([^)\s]*)\)/g, (all, label, url) =>
+    (/^(#|https:\/\/)/.test(url) || (!/^[a-z][a-z0-9+.-]*:/i.test(url) && !url.startsWith("//")) ? all : label));
+
+  // Go to `url` (one of this page's reports or the index), with the conversation and the key.
+  const handOff = url => { carry(true); location.href = url; };
+  button.addEventListener("click", () => (panel && !panel.hidden ? (panel.hidden = true) : open()));
+  if (turns.length) open();
+  return {open, handOff};
+}
+
+// Across analyses: the index's data (index.py: index_data) as three tools, on the index and in every report: list
+// the analyses, find problems across them (ranked as within a report), and open a report at a problem, once Claude
+// has replied (`take()` in `done`: the page hands off to it). `analyses()` gives the data, or a promise of it (a
+// report fetches the index the first time it is asked); `prefix` turns the index's links, relative to the index,
+// into this page's; `find` names the search (a report has its own find_problems). `run` returns undefined for a
+// tool that is not one of these. On the index, `filters()` says which of the page's filters are on, in words ("" for
+// none), and `shown(analysis, problem)` whether the page shows a problem under them: the search then keeps to what the
+// page shows unless Claude asks for everything. `index`, in a report: the index's address, for open_index ("take me
+// back").
+function indexTools(analyses, {prefix = "", find = "find_problems", filters = null, shown = null, index = null} = {}) {
+  const lc = x => String(x ?? "").toLowerCase();
+  const here = link => (link && !/^([a-z][a-z0-9+.-]*:|\/|#)/i.test(link) ? prefix + link : link);
+  const analysisOf = (all, q) => all.find(a => lc(a.analysis) === lc(q)) ||
+    all.find(a => lc(`${a.analysis} ${a.date} ${a.variant} ${a.level}`).includes(lc(q)));
+  let opening = null;  // a report to open once Claude has replied
+  const tools = [
+    {name: "list_analyses", description: "Every analysis on the index: dataset, date, level, stacks, problems, how " +
+      "many major, imaging errors, flagged ranges, how well its stacks' overlaps line up.",
+     input_schema: {type: "object", additionalProperties: false, properties: {}}},
+    {name: find, description: "Problems across every analysis (or one), worst first, ranked as within a report, " +
+      "each with its link into its report. Every filter is optional.",
+     input_schema: {type: "object", additionalProperties: false, properties: {
+       analysis: {type: "string", description: "a dataset's name, e.g. sample_A, Mouse-A"},
+       kind: {type: "string", description: "e.g. blur, seam, spacing jump"},
+       how_bad: {type: "string", enum: ["major", "minor", "faint", "can't judge", "none"]},
+       cause: {type: "string", description: "the cause check's result, e.g. imaging error, neighbours have it too, not an error"},
+       ...(shown ? {ignore_page_filters: {type: "boolean", description: "true: search every problem, also those the " +
+         "page's filters hide. Otherwise, while filters are on, only the problems the page shows are searched."}} : {}),
+       limit: {type: "integer", description: "default 15, at most 60"}}}},
+    {name: "open_report", description: "Open an analysis's report in this tab once you have replied, at one of its " +
+      "problems (its worst slice, first or last) or at its start. The conversation goes with it.",
+     input_schema: {type: "object", additionalProperties: false, required: ["analysis"], properties: {
+       analysis: {type: "string"}, problem: {type: "integer", description: "3 for P3"},
+       at: {type: "string", enum: ["first", "worst", "last"]}}}},
+    ...(index ? [{name: "open_index", description: "Go back to the index (the page that lists every analysis) in this " +
+      "tab once you have replied. The conversation goes with it.",
+      input_schema: {type: "object", additionalProperties: false, properties: {}}}] : []),
+  ];
+  const run = async (name, q) => {
+    if (!tools.some(t => t.name === name)) return undefined;
+    if (name === "open_index") { opening = index; return {opens_after_your_reply: "the index"}; }
+    const all = await analyses();
+    const on = shown && filters ? filters() : "";  // the page's filters, in words, when any is on
+    if (name === "list_analyses") return all.map(({worst, ...a}) => ({...a, report: here(a.report),
+      ...(on ? {problems_shown_on_page: worst.filter(p => shown(a, p)).length} : {})}));
+    if (name === find) {
+      const one = q.analysis ? analysisOf(all, q.analysis) : null;
+      if (q.analysis && !one) throw new Error(`no analysis like ${q.analysis}: list_analyses has them`);
+      const every = (one ? [one] : all).flatMap(a => a.worst.map(p => ({a, p})));
+      const kept = on && !q.ignore_page_filters ? every.filter(({a, p}) => shown(a, p)) : every;
+      const found = kept.map(({a, p}) => ({analysis: a.analysis, ...p, link: here(p.link)}))
+        .filter(p => (!q.kind || lc(p.what).includes(lc(q.kind))) && (!q.how_bad || lc(p.how_bad).startsWith(lc(q.how_bad))) &&
+          (!q.cause || lc(p.cause).includes(lc(q.cause))));
+      const cmp = (x, y) => { for (let i = 0; i < x.rank.length; i++) if (x.rank[i] !== y.rank[i]) return x.rank[i] < y.rank[i] ? -1 : 1; return 0; };
+      found.sort(cmp);
+      const n = Math.max(1, Math.min(60, Number.isFinite(q.limit) ? q.limit : 15));
+      return {matching: found.length, problems: found.slice(0, n).map(({rank, on_page, ...p}) => p),
+        ...(kept !== every ? {page_filters: on, hidden_by_page_filters: every.length - kept.length} : {})};
+    }
+    const a = analysisOf(all, q.analysis);
+    if (!a || !a.report) throw new Error(`no report for ${q.analysis}`);
+    if (q.problem !== undefined && (q.problem < 1 || q.problem > a.problems)) throw new Error(`${a.analysis} has P1 to P${a.problems}`);
+    opening = here(a.report) + (q.problem ? `#problem=${q.problem}${q.at && q.at !== "worst" ? `&at=${q.at}` : ""}` : "");
+    return {opens_after_your_reply: opening};
+  };
+  const take = () => { const url = opening; opening = null; return url; };
+  return {tools, run, take};
+}
+
+// ---- Ask Claude: the index's tools (chat.js: indexTools, shared with the reports), from the analyses' data below.
+const INDEX = JSON.parse(document.getElementById("index-data").textContent);
+const INDEX_WORDS = "A stack is one xy position of the microscope, imaged through all its depths; a slice is one image in a stack; depth is a slice's height in the whole sample. A flagged range is one stack's consecutive slices of one kind that are unusual for that stack. A problem is the flagged ranges that belong together (the same kind at the same depth in neighbouring stacks, or one stack's ranges of one kind), counted once and numbered P1, P2, ... worst first. How bad: major (obvious over 10 or more slices, or a bad slice in the middle of a stack), minor (visible up close, or obvious in fewer slices), faint (barely visible). Those three are how visible it is. Can't judge is not a fourth level: the problem was measured at the tissue surface or on a slice that is mostly empty or mostly haze, so it is not rated. No rating either for a problem judged not an error. Less fine detail is what is measured: it is blur only when the cause check says so. Blur-like by N% (shown for less fine detail): the fine detail fell N% further than the mid-size detail; blur takes the fine detail first, a change of tissue takes both alike (not blur-like); with under 25% of the fine detail left it says nothing. In the data it is fine left over mid-size left (0.73 is 27%). A hint, not validated, and no rating uses it. Cause check (the full-resolution images read again): imaging error (this stack's imaging: softer than its neighbour on the same tissue, its sharpest edges softer too, or a slice saved wrong); neighbours have it too (the neighbouring stack is just as soft on the same tissue: the sample or the light path at that depth, or the tissue itself having less small structure there; re-imaging one stack won't change it); sample moved (part of the tissue shifted on its own); not an error (the tissue's look: its sharpest edges are intact); inconclusive; not checked (the check's budget ran out before it); no check for this kind. Problems are ordered by how bad they look, not by how unusual their score is: seams between stacks come after the imaging problems of their tier, and problems judged not an error come last. So the worst problem is P1, and the worst imaging error is the first problem whose cause check says imaging error. Where it shows: one stack, two neighbouring stacks, a group of stacks, or most stacks at this depth (of the stacks that have tissue there).";  // report.ASSISTANT_WORDS
+// The page's filters, for Claude: which are on, in words ("" for none), and whether a problem passes them (as
+// filterRuns above: the menus, the two sliders and the name box).
+function pageFilters() {
+  const bits = [];
+  document.querySelectorAll(".filters select[data-f]").forEach(sel => {
+    if (sel.value) bits.push(`${sel.parentElement.firstChild.textContent.trim()}: ${sel.selectedOptions[0].textContent.split(" (")[0]}`);
+  });
+  if (L.tissue > 0) bits.push(`slices at least ${Math.round(L.tissue * 100)}% tissue`);
+  if (L.features > 0) bits.push(`structure in at least ${Math.round(L.features * 100)}% of the slice`);
+  if (L.blur > 0) bits.push(`less fine detail only where blur-like by at least ${Math.round(L.blur * 100)}% (its fine detail fell that much further than its mid-size detail), or where under 25% of the fine detail is left`);
+  const q = document.getElementById("q").value.trim();
+  if (q) bits.push(`experiment name contains "${q}"`);
+  return bits.join("; ");
+}
+function shownOnPage(a, p) {
+  const [tier, kind, verdict, tissue, features, blur = 1] = p.on_page;
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  return (!F.tier || tier === F.tier) && (!F.kind || kind === F.kind) && (!F.verdict || verdict === F.verdict) &&
+    tissue >= L.tissue - 1e-9 && features >= L.features - 1e-9 && blur >= L.blur - 1e-9 && (!q || String(a.experiment).toLowerCase().includes(q));
+}
+const ACROSS = indexTools(() => INDEX, {filters: pageFilters, shown: shownOnPage});
+const INDEX_SYSTEM = `You are the assistant on the index of liconn-err analyses, a web page someone is reading: it lists
+every analysis (a LICONN light-microscopy dataset at one pyramid level) with its problems. Answer their questions
+across the analyses and open a report for them.
+
+${INDEX_WORDS}
+
+How to work:
+- Every fact (numbers, problems, causes) comes from the tools; never guess one. Within an analysis, problems are
+  P1, P2, ... worst first; find_problems ranks them across analyses the same way.
+- A question may start with <on_screen>: the filters the reader has set on the page. While any is on, find_problems
+  searches only the problems the page shows, and says so (page_filters, hidden_by_page_filters): say in your reply
+  that the answer is within those filters. Pass ignore_page_filters when the reader asks about everything.
+- When the reader wants to see something, call open_report: the report opens in this tab, at that problem, once you
+  have replied; say what it will show.
+- Reply briefly and plainly: a few sentences or a short list, with the numbers that answer the question. Write each
+  problem as a link with its link field exactly, e.g. [sample_A P17](its link).`;
+const chat = makeChat(document.getElementById("ask"), {system: INDEX_SYSTEM, tools: ACROSS.tools,
+  run: async (name, q) => { const r = await ACROSS.run(name, q); if (r === undefined) throw new Error(`no tool ${name}`); return r; },
+  context: () => { const f = pageFilters(); return f ? `Filters on the page: ${f}. ${document.getElementById("shown").textContent}` : ""; },
+  placeholder: "Ask across every analysis…", intro: "Ask across every analysis, e.g. “what's the worst error in any " +
+    "dataset?”, “which dataset's stacks line up worst?” or “take me to the worst imaging error in Fly-B”.",
+  ours: url => INDEX.some(a => a.report && new URL(a.report, location.href).pathname === url.pathname),
+  // The report opens a moment after the reply, with the conversation and the key (chat.js: handOff).
+  done: () => { const url = ACROSS.take(); if (url) setTimeout(() => chat.handOff(url), 1500); }});
+</script>
+</body></html>

@@ -1,0 +1,1285 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Find problem slices in LICONN image stacks and check their cause.">
+      
+      
+      
+        <link rel="canonical" href="https://janeliascicomp.github.io/liconn-err/developer/">
+      
+      
+        <link rel="prev" href="../reference/python/">
+      
+      
+        <link rel="next" href="../roadmap/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>For developers - liconn-err</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#for-developers" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="liconn-err" class="md-header__button md-logo" aria-label="liconn-err" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            liconn-err
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              For developers
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="indigo"  aria-label="dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="indigo"  aria-label="light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/JaneliaSciComp/liconn-err" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    liconn-err
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="liconn-err" class="md-nav__button md-logo" aria-label="liconn-err" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    liconn-err
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/JaneliaSciComp/liconn-err" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    liconn-err
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cluster/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running on a cluster
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../detection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Detection & attribution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data & viewing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    For developers
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    For developers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-need-besides-the-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you need besides the repository
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-it-fits-together" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it fits together
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#words-in-the-code-and-on-screen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Words in the code and on screen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-the-thresholds-live" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the thresholds live
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-reruns-and-what-is-reused" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What reruns and what is reused
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rebuilding-every-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rebuilding every report
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#running-on-the-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running on the cluster
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conventions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conventions
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing & doc policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-need-besides-the-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you need besides the repository
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-it-fits-together" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it fits together
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#words-in-the-code-and-on-screen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Words in the code and on screen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-the-thresholds-live" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the thresholds live
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-reruns-and-what-is-reused" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What reruns and what is reused
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rebuilding-every-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rebuilding every report
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#running-on-the-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running on the cluster
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conventions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conventions
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/JaneliaSciComp/liconn-err/edit/main/docs/developer.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="for-developers">For developers<a class="headerlink" href="#for-developers" title="Permanent link">&para;</a></h1>
+<p>For whoever changes the code. Read <a href="../getting-started/">Getting started</a> and run
+it on one dataset first, then this page, then <a href="../metrics/">Metrics</a> and
+<a href="../detection/">Detection</a> for what each number means.</p>
+<h2 id="what-you-need-besides-the-repository">What you need besides the repository<a class="headerlink" href="#what-you-need-besides-the-repository" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>A local config file</strong>, <code>liconn-err.toml</code> (gitignored): the output <code>root</code>,
+  Fileglancer data links (directory → key) and file shares
+  (<a href="../data/#local-configuration">Local configuration</a>). Paths and keys are
+  never committed: code, tests and docs use made-up paths (<code>/path/to/...</code>).</li>
+<li><strong>Read access to the acquisitions</strong>, and a Fileglancer data link for them and
+  one for <code>root</code>, made in Fileglancer by someone who can read that directory.
+  Without links the reports still work, but the viewer has no stacks and no
+  overlays.</li>
+<li><strong>The reference analyses</strong> of Mouse-A (a blurry stripe) and Mouse-B (clean)
+  under <code>root</code>, for <code>tests/test_realdata.py</code> (<a href="../validation/">Validation</a>).</li>
+<li><code>CLAUDE.md</code> holds the conventions for AI-assisted sessions; a gitignored
+  <code>CLAUDE.local.md</code> beside it can hold where the datasets and results are.</li>
+</ul>
+<h2 id="how-it-fits-together">How it fits together<a class="headerlink" href="#how-it-fits-together" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>dataset.xml
+  │ analyze      run.py → analyzer.py (+ spectral.py), one stack per worker, one slice at a time
+  ▼
+metrics/tile_&lt;s&gt;.csv            per-slice metrics           (Metrics)
+metrics/tile_&lt;s&gt;_patches.npz    per-patch grids
+metrics/tile_&lt;s&gt;.json, run.json settings used
+  │ report       report.build_report, from the saved metrics only (plus small reads below)
+  ├─ qc.tile_metrics            patch metrics again, over tissue patches (tissue floor)
+  ├─ detect.detect              per-stack scores and flagged ranges  → scores/tile_&lt;s&gt;.csv
+  ├─ seams.seam_events          seams between stacks, from seams.json when `seams` has been run
+  ├─ attribution.attribute      how far each spreads, usual causes, how bad; stack outliers
+  ├─ report.group_issues        problems
+  ├─ evidence.gather            the cause check: reads crops of the images  → evidence.json (cache)
+  ├─ preview                    pictures                                    → thumbs/
+  ├─ qc.write_volumes, write_flagged  error volumes                         → volumes/
+  └─ events.json, summary.md, report.html (report_template.html + one JSON blob)
+seams.py     `liconn-err seams`: each pair of overlapping stacks' strips compared through the registration → seams.json
+trends.py    `liconn-err trends`: repeating patterns, stacks sliding with depth, slices no rule flagged → trends.json
+index.py     ROOT/index.html from every analysis under root
+how_it_works.py, how_it_works.html  ROOT/how-it-works.html, written with the index: the template, numbers from the defaults
+tour.js, tour.css  the tour of the report and the index
+chat.js, chat.css  Ask Claude in the report and the index: Deep Chat draws it, Anthropic's SDK runs the conversation
+demo.py      a simulated dataset with known errors (`liconn-err demo`)
+serve.py     the same report, with the volumes computed on demand (chunkmirage)
+links.py     Neuroglancer states and Fileglancer URLs;  config.py  the local config;  dataset.py  reading stacks
+</code></pre></div>
+<p><code>report.html</code> is <code>report_template.html</code> with one JSON object (<code>DATA</code>) filled
+in by <code>report.render_html</code>. All of the page's behaviour is JavaScript in the
+template: filters, the stepper, pictures, and the viewer states it builds for
+each jump. A few functions exist twice, once in Python for the links in
+<code>events.json</code> and once in the template, and change together:
+<code>links.readout_layer</code> and <code>readoutLayer</code>, <code>report.step_order</code> (the template
+takes its order from <code>DATA.steps</code>), and the kind colours
+(<code>links.CATEGORICAL</code>, <code>DATA.viewer_colours</code>).
+The notes for AI assistants at the top of each page (<code>report.assistant_notes</code>,
+<code>index.index_notes</code>) restate the glossary (<code>report.ASSISTANT_WORDS</code>) and the
+links the page reads from its hash (<code>goToHash</code> in the template); change them
+together.
+Ask Claude (<code>chat.js</code>, <code>chat.css</code>) is shared the same way. <code>makeChat</code> draws
+the panel with Deep Chat and runs each question with Anthropic's SDK in the
+page: the page's tools go with it, and each tool use is answered by the
+page's own <code>run</code> function until Claude replies. Each page gives its own
+instructions and tools: the report's are <code>CHAT_SYSTEM</code>, <code>CHAT_TOOLS</code> and
+<code>chatRun</code> in the template (built from <code>DATA</code>, including <code>DATA.assistant</code>), the
+index's <code>INDEX_SYSTEM</code> in <code>index.py</code>. The tools across analyses (list them,
+find problems across them, open a report at a problem) are <code>indexTools</code> in
+<code>chat.js</code>, over <code>index.index_data</code>: the index uses them directly, and a report
+fetches the index beside it (<code>DATA.assistant.index</code>) the first time Claude
+uses one, so it can open another dataset's report, or the index again (<code>open_index</code>). Each page tells Claude
+its filters in words (<code>pageFilters</code>, in each question's <code>&lt;on_screen&gt;</code>), and a search keeps to the problems the page
+shows while any is on (<code>shownIssues</code> in the report; <code>shownOnPage</code> on the index, over each problem's <code>on_page</code> in
+<code>index_data</code>, the same values as its row's <code>data-</code> attributes) unless Claude passes <code>ignore_page_filters</code>. A new question about the page usually needs a tool, not
+more text in the instructions. Deep Chat and the SDK load from jsDelivr at
+the exact versions in <code>CHAT_LIBS</code>; check them when upgrading (an SDK version
+at least two weeks old). <code>tests/test_index.py</code> runs every inline script of
+both pages through <code>node --check</code>, when node is installed.
+The tour's code is <code>tour.js</code> and <code>tour.css</code>, shared by the report and the
+index (<code>report.with_shared</code> puts both into each page). Each page lists its own
+steps (<code>TOUR</code>), naming the parts it outlines by their ids and classes;
+<code>tests/test_report.py</code> and <code>tests/test_index.py</code> check that each still exists.</p>
+<h2 id="words-in-the-code-and-on-screen">Words in the code and on screen<a class="headerlink" href="#words-in-the-code-and-on-screen" title="Permanent link">&para;</a></h2>
+<p>The pages use plain words; the code, <code>events.json</code> and the Python API keep
+the older names.</p>
+<table>
+<thead>
+<tr>
+<th>code, <code>events.json</code></th>
+<th>on screen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tile, <code>setup</code></td>
+<td>stack</td>
+</tr>
+<tr>
+<td>event</td>
+<td>flagged range</td>
+</tr>
+<tr>
+<td>issue (<code>group_issues</code>, <code>events_per_issue</code>)</td>
+<td>problem</td>
+</tr>
+<tr>
+<td><code>severity</code></td>
+<td>how unusual</td>
+</tr>
+<tr>
+<td><code>tier</code>: <code>major</code>, <code>minor</code>, <code>note</code>; <code>unjudged</code></td>
+<td>how bad: major, minor, faint; can't judge (not rated)</td>
+</tr>
+<tr>
+<td><code>verdict</code>: <code>acquisition</code>, <code>depth</code>, <code>sample</code>, <code>tissue</code>, <code>unclear</code>, <code>unchecked</code>, <code>notest</code></td>
+<td>cause check: imaging error, neighbours have it too, sample moved, not an error, inconclusive, not checked, no check for this kind (<code>evidence.VERDICT_LABEL</code>)</td>
+</tr>
+<tr>
+<td>scope <code>tile-local</code>, <code>regional</code>, <code>multi-tile</code>, <code>sample-wide</code></td>
+<td>one stack, two neighbouring stacks, a group of stacks, most stacks at this depth (<code>attribution.SCOPE_LABEL</code>)</td>
+</tr>
+<tr>
+<td>kind <code>blur</code>, <code>directional_blur</code></td>
+<td>less fine detail, less fine detail along one axis: what is measured; blur is one cause (<code>attribution.KIND_NAME</code>)</td>
+</tr>
+<tr>
+<td><code>likely_source</code></td>
+<td>usual causes</td>
+</tr>
+<tr>
+<td><code>global_z</code></td>
+<td>depth</td>
+</tr>
+<tr>
+<td>frame (<code>dropped_frame</code>, <code>duplicate_frame</code>, <code>unrelated_frame</code>)</td>
+<td>slice (blank, repeated, mismatched; <code>attribution.KIND_NAME</code>)</td>
+</tr>
+<tr>
+<td><code>valid</code></td>
+<td>tissue slices away from the surfaces (<a href="../detection/#scores">Scores</a>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="where-the-thresholds-live">Where the thresholds live<a class="headerlink" href="#where-the-thresholds-live" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>what</th>
+<th>where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>per-slice metrics: bands, patch size, limits (changing them needs a re-analysis)</td>
+<td><code>AnalyzerConfig</code> (<code>analyzer.py</code>)</td>
+</tr>
+<tr>
+<td>flagging: baselines, thresholds per kind, tissue slices</td>
+<td><code>DetectConfig</code> (<code>detect.py</code>)</td>
+</tr>
+<tr>
+<td>too little tissue or structure to rate a problem (can't judge)</td>
+<td><code>THIN_TISSUE</code>, <code>THIN_FEATURES</code> (<code>attribution.py</code>)</td>
+</tr>
+<tr>
+<td>how far a range spreads, stack outliers</td>
+<td><code>AttributionConfig</code> (<code>attribution.py</code>)</td>
+</tr>
+<tr>
+<td>how bad</td>
+<td><code>attribution.OBVIOUS_AT</code>, <code>attribution.MAJOR_SLICES</code></td>
+</tr>
+<tr>
+<td>blur or other tissue: the fine detail left under which the third slider keeps a problem</td>
+<td><code>report.STRONG_LOSS</code></td>
+</tr>
+<tr>
+<td>one-sided blur</td>
+<td><code>report.one_sided</code> (arguments)</td>
+</tr>
+<tr>
+<td>the cause check: crops, budgets, edge calibration</td>
+<td><code>EvidenceConfig</code>, <code>evidence.EDGE_CALIBRATION</code></td>
+</tr>
+<tr>
+<td>seams: what is flagged</td>
+<td><code>DetectConfig.seam_*</code></td>
+</tr>
+<tr>
+<td>seams: how overlaps are sampled and searched (changing them means running <code>seams</code> again)</td>
+<td><code>SeamConfig</code> (<code>seams.py</code>)</td>
+</tr>
+<tr>
+<td>trends: lines, sliding, spikes</td>
+<td><code>TrendConfig</code> (<code>trends.py</code>)</td>
+</tr>
+<tr>
+<td>tissue patches (structure, floor), local motion and decorrelation</td>
+<td><code>analyzer.TISSUE_MAX_HF</code>, <code>qc.DATASET_FLOOR_FRAC</code>, <code>qc.LOCAL_MOTION_UM</code>, <code>qc.LOCAL_WINDOW</code>, literals in <code>qc.local_summaries</code></td>
+</tr>
+<tr>
+<td>pictures and their comparison slice</td>
+<td><code>preview.TISSUE_LIMITS</code>, <code>preview.COARSE_UM</code>, <code>EvidenceConfig.reference_margin</code></td>
+</tr>
+<tr>
+<td>blur's full-resolution pictures: crop size, when the neighbour's view is shown</td>
+<td><code>preview.CLOSEUP_UM</code>, <code>evidence.SOFT_STRIP</code></td>
+</tr>
+<tr>
+<td>overlay display ranges, shared with the report's charts</td>
+<td><code>qc.DISPLAY</code></td>
+</tr>
+</tbody>
+</table>
+<p>They were set by hand: the Mouse-A stripe must be found as one problem, Mouse-B
+must stay quiet, and each false alarm found on the other datasets was traced
+and fixed. <a href="../validation/">Validation</a> records those cases, and
+<code>tests/test_realdata.py</code> pins the main ones. No labelled set exists yet
+(<a href="../roadmap/">Roadmap</a>).</p>
+<p>No command-line option changes them. From Python:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">liconn_err.detect</span><span class="w"> </span><span class="kn">import</span> <span class="n">DetectConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">liconn_err.report</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_report</span>
+
+<span class="n">build_report</span><span class="p">(</span><span class="s2">"/path/to/results/mouse_a"</span><span class="p">,</span> <span class="n">detect_config</span><span class="o">=</span><span class="n">DetectConfig</span><span class="p">(</span><span class="n">threshold</span><span class="o">=</span><span class="mf">5.0</span><span class="p">))</span>
+</code></pre></div>
+<h2 id="what-reruns-and-what-is-reused">What reruns and what is reused<a class="headerlink" href="#what-reruns-and-what-is-reused" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong><code>analyze</code> skips a stack</strong> whose metrics file has every current column and
+  was made with the same run settings (<code>run.is_current</code>). It does not see a
+  changed formula: after changing how a metric is computed, re-analyze with
+  <code>--overwrite</code>.</li>
+<li><strong><code>report</code> redoes everything else</strong> from the saved metrics: scores, flagged
+  ranges, problems, pictures and volumes. Flagged ranges may be renumbered.</li>
+<li><strong>Seam samples are kept</strong> in <code>seams.json</code>, per pair, while <code>SeamConfig</code>, the
+  dataset and the level are unchanged; <code>seams --overwrite</code> samples again.
+  <code>report</code> only reads them, so changing what counts as a seam (<code>DetectConfig</code>)
+  needs no new samples.</li>
+<li><strong>The cause check's measurements are cached</strong> in <code>evidence.json</code>, per flagged
+  range (its kind, stack, first, last and worst slice, and worst spot: a range
+  detected again with any of them changed is checked again), and dropped when
+  <code>EvidenceConfig</code> changes. Its causes are worked out
+  again from them on every run. After changing what a check measures, delete
+  <code>evidence.json</code>.</li>
+<li><strong>Browsers keep old copies.</strong> Fileglancer sends no <code>Cache-Control</code> header,
+  so a rewritten report or volume may need a hard refresh. Links from the
+  index carry the report's modification time, so they always load the new one.</li>
+</ul>
+<h2 id="rebuilding-every-report">Rebuilding every report<a class="headerlink" href="#rebuilding-every-report" title="Permanent link">&para;</a></h2>
+<p>After a change to detection or the report, rewrite every analysis under
+<code>root</code> (each <code>report</code> also rewrites the index):</p>
+<div class="highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span>d<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>find<span class="w"> </span>/path/to/shared/results<span class="w"> </span>-name<span class="w"> </span>run.json<span class="w"> </span>-printf<span class="w"> </span><span class="s1">'%h\n'</span><span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span>nice<span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>liconn-err<span class="w"> </span>report<span class="w"> </span><span class="s2">"</span><span class="nv">$d</span><span class="s2">"</span>
+<span class="k">done</span>
+</code></pre></div>
+<p>A rebuild takes 1 to 5 minutes for a dataset of 30 stacks and 40 to 60 minutes for one of 400 to
+550 stacks. On a shared
+workstation, run one at a time under <code>nice</code>, and cap the threads
+(<code>OMP_NUM_THREADS=2</code>).</p>
+<h2 id="running-on-the-cluster">Running on the cluster<a class="headerlink" href="#running-on-the-cluster" title="Permanent link">&para;</a></h2>
+<p>See <a href="../cluster/">Running on a cluster</a>. Keep job scripts outside the repository (<code>results/</code> is
+gitignored).</p>
+<h2 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h2>
+<p><code>uv run pytest -q</code> runs on synthetic data. Two files need more and skip
+without it:</p>
+<ul>
+<li><code>tests/test_realdata.py</code> needs the reference analyses under <code>root</code>, named in a
+  <code>[reference]</code> table of the config file (<code>mouse_a = "&lt;dir under root&gt;"</code>,
+  <code>mouse_b = ...</code>), and read access to their <code>dataset.xml</code>.</li>
+<li><code>tests/test_serve.py</code> needs chunkmirage (<code>--extra serve</code>).</li>
+</ul>
+<p><code>tests/test_docs.py</code> fails when a metric column, detection kind, scope or
+  CLI command is missing from the docs.</p>
+<h2 id="conventions">Conventions<a class="headerlink" href="#conventions" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Arrays are (z, y, x); N5 stacks are transposed on read; BigStitcher affines
+  are xyz.</li>
+<li>Sizes and frequencies are set in µm and converted per stack
+  (<a href="../metrics/">Metrics</a>).</li>
+<li>Whole-slice metrics come from one Fourier transform per slice, patch
+  metrics from one batched transform over the patches. Keep new metrics to
+  these two passes.</li>
+<li>High correlation between slices is not "good": blurry neighbours correlate.
+  Read it with the band-limited correlations and the sharpness.</li>
+<li>For ad-hoc checks of tissue, use the detector's <code>valid</code> mask, not <code>fg_frac</code>:
+  the noise in empty fly slices passes <code>fg_frac</code>.</li>
+<li><strong>Give every detection change a causal form.</strong> The aim is to run detection
+  during acquisition, judging each slice from the slices already taken: trailing
+  baselines, nothing from later slices, no registration
+  (<a href="../roadmap/">Roadmap</a>).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.expand", "content.code.copy", "content.action.edit"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

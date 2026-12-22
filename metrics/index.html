@@ -1,0 +1,1284 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Find problem slices in LICONN image stacks and check their cause.">
+      
+      
+      
+        <link rel="canonical" href="https://janeliascicomp.github.io/liconn-err/metrics/">
+      
+      
+        <link rel="prev" href="../cluster/">
+      
+      
+        <link rel="next" href="../detection/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Metrics - liconn-err</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#per-slice-metrics" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="liconn-err" class="md-header__button md-logo" aria-label="liconn-err" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            liconn-err
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Metrics
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="indigo"  aria-label="dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="indigo"  aria-label="light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/JaneliaSciComp/liconn-err" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    liconn-err
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="liconn-err" class="md-nav__button md-logo" aria-label="liconn-err" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    liconn-err
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/JaneliaSciComp/liconn-err" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    liconn-err
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cluster/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running on a cluster
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metrics
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#why-correlation-alone-is-not-enough" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why correlation alone is not enough
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#whole-slice-vs-patch-sharpness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Whole-slice vs. patch sharpness
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metric-columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metric columns
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Metric columns">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tissue-patches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tissue patches
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#z-step-thickness-estimate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        z-step ("thickness") estimate
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../detection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Detection & attribution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data & viewing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    For developers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing & doc policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#why-correlation-alone-is-not-enough" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why correlation alone is not enough
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#whole-slice-vs-patch-sharpness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Whole-slice vs. patch sharpness
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metric-columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metric columns
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Metric columns">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tissue-patches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tissue patches
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#z-step-thickness-estimate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        z-step ("thickness") estimate
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/JaneliaSciComp/liconn-err/edit/main/docs/metrics.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="per-slice-metrics">Per-slice metrics<a class="headerlink" href="#per-slice-metrics" title="Permanent link">&para;</a></h1>
+<p>Every stack is analyzed one z-slice at a time. Each slice is mean-subtracted,
+apodized with a Tukey window, and Fourier transformed once. Almost every metric
+comes from that one spectrum, binned into concentric <strong>rings</strong> of spatial
+frequency (cycles per pixel at the analyzed pyramid level). "Adjacent-slice"
+metrics compare slice <em>z</em> with slice <em>z−k</em>, after the lateral shift between
+them has been compensated.</p>
+<p><strong>Everything is set in physical units</strong> (<code>AnalyzerConfig</code>): frequency bands in
+cycles per µm (<code>bands_um</code>), the patch side in µm (<code>patch_um</code>, 80 µm), and the
+shift-search, DCT-entropy, direction and slope frequency limits. Each stack
+turns them into pixels for its own pixel size (<code>AnalyzerConfig.resolved</code>;
+<code>REFERENCE_PIXEL_UM</code> 0.628), so every pyramid level measures the same detail.
+The defaults are what were tuned in pixels at level 2 of the 0.157 µm
+stacks, so level 2 computes exactly what it did. At level 1 (0.314 µm)
+the patches are 256 px, and at level 0 they are 512 px. A band past a level's
+Nyquist limit (level 3 and coarser for <code>high</code>) is cut off there. The detection
+thresholds on sizes are in µm as well (sideways shifts, local motion), and the
+cause check's edge crops and overlap strips too.</p>
+<table>
+<thead>
+<tr>
+<th>band</th>
+<th>cycles/µm</th>
+<th>periods</th>
+<th>cycles/px at level 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>low</code></td>
+<td>0.016–0.080</td>
+<td>12.6–63 µm (cell bodies)</td>
+<td>0.01–0.05</td>
+</tr>
+<tr>
+<td><code>mid</code></td>
+<td>0.080–0.239</td>
+<td>4.2–12.6 µm</td>
+<td>0.05–0.15</td>
+</tr>
+<tr>
+<td><code>high</code></td>
+<td>0.239–0.557</td>
+<td>1.8–4.2 µm</td>
+<td>0.15–0.35</td>
+</tr>
+</tbody>
+</table>
+<h2 id="why-correlation-alone-is-not-enough">Why correlation alone is not enough<a class="headerlink" href="#why-correlation-alone-is-not-enough" title="Permanent link">&para;</a></h2>
+<p>Two blurry slices look alike. Blur removes fine detail, so what's left is
+smooth, low-frequency content, and that correlates strongly between neighbours.
+Plain Pearson correlation between adjacent slices (<code>ncc1_all</code>) therefore goes
+<strong>up</strong> inside a blurry stripe. On Mouse-A stack 124 it rises from about 0.93 to
+0.98.</p>
+<p>The fix is to correlate <strong>per frequency band</strong>, i.e. Fourier Ring Correlation
+(FRC) between neighbouring slices. In sharp data, fine structure persists from
+one slice to the next, so the <code>mid</code>/<code>high</code> band correlations stay high. In
+blurry data those bands contain only noise, which is independent between
+slices, so their correlation falls. The detector never reads high correlation
+as "good". It reads the band correlations together with the sharpness metrics.</p>
+<h2 id="whole-slice-vs-patch-sharpness">Whole-slice vs. patch sharpness<a class="headerlink" href="#whole-slice-vs-patch-sharpness" title="Permanent link">&para;</a></h2>
+<p>Whole-slice power ratios (<code>hf_ratio</code>, <code>mf_ratio</code>, <code>dcts</code>) respond strongly to
+blur, but also to large objects. A blood vessel passing through the field adds
+a lot of low-frequency power, and because it crosses neighbouring stacks at the
+same depth it mimics a stripe. The detector therefore scores blur with the
+<strong>patch</strong> metrics. Each slice is cut into 80 µm patches (128 px at level 2); within each patch,
+fine-scale power is compared with the patch's own coarse-scale power, and the
+median over tissue patches is kept. On real slices (affected ÷ reference
+depth):</p>
+<table>
+<thead>
+<tr>
+<th>metric</th>
+<th>Mouse-A blurry stripe</th>
+<th>Mouse-B vessel (sharp)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hf_ratio</code> (whole slice)</td>
+<td>0.06–0.12</td>
+<td>0.32–0.35</td>
+</tr>
+<tr>
+<td><code>patch_hf</code></td>
+<td>0.29–0.35</td>
+<td>0.96–1.00</td>
+</tr>
+<tr>
+<td><code>patch_mf</code></td>
+<td>0.32–0.48</td>
+<td>0.94–0.95</td>
+</tr>
+<tr>
+<td><code>patch_dcts</code></td>
+<td>0.69–0.77</td>
+<td>0.96–0.97</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The one-image FRC does not see this blur at level 2,</strong> so it is reported
+but not scored. It splits a slice into two half-images (the even and the odd
+pixels along both axes) and finds the frequency where their correlation falls
+to 1/7: where detail sinks into noise. These images are bright enough that
+the stripe's weakened fine detail stays above the noise down to the finest
+scale level 2 holds. In Mouse-A stack 124 the cutoff sits at that limit
+(2.55 µm periods) in clean and blurry slices alike, and at level 1 it is
+1.28 µm against 1.32. Only at full resolution does it separate them: 0.83 µm
+in clean slices, 1.05 µm in the stripe (19 and 5 slices sampled). The
+patch measures see the stripe at level 2 (the table above).</p>
+<p>Until this was fixed, the two half-images were moved half a pixel diagonally
+apart instead of onto each other. The FRC then measured that misalignment:
+<code>frc_cutoff</code> read about 0.12 cycles/px in every slice of every dataset, blurry
+or not. Metrics computed before the fix keep those values until re-analyzed
+with <code>--overwrite</code>; nothing in detection or the report reads them.</p>
+<p>The per-patch values behind these medians are also saved, for every patch of
+every slice, in <code>metrics/tile_&lt;id&gt;_patches.npz</code> (<code>hf</code>, <code>mf</code>, <code>dcts</code>, <code>mean</code>,
+each shaped slices × patch rows × patch columns). The
+<a href="../data/#live-error-overlays">error overlays</a> are built from them.</p>
+<h2 id="metric-columns">Metric columns<a class="headerlink" href="#metric-columns" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>column</th>
+<th>definition</th>
+<th>flags</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>z</code></td>
+<td>slice index at the analysis level</td>
+<td></td>
+</tr>
+<tr>
+<td><code>mean</code></td>
+<td>mean intensity</td>
+<td>illumination/laser changes, bleaching</td>
+</tr>
+<tr>
+<td><code>std</code></td>
+<td>intensity standard deviation</td>
+<td>empty / blank slices (<code>0</code>)</td>
+</tr>
+<tr>
+<td><code>p01</code>, <code>p50</code>, <code>p99</code></td>
+<td>1st/50th/99th intensity percentiles (2× subsampled)</td>
+<td>dynamic range, background drift</td>
+</tr>
+<tr>
+<td><code>sat_frac</code></td>
+<td>fraction of pixels at the saturation value (dtype max unless configured)</td>
+<td>detector saturation</td>
+</tr>
+<tr>
+<td><code>zero_frac</code></td>
+<td>fraction of pixels equal to 0</td>
+<td>blank slices</td>
+</tr>
+<tr>
+<td><code>fg_frac</code></td>
+<td>fraction of pixels above a per-stack Otsu threshold</td>
+<td>out-of-tissue slices (excluded from detection)</td>
+</tr>
+<tr>
+<td><code>hf_ratio</code></td>
+<td>power in <code>high</code> ÷ power in <code>low</code> (radially averaged power spectrum)</td>
+<td>blur</td>
+</tr>
+<tr>
+<td><code>mf_ratio</code></td>
+<td>power in <code>mid</code> ÷ power in <code>low</code></td>
+<td>blur</td>
+</tr>
+<tr>
+<td><code>spectral_slope</code></td>
+<td>slope of log power vs log frequency over 0.032–0.48 cycles/µm (0.02–0.3 cycles/px at level 2)</td>
+<td>blur (steeper = blurrier), noise (flatter)</td>
+</tr>
+<tr>
+<td><code>dcts</code></td>
+<td>normalized DCT Shannon entropy (Royer et al. 2016, used for light-sheet autofocus)</td>
+<td>blur</td>
+</tr>
+<tr>
+<td><code>frc_cutoff</code></td>
+<td>one-image FRC resolution: frequency where the FRC between the (even,even) and (odd,odd) pixel sub-lattices drops below 1/7, in cycles/px; at most about 0.25, the sub-lattices' limit</td>
+<td>blur or loss of SNR (at full resolution; see above)</td>
+</tr>
+<tr>
+<td><code>frc_mid</code></td>
+<td>mean one-image FRC over the <code>mid</code> band</td>
+<td>SNR at mid frequencies</td>
+</tr>
+<tr>
+<td><code>patch_hf</code></td>
+<td>median over tissue patches (<code>patch_um</code> 80 µm) of <code>high</code> ÷ <code>low</code> band power within the patch</td>
+<td><strong>blur (primary)</strong>: robust to large objects</td>
+</tr>
+<tr>
+<td><code>patch_mf</code></td>
+<td>same, <code>mid</code> ÷ <code>low</code></td>
+<td><strong>blur (primary)</strong></td>
+</tr>
+<tr>
+<td><code>patch_dcts</code></td>
+<td>median DCTS over tissue patches</td>
+<td><strong>blur (primary)</strong></td>
+</tr>
+<tr>
+<td><code>patch_frac</code></td>
+<td>fraction of patches used (patches darker than 0.6× the median patch mean, e.g. vessel lumen or empty space, are skipped)</td>
+<td>coverage of the patch metrics</td>
+</tr>
+<tr>
+<td><code>patch_sx</code>, <code>patch_sy</code></td>
+<td>per tissue patch, power on the spectrum's axis line (structure elongated along image x, resp. y) over the mean power at the same radii (0.032–0.56 cycles/µm, median over rings); the slice's 90th percentile over tissue patches</td>
+<td><strong>stripes and shadows</strong> along the light sheet (about 1 for tissue)</td>
+</tr>
+<tr>
+<td><code>patch_an</code></td>
+<td>per tissue patch, fine-detail power within 30° of the x frequency axis over that within 30° of the y axis; median over tissue patches</td>
+<td><strong>directional blur</strong> (motion, astigmatism): ordinary blur lowers both alike</td>
+</tr>
+<tr>
+<td><code>shift_y</code>, <code>shift_x</code></td>
+<td>lateral shift (px) of this slice relative to the previous one, by phase correlation (frequencies ≤ 0.48 cycles/µm, sub-pixel parabolic peak); the detector turns it into µm</td>
+<td>sideways shifts (jitter), drift</td>
+</tr>
+<tr>
+<td><code>pc_peak</code></td>
+<td>normalized phase-correlation peak height (0–1)</td>
+<td>reliability of the shift; low when slices are blurry or unrelated</td>
+</tr>
+<tr>
+<td><code>ncc{k}_all</code></td>
+<td>correlation with slice <em>z−k</em> over all frequencies (≈ Pearson), after shift compensation</td>
+<td>see note above: high when blurry</td>
+</tr>
+<tr>
+<td><code>ncc{k}_low</code>, <code>ncc{k}_mid</code>, <code>ncc{k}_high</code></td>
+<td>band-limited correlation (coarse FRC) with slice <em>z−k</em></td>
+<td>sudden changes between slices, skipped slices, blur (high band)</td>
+</tr>
+<tr>
+<td><code>ncc{k}_&lt;band&gt;</code> for custom bands</td>
+<td>same, for any extra band in <code>AnalyzerConfig.bands</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>dz_um</code></td>
+<td>estimated spacing (µm) between this slice and the previous one (see below)</td>
+<td>spacing jumps (z-step errors), stuck/skipped steps, stack-to-stack thickness differences</td>
+</tr>
+</tbody>
+</table>
+<p><code>k</code> runs from 1 to <code>AnalyzerConfig.max_lag</code> (default 2).</p>
+<p>Each patch is also compared with the same patch of the previous slice
+(<code>analyzer.patch_pairs</code>, saved in the patch grids as <code>nc</code>, <code>ly</code>, <code>lx</code>). <code>ly</code>
+and <code>lx</code> are its own shift beyond the whole slice's, by phase correlation. <code>nc</code>
+is its mid-band correlation after undoing both shifts, so a region that only
+moved still matches. Each patch counts on its own, so a bright or flat region
+cannot outweigh the rest as it does in the whole-slice correlation. <code>report</code>
+turns these into per-slice columns (<code>qc.local_summaries</code>):</p>
+<ul>
+<li><code>local_dec_patches</code>, <code>local_motion_patches</code> (with the group's patch row and
+  column), which flag <code>local_discontinuity</code> and <code>local_motion</code>;</li>
+<li><code>dec_field_frac</code>, the share of tissue patches decorrelating 1.5× their own
+  baseline. A stage step lowers the correlation everywhere;</li>
+<li><code>moving_frac</code>, the share that did not move with the slice: shifted 1.26 µm or more (2 px at
+  level 2) beyond the slice's shift, or too far to measure (beyond 8 px, where the patch's own
+  shift is not kept). About 0 when the stage moved the whole field; most of the tissue when the
+  slice's shift followed something else, such as one bright object in sparse tissue. A sideways
+  shift is flagged only where it is at most <code>jitter_max_moving</code> (0.5).</li>
+</ul>
+<p>The stripe measures are taken per patch, inside tissue, because a straight
+tissue edge across a slice concentrates power on the same axis line. On the
+reference data, slices give <code>patch_sx</code> 1.0–1.5 and <code>patch_sy</code> 0.7–1.0, and
+single patches of aligned fibres reach 3–4. <code>patch_an</code> is 0.5–0.9 everywhere:
+fine detail is a little weaker along x in every dataset.</p>
+<h3 id="tissue-patches">Tissue patches<a class="headerlink" href="#tissue-patches" title="Permanent link">&para;</a></h3>
+<p><code>report</code> recomputes the patch metrics from the saved patch grids, over
+each stack's <strong>tissue patches</strong> (<code>qc.patch_summaries</code>). A patch is tissue when
+it has structure, and its mean is at least the stack's <strong>tissue floor</strong> as well
+as 0.6× its slice's median (<code>qc.tissue_mask</code>).</p>
+<p><strong>Structure, not noise alone.</strong> A tissue patch's fine/coarse ratio (<code>hf</code>, the
+patch's high over its low band) is under 2 (<code>analyzer.TISSUE_MAX_HF</code>). Noise
+spreads its power over every frequency, so a patch of noise alone has a ratio
+of 5–30 however bright it is. Tissue puts its power at coarse scales: 99% of
+the tissue patches of the mouse datasets and Fly-A are at 1 or less, and
+blur lowers the ratio further, so the test does not move with blur. Brightness alone let noise
+through where the empty background reaches the tissue floor: in Fly-B the
+background is 207–222 and the floor 213, and 29% of its "tissue" patches had
+the spectrum of its empty background. In the other datasets at most 0.02% of
+tissue patches reach 2. The test is per patch, so the streaming pass applies
+it too (<code>analyzer.tissue_patches</code>). A stack's own floor (<code>qc.tissue_floor</code>) is the Otsu
+split of the logs of every patch mean in the stack, when that split separates
+empty space from tissue (the two groups at least 1.5× apart); in a stack that
+is tissue throughout it is 0.6× the median patch mean. A patch's mean is the
+same whether the patch is blurry or sharp, so unlike <code>fg_frac</code> the floor does
+not move with blur. The slice-relative test alone, all a streaming pass can
+apply, keeps empty patches once a slice is more than half empty, at a tilted
+tissue surface. The noise in them then reads as blur, or as fine detail many
+times above normal.</p>
+<p><strong>The floor has a dataset-wide minimum.</strong> A stack's floor is at least 0.75×
+(<code>qc.DATASET_FLOOR_FRAC</code>) the median of all stacks' own floors
+(<code>qc.dataset_floor</code>, <code>qc.tile_floor</code>). A stack of empty background has no
+brightness split, and its fallback floor (a share of its own median) sits
+below that background. Every patch then counted as tissue, and its noise read
+as fine detail and blur. In the fly data such a stack's patches are all
+200–214 and its own floor is 127; the dataset's median floor is 361, so its
+minimum is 271. On the mouse references the minimum (240 in Mouse-A, 211 in
+Mouse-B) is under every stack's own floor, so nothing changes there. The same
+floor applies wherever the patch metrics are recomputed: the per-slice columns
+(<code>qc.tile_metrics</code>, <code>qc.patch_summaries</code>), the local-blur volume
+(<code>qc.patch_blur_scores</code>) and the one-sided measure (<code>qc.field_gradient</code>; see
+<a href="../detection/#one-sided-blur-across-the-field">One-sided blur</a>).</p>
+<p>The same pass adds <code>tissue_cov</code>, the share of a slice's patches with structure
+at or above the floor: how much of the slice is tissue. Slices under
+<code>min_tissue_cov</code> (10%: 4 of a slice's 40 patches of 80 µm) are out of tissue,
+like those under the <code>fg_frac</code> floor. On one or two patches the patch measures
+are what those patches hold, not how the slice was imaged: two patches of
+aligned fibres read as directional blur.
+It also adds <code>feature_cov</code>, the share of the patches with features: those whose mid band
+(detail 4 to 13 µm across) holds at least <code>analyzer.FEATURE_MIN_FS</code> (10) times the power per frequency bin
+of the highest sizes, where only noise is (<code>fs</code>, a patch measure), after a quadratic surface
+(brightness trends and glows) is fitted out of the patch. Smooth haze, such as Fly-A's
+deep slices and the glow around the tissue, is bright and not noise, so it counts in
+<code>tissue_cov</code>, but it keeps 0-5 (the slopes of its edges up to 10, their sharpest corners more); blurred cells keep 10 and up, the very softest 5-10, and sharp tissue has 50 and above
+(random slices of four datasets: 5th percentile 51-85). The two earlier tries failed: the
+mid/coarse power ratio (<code>mf</code>) called a patch with one bright blob smooth, and the mid band's
+contrast over the brightness called bright cell bodies smooth. Analyses made before <code>fs</code> was
+saved still use <code>mf</code> until they are re-run (<code>analyze --overwrite</code>). The noise band starts where the high band
+ends, and no higher than 0.4 cycles/px (<code>analyzer.NOISE_BAND_FROM</code>), so that coarse pixels (from about 0.72 µm)
+still have one; where no mid band is left below it (pixels of about 5 µm and up) <code>fs</code> is empty and <code>mf</code> is used. Detection does not use it
+(strong blur lowers <code>fs</code> too, so gating the blur check on it would hide the blur); each flagged
+range records it (<code>detail.features</code>, as <code>detail.tissue</code>) and the report's "structure in at least … of the slice"
+slider filters by it.
+Measures between a slice and the one before it (shift, correlation, spacing,
+local changes) need at least <code>min_usable_cov</code> (50%: 20 patches) of both slices,
+and the x/y balance of fine detail of its own slice
+(<a href="../detection/#flagged-ranges-and-their-kinds">Detection</a>).</p>
+<h2 id="z-step-thickness-estimate">z-step ("thickness") estimate<a class="headerlink" href="#z-step-thickness-estimate" title="Permanent link">&para;</a></h2>
+<p>Expanded tissue has, statistically, the same structure in every direction.
+Under that assumption, the correlation between two slices a distance <em>d</em> apart
+equals the lateral autocorrelation of one slice at a lateral distance <em>d</em>.
+<code>dz_um</code> measures the full-band decorrelation <code>−ln(ncc1_all)</code> between adjacent
+slices. It then finds the lateral distance at which the slices' own
+autocorrelation decays by the same amount. That autocorrelation is the Hankel
+transform of the ring power spectrum.</p>
+<ul>
+<li>The estimate recovers the true spacing in synthetic isotropic volumes (1, 2
+  and 3 voxel steps within about 2% at high SNR; about 10–20% at low SNR).</li>
+<li><strong>Band-limited correlations must not be used for this.</strong> Filtering in the
+  lateral plane breaks the isotropy equivalence, and the low band
+  overestimated spacing by 2.5× in tests.</li>
+<li>On real data the estimate is biased low. The light-sheet's axial blur makes
+  adjacent slices look closer than they are (Mouse-A: about 0.55 µm against the
+  1.0 µm nominal step). It is still useful <strong>relatively</strong>: along z within a
+  stack (step errors) and across stacks (<code>tile_z_step</code>).</li>
+<li>Blur also changes it, so a z-step is not flagged on slices where blur or an
+  intensity change already explains it.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.expand", "content.code.copy", "content.action.edit"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

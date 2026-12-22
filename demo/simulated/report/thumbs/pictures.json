@@ -1,0 +1,544 @@
+[
+ {
+  "kind": "event",
+  "issue": [
+   "blur",
+   0,
+   150
+  ],
+  "file": "thumbs/event_blur_0_150.png",
+  "setup": 0,
+  "event_kind": "blur",
+  "panels": [
+   "slice 172 (flagged)",
+   "slice 211: normal sharpness, same kind of tissue, 39 slices away"
+  ],
+  "size_px": 255,
+  "corner_yx": [
+   0,
+   257
+  ],
+  "windows": [
+   [
+    293.0,
+    1886.0
+   ],
+   [
+    293.0,
+    1886.0
+   ]
+  ],
+  "side": {
+   "z0": 30,
+   "z1": 309,
+   "cols_per_slice": 1.5924,
+   "y": 64,
+   "window": [
+    295.9,
+    1990.7
+   ],
+   "file": "thumbs/event_blur_0_150_side.png"
+  },
+  "closeup": {
+   "panels": [
+    "slice 172 (flagged)",
+    "slice 211: normal sharpness, same kind of tissue"
+   ],
+   "size_px": 127,
+   "um": 79.8,
+   "windows": [
+    [
+     296.0,
+     1732.7
+    ],
+    [
+     289.0,
+     2184.4
+    ]
+   ],
+   "file": "thumbs/event_blur_0_150_close.png",
+   "edge_rel": 0.602,
+   "expected": 0.417
+  },
+  "overlap": {
+   "panels": [
+    "stack 0, slice 172 (flagged)",
+    "neighbouring stack 1, its slice 172: the same place"
+   ],
+   "size_px": 112,
+   "um": 70.3,
+   "centre_xy": [
+    456.0,
+    64.0
+   ],
+   "windows": [
+    [
+     293.0,
+     1724.4
+    ],
+    [
+     294.0,
+     1737.3
+    ]
+   ],
+   "file": "thumbs/event_blur_0_150_overlap.png",
+   "tile": 1,
+   "this": 0.157,
+   "neighbour": 0.158
+  }
+ },
+ {
+  "kind": "event",
+  "issue": [
+   "blur",
+   0,
+   300
+  ],
+  "file": "thumbs/event_blur_0_300.png",
+  "setup": 0,
+  "event_kind": "blur",
+  "panels": [
+   "slice 300 (flagged)",
+   "slice 272: normal sharpness, same kind of tissue, 28 slices away"
+  ],
+  "size_px": 255,
+  "corner_yx": [
+   0,
+   257
+  ],
+  "windows": [
+   [
+    292.0,
+    1721.8
+   ],
+   [
+    292.0,
+    1721.8
+   ]
+  ],
+  "side": {
+   "z0": 180,
+   "z1": 399,
+   "cols_per_slice": 1.5924,
+   "y": 64,
+   "window": [
+    294.1,
+    1910.1
+   ],
+   "file": "thumbs/event_blur_0_300_side.png"
+  },
+  "closeup": {
+   "panels": [
+    "slice 300 (flagged)",
+    "slice 272: normal sharpness, same kind of tissue"
+   ],
+   "size_px": 127,
+   "um": 79.8,
+   "windows": [
+    [
+     316.0,
+     1464.7
+    ],
+    [
+     287.0,
+     1871.5
+    ]
+   ],
+   "file": "thumbs/event_blur_0_300_close.png",
+   "edge_rel": 0.278,
+   "expected": 0.276
+  },
+  "overlap": {
+   "panels": [
+    "stack 0, slice 300 (flagged)",
+    "neighbouring stack 1, its slice 300: the same place"
+   ],
+   "size_px": 112,
+   "um": 70.3,
+   "centre_xy": [
+    456.0,
+    64.0
+   ],
+   "windows": [
+    [
+     326.0,
+     1485.4
+    ],
+    [
+     298.0,
+     2120.9
+    ]
+   ],
+   "file": "thumbs/event_blur_0_300_overlap.png",
+   "tile": 1,
+   "this": 0.073,
+   "neighbour": 5.689
+  }
+ },
+ {
+  "kind": "event",
+  "issue": [
+   "unrelated_frame",
+   1,
+   240
+  ],
+  "file": "thumbs/event_unrelated_frame_1_240.png",
+  "setup": 1,
+  "event_kind": "unrelated_frame",
+  "panels": [
+   "slice 239",
+   "slice 240 (flagged)",
+   "slice 241"
+  ],
+  "size_px": 255,
+  "corner_yx": [
+   65,
+   65
+  ],
+  "windows": [
+   [
+    295.0,
+    2162.0
+   ],
+   [
+    295.0,
+    2162.0
+   ],
+   [
+    295.0,
+    2162.0
+   ]
+  ]
+ },
+ {
+  "kind": "event",
+  "issue": [
+   "seam",
+   1,
+   7
+  ],
+  "file": "thumbs/event_seam_1_7.png",
+  "setup": 1,
+  "event_kind": "seam",
+  "panels": [
+   "as registered: stack 1 | stack 2",
+   "lined up: stack 2 moved 3.8 \u00b5m (x -0.0, y -3.8)"
+  ],
+  "size_px": 128,
+  "rows": [
+   {
+    "label": "side view",
+    "across": "x",
+    "across_dir": 1,
+    "down": "z",
+    "at": 0.0
+   },
+   {
+    "label": "from above",
+    "across": "y",
+    "across_dir": 1,
+    "down": "x",
+    "at": 0.5706
+   }
+  ]
+ },
+ {
+  "kind": "event",
+  "issue": [
+   "jitter",
+   1,
+   100
+  ],
+  "file": "thumbs/event_jitter_1_100.png",
+  "setup": 1,
+  "event_kind": "jitter",
+  "panels": [
+   "slice 99",
+   "slice 100 (flagged)",
+   "slice 101"
+  ],
+  "size_px": 255,
+  "corner_yx": [
+   65,
+   65
+  ],
+  "windows": [
+   [
+    288.0,
+    2060.0
+   ],
+   [
+    288.0,
+    2060.0
+   ],
+   [
+    288.0,
+    2060.0
+   ]
+  ]
+ },
+ {
+  "kind": "event",
+  "issue": [
+   "blur",
+   1,
+   3
+  ],
+  "file": "thumbs/event_blur_1_3.png",
+  "setup": 1,
+  "event_kind": "blur",
+  "panels": [
+   "slice 3 (flagged)",
+   "slice 31: normal sharpness, same kind of tissue, 28 slices away"
+  ],
+  "size_px": 255,
+  "corner_yx": [
+   257,
+   65
+  ],
+  "windows": [
+   [
+    288.0,
+    2058.0
+   ],
+   [
+    288.0,
+    2058.0
+   ]
+  ],
+  "side": {
+   "z0": 0,
+   "z1": 123,
+   "cols_per_slice": 1.5924,
+   "y": 448,
+   "window": [
+    295.7,
+    1875.4
+   ],
+   "file": "thumbs/event_blur_1_3_side.png"
+  },
+  "closeup": {
+   "panels": [
+    "slice 3 (flagged)",
+    "slice 31: normal sharpness, same kind of tissue"
+   ],
+   "size_px": 127,
+   "um": 79.8,
+   "windows": [
+    [
+     287.0,
+     1884.4
+    ],
+    [
+     311.0,
+     1999.6
+    ]
+   ],
+   "file": "thumbs/event_blur_1_3_close.png",
+   "edge_rel": 1.124,
+   "expected": 0.783
+  },
+  "overlap": {
+   "panels": [
+    "stack 1, slice 3 (flagged)",
+    "neighbouring stack 0, its slice 3: the same place"
+   ],
+   "size_px": 112,
+   "um": 70.3,
+   "centre_xy": [
+    456.0,
+    448.0
+   ],
+   "windows": [
+    [
+     284.0,
+     2146.0
+    ],
+    [
+     283.0,
+     2132.3
+    ]
+   ],
+   "file": "thumbs/event_blur_1_3_overlap.png",
+   "tile": 0,
+   "this": 0.776,
+   "neighbour": 0.776
+  }
+ },
+ {
+  "kind": "event",
+  "issue": [
+   "blur",
+   2,
+   150
+  ],
+  "file": "thumbs/event_blur_2_150.png",
+  "setup": 2,
+  "event_kind": "blur",
+  "panels": [
+   "slice 188 (flagged)",
+   "slice 211: normal sharpness, same kind of tissue, 23 slices away"
+  ],
+  "size_px": 255,
+  "corner_yx": [
+   257,
+   257
+  ],
+  "windows": [
+   [
+    300.0,
+    1851.0
+   ],
+   [
+    300.0,
+    1851.0
+   ]
+  ],
+  "side": {
+   "z0": 30,
+   "z1": 309,
+   "cols_per_slice": 1.5924,
+   "y": 448,
+   "window": [
+    295.9,
+    2118.1
+   ],
+   "file": "thumbs/event_blur_2_150_side.png"
+  },
+  "closeup": {
+   "panels": [
+    "slice 188 (flagged)",
+    "slice 211: normal sharpness, same kind of tissue"
+   ],
+   "size_px": 127,
+   "um": 79.8,
+   "windows": [
+    [
+     304.0,
+     1597.4
+    ],
+    [
+     303.0,
+     2294.1
+    ]
+   ],
+   "file": "thumbs/event_blur_2_150_close.png",
+   "edge_rel": 0.677,
+   "expected": 0.418
+  },
+  "overlap": {
+   "panels": [
+    "stack 2, slice 188 (flagged)",
+    "neighbouring stack 1, its slice 188: the same place"
+   ],
+   "size_px": 112,
+   "um": 70.3,
+   "centre_xy": [
+    856.0,
+    448.0
+   ],
+   "windows": [
+    [
+     293.4,
+     1683.4
+    ],
+    [
+     295.0,
+     1738.0
+    ]
+   ],
+   "file": "thumbs/event_blur_2_150_overlap.png",
+   "tile": 1,
+   "this": 0.186,
+   "neighbour": 0.182
+  }
+ },
+ {
+  "kind": "event",
+  "issue": [
+   "blur",
+   1,
+   150
+  ],
+  "file": "thumbs/event_blur_1_150.png",
+  "setup": 1,
+  "event_kind": "blur",
+  "panels": [
+   "slice 187 (flagged)",
+   "slice 210: normal sharpness, same kind of tissue, 23 slices away"
+  ],
+  "size_px": 255,
+  "corner_yx": [
+   257,
+   65
+  ],
+  "windows": [
+   [
+    296.0,
+    1923.0
+   ],
+   [
+    296.0,
+    1923.0
+   ]
+  ],
+  "side": {
+   "z0": 30,
+   "z1": 309,
+   "cols_per_slice": 1.5924,
+   "y": 448,
+   "window": [
+    300.8,
+    1995.4
+   ],
+   "file": "thumbs/event_blur_1_150_side.png"
+  },
+  "closeup": {
+   "panels": [
+    "slice 187 (flagged)",
+    "slice 210: normal sharpness, same kind of tissue"
+   ],
+   "size_px": 127,
+   "um": 79.8,
+   "windows": [
+    [
+     297.0,
+     1856.1
+    ],
+    [
+     301.0,
+     2029.8
+    ]
+   ],
+   "file": "thumbs/event_blur_1_150_close.png",
+   "edge_rel": 0.674,
+   "expected": 0.421
+  },
+  "overlap": {
+   "panels": [
+    "stack 1, slice 187 (flagged)",
+    "neighbouring stack 2, its slice 187: the same place"
+   ],
+   "size_px": 112,
+   "um": 70.3,
+   "centre_xy": [
+    856.0,
+    448.0
+   ],
+   "windows": [
+    [
+     297.0,
+     1757.8
+    ],
+    [
+     297.0,
+     1754.1
+    ]
+   ],
+   "file": "thumbs/event_blur_1_150_overlap.png",
+   "tile": 2,
+   "this": 0.179,
+   "neighbour": 0.181
+  }
+ }
+]

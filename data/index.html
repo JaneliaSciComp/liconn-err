@@ -1,0 +1,1367 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Find problem slices in LICONN image stacks and check their cause.">
+      
+      
+      
+        <link rel="canonical" href="https://janeliascicomp.github.io/liconn-err/data/">
+      
+      
+        <link rel="prev" href="../detection/">
+      
+      
+        <link rel="next" href="../validation/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Data & viewing - liconn-err</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#data-and-viewing" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="liconn-err" class="md-header__button md-logo" aria-label="liconn-err" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            liconn-err
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Data & viewing
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="indigo"  aria-label="dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="indigo"  aria-label="light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/JaneliaSciComp/liconn-err" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    liconn-err
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="liconn-err" class="md-nav__button md-logo" aria-label="liconn-err" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    liconn-err
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/JaneliaSciComp/liconn-err" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    liconn-err
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cluster/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running on a cluster
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../detection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Detection & attribution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data & viewing
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data & viewing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#input-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Input layout
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#viewing-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Viewing results
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Viewing results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fileglancer-data-links" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fileglancer data links
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#local-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Local configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#neuroglancer-links" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Neuroglancer links
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-is-at-a-spot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is at a spot
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#error-volumes-on-disk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Error volumes on disk
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#live-error-overlays" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Live error overlays
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    For developers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing & doc policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#input-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Input layout
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#viewing-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Viewing results
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Viewing results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fileglancer-data-links" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fileglancer data links
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#local-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Local configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#neuroglancer-links" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Neuroglancer links
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-is-at-a-spot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is at a spot
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#error-volumes-on-disk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Error volumes on disk
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#live-error-overlays" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Live error overlays
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/JaneliaSciComp/liconn-err/edit/main/docs/data.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="data-and-viewing">Data and viewing<a class="headerlink" href="#data-and-viewing" title="Permanent link">&para;</a></h1>
+<h2 id="input-layout">Input layout<a class="headerlink" href="#input-layout" title="Permanent link">&para;</a></h2>
+<p>The acquisitions are BigStitcher projects. Each xy position is imaged
+through all its depths as one <strong>stack</strong> (BigStitcher calls it a tile; its id
+is the <code>ViewSetup</code> id, <code>setup</code>):</p>
+<ul>
+<li><code>dataset.xml</code>: one <code>ViewSetup</code> per stack (size, voxel size, e.g.
+  0.157 × 0.157 × 1.0 µm), plus <code>ViewRegistrations</code> (calibration and stitching
+  affines).</li>
+<li>Stacks are stored either as<ul>
+<li><code>bdv.multimg.zarr</code>: one OME-Zarr v0.5 / zarr v3 group per stack
+  (<code>dataset.ome.zarr/s&lt;setup&gt;-t0.zarr</code>), with pyramid levels <code>0…4</code>
+  (levels 1–2 downsample xy only; arrays are (z, y, x), or (t, c, z, y, x)
+  read at the first time point and channel), or</li>
+<li><code>bdv.n5</code>: <code>dataset.n5/setup&lt;id&gt;/timepoint&lt;t&gt;/s&lt;level&gt;</code>, stored in xyz
+  order and transposed to (z, y, x) on read.</li>
+</ul>
+</li>
+</ul>
+<p>A split dataset (BigStitcher's <code>dataset.split.xml</code>, loader
+<code>split.viewerimgloader</code>) cuts every stack into overlapping blocks, each with
+its own registration. It reads as its blocks (<code>Tile.source</code> is the stack a
+block is cut from). <code>liconn-err seams DIR --xml dataset.split.xml</code> checks its
+alignment against an analysis of the stacks; analyzing the blocks themselves
+as stacks is not supported by the report.</p>
+<p>A stack's world position is the composition of its registration affines
+(outermost transform listed first). Its z offset, divided by the calibration
+z-scale, gives its position on the shared depth axis used for attribution
+(<code>global_z</code> in <code>events.json</code>).</p>
+<h2 id="viewing-results">Viewing results<a class="headerlink" href="#viewing-results" title="Permanent link">&para;</a></h2>
+<h3 id="fileglancer-data-links">Fileglancer data links<a class="headerlink" href="#fileglancer-data-links" title="Permanent link">&para;</a></h3>
+<p>A Fileglancer data link serves a shared directory over HTTPS. Its CORS is
+open to any origin: the response echoes the requesting page's origin, so
+Neuroglancer served from anywhere can read it. The URL is the sharing key
+followed by the <strong>absolute</strong> path:</p>
+<div class="highlight"><pre><span></span><code>https://fileglancer.int.janelia.org/files/&lt;key&gt;/path/to/data/...
+</code></pre></div>
+<p>A data link serves files only; a directory URL answers <code>NoSuchKey</code>. The
+report's <strong>files</strong> links therefore open the Fileglancer file browser,
+<code>https://fileglancer.int.janelia.org/browse/&lt;share&gt;/&lt;path within share&gt;</code>.</p>
+<p>The key only covers its own directory: a sibling directory returns 404
+through it. It also gives read access to everything under that directory, so
+no keys or paths are committed. Data links (directory → key) and file shares
+(mount point → share name) are set in the
+<a href="#local-configuration">config file</a>. Without them the reports still work, but
+the viewer has no stacks or overlays and there are no <strong>files</strong> links. Data
+links can also be given in the environment as <code>DIR=KEY</code> pairs separated by
+<code>;</code>, which override the file (<code>liconn_err.links.data_links</code>):</p>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">LICONN_ERR_DATA_LINKS</span><span class="o">=</span><span class="s2">"/path/to/my/dir=&lt;key&gt;"</span>
+</code></pre></div>
+<h3 id="local-configuration">Local configuration<a class="headerlink" href="#local-configuration" title="Permanent link">&para;</a></h3>
+<p>Settings that name personal paths or carry keys stay out of the repository, in
+a TOML file (<code>liconn_err.config</code>). The first of these that exists is used:</p>
+<ol>
+<li>the file named by <code>$LICONN_ERR_CONFIG</code>;</li>
+<li><code>liconn-err.toml</code> in the working directory (gitignored in the checkout);</li>
+<li><code>~/.config/liconn-err/config.toml</code> (or under <code>$XDG_CONFIG_HOME</code>).</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="n">root</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"/path/to/shared/results"</span><span class="w">   </span><span class="c1"># analyze without --out writes here</span>
+
+<span class="k">[data_links]</span><span class="w">                       </span><span class="c1"># directory = Fileglancer sharing key</span>
+<span class="s2">"/path/to/acquisitions"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"&lt;key&gt;"</span><span class="w">  </span><span class="c1"># the stacks, for the viewer</span>
+<span class="s2">"/path/to/shared/results"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"&lt;key&gt;"</span>
+
+<span class="k">[file_shares]</span><span class="w">                      </span><span class="c1"># mount point = Fileglancer file share name</span>
+<span class="s2">"/path/to"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"path_to"</span>
+</code></pre></div>
+<p>A data link for the acquisitions puts the stacks in the viewer. One for <code>root</code>
+lets every report written there open from Fileglancer with its error overlays.
+Fileglancer lists the file share names at
+<code>https://fileglancer.int.janelia.org/api/file-share-paths</code>. The tests ignore
+any config file.</p>
+<h3 id="neuroglancer-links">Neuroglancer links<a class="headerlink" href="#neuroglancer-links" title="Permanent link">&para;</a></h3>
+<p>A flagged range's link opens <code>neuroglancer-demo.appspot.com</code> with:</p>
+<ul>
+<li>global dimensions <code>x, y, z</code> in level-0 voxels (OME-Zarr stacks declare
+  scale 1 per level-0 voxel);</li>
+<li>the flagged stack as its own layer (<code>stack &lt;name&gt;</code>), drawn on top of a
+  <code>nearby stacks</code> layer with the affected and neighbouring stacks (up to 8 more,
+  one <code>zarr://</code> source each). Each source is placed at its BigStitcher world
+  offset by a translation-only source transform. A (t, c, z, y, x) stack (the
+  fly data) gets a transform of that rank, with t and c as local dimensions
+  (<code>t'</code>, <code>c'</code>; <code>Dataset.lead_axes</code>): Neuroglancer ignores a transform whose
+  rank differs from the source's and would draw every such stack at the origin.
+  Stack layers are opaque, so
+  where stacks overlap the flagged stack's own data shows. (Neuroglancer's
+  default opacity, 0.5, would mix overlapping stacks and halve brightness.)</li>
+<li>per-stack auto contrast: each layer's <code>invlerp</code> range is that stack's median
+  1st–99th intensity percentile over tissue slices, taken from the saved
+  metrics. Neuroglancer's default uint16 range would otherwise show these
+  ~200–4000-count stacks as black;</li>
+<li>the cursor centred on the flagged stack at the flagged range's worst slice, in
+  <code>4panel</code> layout, so the xz/yz views show the stripe.</li>
+</ul>
+<p><code>report.html</code> embeds the same viewer (<code>neuroglancer-demo.appspot.com</code> in an
+iframe). Clicking a problem's <strong>first flagged slice</strong> / <strong>worst slice</strong> / <strong>last flagged slice</strong>, a stack on the
+map, a heatmap cell, a crop in a picture or a flagged range's <strong>show</strong> button loads the 40
+stacks nearest to that stack (<code>report.VIEW_TILES</code>) and centres on it at that
+depth. A heatmap cell inside a flagged range of that panel's kind opens that
+flagged range.
+Ctrl/⌘-click opens a new tab instead. The stack map outlines the stack in the
+viewer, and a track above the charts names the selected problem's depth range
+(its lines on every chart) and the viewer's depth (the white line).</p>
+<p><strong>Where to look.</strong> A line under the viewer says, for each jump, what is shown
+and what to look for (for less fine detail: tissue between the white lines looks smeared, or just has larger, smoother structures
+compared with above and below). It also gives the colour key of the visible
+boxes and overlays, and which panel is which: xy top left, xz top right, yz
+bottom right, 3D bottom left.</p>
+<ul>
+<li><strong>The white box</strong> is the flagged range you jumped to: the stack's footprint over its
+  flagged slices, or for blur confined to part of the stack, that part (the
+  local-blur volume's patches at or above its display floor, connected to the
+  blurriest one). In the side views its top and bottom edges are the lines
+  where its flagged slices start and end. A <strong>white dot</strong> marks the worst spot (for
+  blur, the blurriest) at the worst slice; jumps are centred on it. A change of
+  the whole slice (a sideways shift, a brightness or spacing jump) has no worst
+  spot: its jumps are centred on the middle of the stack's tissue at the worst
+  slice (<code>view_xy</code>: the tissue patch nearest the tissue patches' centroid),
+  since the stack's middle can be empty in sparse tissue.</li>
+<li><strong>Zoom:</strong> the flagged slices take about half of the side views, so what is
+  above and below them shows too, and blur confined to part of the stack fills
+  the xy view. No jump is closer than <code>report.DETAIL_SCALE</code> (1.5 level-0 px
+  per screen pixel, about 80 µm across a panel), and a change of the whole
+  slice no closer than <code>report.WHOLE_SCALE</code> (3, about 160 µm), so more of its
+  tissue shows (a 1 µm shift is still 2 screen pixels). The page computes the
+  zoom from the viewer's size.</li>
+<li><strong>The 3D panel</strong> shows the visible error overlay as a maximum-intensity
+  projection (volume rendering mode <em>max</em>): each pixel shows the highest score
+  along its line of sight, in the overlay's colour. A thick region is therefore
+  not an opaque slab, and a small one keeps its full colour. The boxes are
+  drawn there too, and the stacks' cross-sections are hidden while an overlay is
+  on. It is tilted so the depth shows. It renders at full
+  resolution: <code>volumeRenderingDepthSamples</code> (Neuroglancer's <em>Resolution (3D)</em>,
+  64 by default) is the next power of two at or above the volume's longest
+  side in cells (<code>qc.depth_samples</code>, 4096 for these stacks), so a ray
+  samples every cell.</li>
+<li><strong>Bright in a chart is bright in the viewer.</strong> Each chart has a served
+  volume with the same values and the same colour range (<code>qc.PANEL_CHANNELS</code>,
+  named in the chart's title, see the table below). A click on the chart turns
+  that volume on, drawn with the chart's current colour range, including any
+  edit to it. Blur flagged ranges jumped to from the problems or the table show
+  <code>QC: less fine detail, by patch</code> instead, which shows where in the stack it is blurry.</li>
+<li><strong>Cross-stack blur is not local blur.</strong> <em>Blur vs. other stacks at the same
+  depth</em> compares a stack with the other stacks at that depth, while
+  <code>QC: less fine detail, by patch</code> compares each spot with its own other depths. A stack that
+  has less fine detail than its neighbours at every depth, such as the <code>tile_blur</code> stacks,
+  is bright on that chart and in <code>QC: less fine detail than other stacks</code>, but dark in local
+  blur. For example, Mouse-B stack 247 at depth 1728 scores 9.2 in both, but
+  its highest local-blur score is 1.4, under the floor of 2. Jumps from that
+  chart say so.</li>
+</ul>
+<p><strong>What is shown on jumps.</strong> The switches above the viewer choose which of the
+relevant layers are visible (this flagged range's box and neighbouring stacks
+start on, the rest off):</p>
+<ul>
+<li>error overlay (colours the relevant score layers, which are always on for
+  the readout);</li>
+<li>this flagged range's box;</li>
+<li>other flagged ranges (below);</li>
+<li>neighbouring stacks;</li>
+<li>colour stacks (BigDataViewer style).</li>
+</ul>
+<p>A further switch, close-up zoom, always uses the close-up zoom.</p>
+<p><strong>Colour stacks.</strong> As in BigDataViewer, each stack gets a colour and overlapping
+stacks add up. One layer per stack would make 40 layers, so stacks take one of
+four colours by grid position (<code>links.grid_classes</code>: a 2 × 2 checkerboard, so
+every neighbour differs, diagonals included), one additive layer per colour
+(<code>stacks: magenta</code>, <code>stacks: green</code>, <code>stacks: orange</code>, <code>stacks: azure</code>), plus the
+jump's stack as its own layer in its colour. Horizontal neighbours are
+complementary pairs, so a well-aligned overlap of magenta and green turns
+white, while a misaligned seam shows coloured fringes. The whole-sample view
+at <code>/neuroglancer?colour=1</code> uses the same colouring.</p>
+<p><strong>Other flagged ranges</strong> fills, in the flagged-range layer
+(<a href="#what-is-at-a-spot">What is at a spot</a>), every other flagged range of the
+jump's kind (every kind on a whole-sample view) in the kind's colour (blur
+pink, sideways shift green): its stack footprint over its flagged slices. The
+range you jumped to keeps its white box instead, so its tissue is not
+covered. Without the flagged-range layer (no data link covers the analysis),
+the other ranges are boxes, the 500 most unusual (<code>report.MAX_BOXES</code>: boxes
+travel in every link).</p>
+<p>A switch applies at once: it redoes the
+last jump with it, so the viewer goes back to that jump's view (the page
+cannot read where you have moved to in the viewer, another site's page). To
+show or hide a layer without moving, click its name in Neuroglancer's layer
+bar. Every page starts from the defaults: the switches are not remembered,
+since every report on one Fileglancer shares the browser's storage, so a switch
+ticked once would come back on every report. The error overlay and other
+flagged ranges start off because their colour hides the tissue to judge.</p>
+<p>The jump's stack is its own layer (<code>stack &lt;name&gt;</code>, layer 2), drawn on top of
+<code>nearby stacks</code> (layer 1: the other 39 nearest stacks, one data source each,
+contrast set to the median of theirs). Where a flagged range sits at a stack's edge,
+the overlap therefore shows that stack's data. Switch neighbouring stacks off,
+or press 1 in Neuroglancer, to see it alone. Press 2 to see what the
+neighbours imaged there. The flagged-range layer and the relevant error layers
+follow, then the other score volumes (on but transparent, for the readout).</p>
+<p>Hover over (or tab to) <em>how it's computed</em> in a heatmap title, or a kind in
+the problems, the stack outliers or the table, to see how that score is
+computed and when it is flagged, with the run's own thresholds
+(<code>report.how_texts</code>).</p>
+<p>Fileglancer and the <code>serve</code> server are on Janelia's internal network. Chrome
+asks once before a public page (Neuroglancer) may reach internal hosts; allow
+it, or stacks fail with <em>No zarr metadata found</em>. The report passes that
+permission on to its embedded viewer.</p>
+<p>Links are only generated for OME-Zarr stacks under a known data link. N5 stacks
+get a Fileglancer link only.</p>
+<h3 id="what-is-at-a-spot">What is at a spot<a class="headerlink" href="#what-is-at-a-spot" title="Permanent link">&para;</a></h3>
+<p>Point at any spot in the viewer, and Neuroglancer's layer bar reads out each
+layer's value under the mouse. The page cannot read where you are in the
+viewer (another site's page), so this readout lives in the viewer itself:</p>
+<ul>
+<li><strong><code>QC: flagged range</code></strong> names the flagged range there: its number (the
+  table's #, worst-looking first, <code>report.step_order</code>), kind, how bad, stack
+  and slices, for example <code>57 less fine detail, major · stack 331 slices 6042–6161</code>.
+  Nothing (or 0) means nothing is flagged there. Where ranges of several kinds meet, or
+  stacks overlap, it names the lowest number. It draws nothing unless the
+  <strong>other flagged ranges</strong> switch is on. Its segment list (its tab in the
+  layer panel) has every range's label and, as its description, what it
+  looks like and its problem.</li>
+<li><strong>The <code>QC:</code> score layers</strong> read out their scores there. <code>QC: fine detail
+  lost (%)</code> is the plainest for blur: the share of the stack's usual fine
+  detail that is missing, against its unflagged slices (score column
+  <code>fine_detail_rel</code>, <a href="../detection/#flagged-ranges-and-their-kinds">How unusual versus what you
+  see</a>). 50 or more is obvious blur, so a
+  blurry slice the rules miss still reads as blurry.
+  The volumes round their values to a step of 1/2, 1/4, … (<code>qc.READOUT_STEP</code>;
+  whole percents for fine detail lost and spacing), which float32 stores
+  exactly, so they read as 0.5 or 3.25, not 0.44999998807907104.</li>
+</ul>
+<p>Neuroglancer reads out only layers that are on. So the score layers stay on,
+transparent and not volume-rendered, and the error overlay switch only
+colours the relevant ones (the other flagged ranges switch, the flagged-range
+layer). Clicking a layer's name in the layer bar turns it,
+and its readout, off. The flagged-range layer is written by <code>report</code>
+(<a href="#error-volumes-on-disk">Error volumes on disk</a>); <code>serve</code> has the score
+layers only.</p>
+<h2 id="error-volumes-on-disk">Error volumes on disk<a class="headerlink" href="#error-volumes-on-disk" title="Permanent link">&para;</a></h2>
+<p><code>liconn-err report DIR</code> writes every error volume below to
+<code>DIR/volumes/&lt;volume&gt;.ome.zarr</code> (<code>qc.write_volumes</code>), and the flagged-range
+volume (<code>qc.write_flagged</code>, below). The layout is what
+<code>serve</code> publishes: a single-scale OME-Zarr v0.5 group whose array <code>s0</code> is the
+whole grid, float32 and gzip-compressed. Chunks are 64 slices by the full xy
+grid, and chunks without any score are not stored. When a Fileglancer data link
+covers <code>DIR</code> (for example one in the <a href="#local-configuration">config file</a>),
+<code>report.html</code> lists them as overlay layers at their Fileglancer URLs. The
+report then shows them when opened from Fileglancer or from disk, with no
+server running, and can be sent as a link.</p>
+<p><strong>The flagged-range volume</strong> <code>volumes/flagged.ome.zarr</code> has the same grid and
+layout, as uint32: each cell holds the number of the flagged range there (as
+numbered in that run's report; 0 where nothing is flagged). Its labels and
+descriptions are Neuroglancer segment properties in
+<code>volumes/flagged_properties/info</code>, the layer's second source, so the viewer
+shows a number's label on hover.</p>
+<p>The volumes are a snapshot: they change only when <code>report</code> runs again, and a
+re-run may renumber the flagged ranges.
+Fileglancer sends <code>Last-Modified</code> but no <code>Cache-Control</code> header, so after a
+re-run a browser may show old chunks until a hard refresh.</p>
+<h2 id="live-error-overlays">Live error overlays<a class="headerlink" href="#live-error-overlays" title="Permanent link">&para;</a></h2>
+<p><code>liconn-err serve DIR</code> shows the detection scores as volumes you can scroll
+through, and view in 3D, on top of the raw stacks, without writing them: a
+<a href="https://github.com/JaneliaSciComp/chunkmirage">chunkmirage</a> server computes
+each chunk when Neuroglancer asks for it, from the saved per-slice metrics and
+per-patch grids.</p>
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>sync<span class="w"> </span>--extra<span class="w"> </span>serve<span class="w">           </span><span class="c1"># installs chunkmirage</span>
+uv<span class="w"> </span>run<span class="w"> </span>liconn-err<span class="w"> </span>serve<span class="w"> </span>results/mouse_a
+<span class="c1"># report:       https://&lt;workstation-ip&gt;:8000/report   (the first free port from 8000; --port sets it)</span>
+<span class="c1"># neuroglancer: https://&lt;workstation-ip&gt;:8000/neuroglancer   (?colour=1 colours stacks BigDataViewer-style)</span>
+</code></pre></div>
+<p>Open the printed <code>/report</code> URL. The server builds the report once, at start-up,
+from the same per-patch scores it serves (it prints <code>report ready</code>, then
+<code>scores ready</code> when every stack is scored); a request made before that waits
+for it. The embedded viewer and every flagged range's <strong>show</strong> or
+<strong>neuroglancer</strong> link then include these layers:</p>
+<table>
+<thead>
+<tr>
+<th>layer</th>
+<th>what it shows</th>
+<th>shown from → saturated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QC: less fine detail, by patch</code> (visible; volume-rendered in 3D)</td>
+<td>each 80 µm patch scored against that patch position's own baseline along z (same combination as the per-slice blur score), so a region that is always softer, for example one full of nuclei, does not light up. Metrics and scores are pooled over each patch's 3 × 3 neighbourhood (median)</td>
+<td>2 → 8 (robust z)</td>
+</tr>
+<tr>
+<td><code>QC: less fine detail, by slice</code></td>
+<td>the per-slice blur score, over the stack's footprint: the <em>Blur vs. the stack's other depths</em> chart</td>
+<td>1.5 → 8</td>
+</tr>
+<tr>
+<td><code>QC: fine detail lost (%)</code></td>
+<td>100 × (1 − <code>fine_detail_rel</code>): the share of the stack's usual fine detail missing at that slice, over its footprint: the <em>Fine detail lost</em> chart (<a href="#what-is-at-a-spot">What is at a spot</a>)</td>
+<td>30 → 90%</td>
+</tr>
+<tr>
+<td><code>QC: less fine detail than other stacks</code></td>
+<td>each stack's blur score against the other stacks at the same global depth (median and spread across stacks), over its footprint: the <em>Blur vs. other stacks</em> chart. Computed once from every stack's metrics (about 1.4 s for Mouse-B's 36 stacks)</td>
+<td>1.5 → 6</td>
+</tr>
+<tr>
+<td><code>QC: sideways shift (um)</code></td>
+<td>shift residual between adjacent slices</td>
+<td>0.16 → 1.26 µm</td>
+</tr>
+<tr>
+<td><code>QC: change between slices (×)</code></td>
+<td>mid-band decorrelation vs. its baseline</td>
+<td>1.2 → 3×</td>
+</tr>
+<tr>
+<td><code>QC: spacing off (%)</code></td>
+<td><code>dz_um</code> vs. its long baseline</td>
+<td>10 → 50%</td>
+</tr>
+<tr>
+<td><code>QC: brightness change (%)</code></td>
+<td>mean intensity vs. its short baseline</td>
+<td>5 → 30%</td>
+</tr>
+<tr>
+<td><code>&lt;kind&gt; flagged ranges</code></td>
+<td>a box per flagged range (stack footprint × flagged slices), in the kind's colour (blur pink, sideways shift green); hover for kind, scope and usual causes. In a written <code>report.html</code> only without the flagged-range layer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>this flagged range</code></td>
+<td>the flagged range you jumped to (white): its box and blurriest spot</td>
+<td></td>
+</tr>
+<tr>
+<td><code>QC: flagged range</code></td>
+<td>written reports only (not <code>serve</code>): the flagged range under the mouse, by number and label (<a href="#what-is-at-a-spot">What is at a spot</a>)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Jumping to a heatmap cell switches on only the volume with that chart's
+values (<code>qc.PANEL_CHANNELS</code>), at the chart's colour range. Jumping to a
+flagged range switches on the volume of its kind (<code>qc.FOCUS_CHANNELS</code>):</p>
+<ul>
+<li>blur turns on <code>QC: less fine detail, by patch</code>;</li>
+<li>a sideways shift turns on <code>QC: sideways shift</code>;</li>
+<li>a sudden change between slices turns on <code>QC: change between slices</code>;</li>
+<li>a spacing jump turns on <code>QC: spacing off</code>;</li>
+<li>a brightness jump turns on <code>QC: brightness change</code>.</li>
+</ul>
+<p>Bad slices (blank, repeated, saturated) show only their boxes. The
+other score layers stay on, transparent, for the readout. The report's charts take
+their colour ranges from the same table as the volumes (<code>qc.DISPLAY</code>), so the
+two cannot drift apart.</p>
+<p>Each flagged range's own link (in <code>events.json</code> and <code>summary.md</code>) carries
+its own box only. The server's whole-sample view carries a box for every
+flagged range. The static <code>report.html</code> fills the other flagged ranges in its
+flagged-range layer; without that layer (no data link covers the analysis)
+its jumps carry boxes for the 500 most unusual (<code>report.MAX_BOXES</code>).</p>
+<p><strong>How the volumes are built.</strong> They are stitched on one world grid in the
+same level-0 voxel units as the placed stacks. A cell is one patch in xy (512
+level-0 px = 80 µm at level 2) by one analyzed slice in z. Where stacks
+overlap, the worse value wins, and cells outside tissue are 0 (transparent).
+In the local blur volume, a patch is tissue at the stack's tissue floor,
+which is at least 0.75× the dataset's median floor
+(<a href="../metrics/#tissue-patches">Tissue patches</a>).
+Single patches are noisy along z, but that noise does not line up between
+neighbouring patches, while a stripe or a defocused stack does. So the local
+blur volume takes the 3 × 3 median of each patch's metrics before scoring and
+of the scores after: one odd patch stays dark, and the resolution is about one
+patch at a blurry region's edge. The display floors keep clean slices of the
+reference datasets nearly clear (<a href="../validation/#error-volumes">Validation</a>).
+Each volume is a single-scale OME-Zarr v3 image with its origin in the
+metadata, so no layer transform is needed.</p>
+<p><strong>Viewing tips.</strong> Toggle layers in the layer panel, and change an overlay's
+colour, opacity and range in its shader controls. For a 3D view, set
+<code>QC: less fine detail, by patch</code> to volume rendering (layer tab → <em>Volume rendering</em>, mode
+<em>max</em>) in the 3D panel.</p>
+<p><strong>Limitations.</strong> The served overlays only work while the server runs (the
+volumes <code>report</code> writes to disk need no server). The server
+speaks https with a self-signed certificate, which each browser must accept
+once. Scores use the analysis defaults (<code>DetectConfig()</code>).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.expand", "content.code.copy", "content.action.edit"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
