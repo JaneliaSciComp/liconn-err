@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 from pathlib import Path
 
@@ -158,13 +159,38 @@ def seams(
     ),
     overwrite: bool = typer.Option(False, help="Sample again the pairs already in seams.json."),
     report: bool = typer.Option(True, help="Rewrite the report afterwards."),
+    xml: Path | None = typer.Option(
+        None, exists=True, help="Check another XML of the same images instead (e.g. dataset.split.xml) and compare."
+    ),
+    adopt: bool = typer.Option(False, help="With --xml: have the report take its seams from that XML from now on."),
 ) -> None:
     """Check that neighbouring stacks line up where they overlap (seams): writes seams.json, then the report."""
+    from . import seams as seams_mod
     from .seams import SeamConfig, measure
 
     result = measure(
-        out, SeamConfig(every=every), workers=workers, threads=threads, overwrite=overwrite, log=typer.echo
+        out, SeamConfig(every=every), workers=workers, threads=threads, overwrite=overwrite, log=typer.echo, xml=xml
     )
+    if xml is not None:  # another registration of the same images: compare it with the analyzed one
+        other = Dataset.from_xml(xml)
+        setups = json.loads((out / "run.json").read_text())["setups"]
+        scores, zs = seams_mod.saved_scores(out, setups)  # the last report's usable slices, for both
+        z_um = Dataset.from_xml(json.loads((out / "run.json").read_text())["xml"]).pixel_size_um(setups[0], result["level"])[1]
+        base = out / seams_mod.SEAMS
+        for name, s in (
+            (xml.name, seams_mod.in_stack_terms(result, other)),
+            ("the analyzed XML", json.loads(base.read_text()) if base.exists() else None),
+        ):
+            if s:
+                r = seams_mod.summary(s, scores, zs, z_um)
+                share = "no" if r["lined_up"] is None else f"{100 * r['lined_up']:.0f}%"
+                typer.echo(f"{name}: {share} of {r['samples']} usable overlap samples line up ({r['pairs']} pairs)")
+        if adopt:
+            seams_mod.adopt(out, xml)
+            typer.echo(f"the report's seams now come from {xml.name}")
+            if report:
+                _report(out)
+        return
     typer.echo(f"wrote {out / 'seams.json'}: {sum(1 for p in result['pairs'] if p['samples'])} pairs of stacks sampled")
     if report:
         _report(out)

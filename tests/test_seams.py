@@ -81,3 +81,21 @@ def test_seam_picture_shows_the_cut_and_the_overlay(tmp_path):
     assert info["panels"][0].startswith("as registered") and info["panels"][1].startswith("lined up: stack 2 moved")
     png = (tmp_path / "seam.png").read_bytes()
     assert png[:8] == b"\x89PNG\r\n\x1a\n" and png[25] == 2  # colour type 2: RGB
+
+
+def test_saved_scores_and_adopting_another_xml(tmp_path):
+    """The comparison of two XMLs uses the usable slices the last report saved; adopting one is a small file."""
+    from liconn_err import seams
+
+    (tmp_path / "scores").mkdir()
+    (tmp_path / "scores" / "tile_3.csv").write_text("z,valid,score,is_blur\n0,1,0.5,0\n1,0,2.5,1\n")
+    scores, zs = seams.saved_scores(tmp_path, [3, 4])  # stack 4 has no saved scores: left out
+    assert list(scores) == [3] and zs[3].tolist() == [0, 1]
+    assert scores[3]["valid"].tolist() == [True, False] and scores[3]["is_blur"].tolist() == [False, True]
+    assert "score" not in scores[3]
+
+    xml = tmp_path / "dataset.split.xml"
+    seams.adopt(tmp_path, xml)
+    assert json.loads((tmp_path / seams.USE).read_text())["xml"] == str(xml)
+    seams.adopt(tmp_path, None)
+    assert not (tmp_path / seams.USE).exists()

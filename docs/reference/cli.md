@@ -78,7 +78,7 @@ cause check is cached).
 ## `liconn-err seams`
 
 ```
-liconn-err seams DIR [--every 100] [--workers 4] [--threads N] [--overwrite] [--no-report]
+liconn-err seams DIR [--every 100] [--workers 4] [--threads N] [--overwrite] [--no-report] [--xml OTHER.xml]
 ```
 
 Checks that neighbouring stacks line up where they overlap
@@ -91,8 +91,19 @@ seams and whose header says how well the overlaps line up. Pairs already in
 `seams.json` with the same settings are kept, so an interrupted run resumes;
 `--overwrite` samples them again. `--workers` pairs run in parallel, each with
 `--threads` FFT threads. It reads strips of the images: about 5–10 minutes for a
-30-stack mouse dataset with four workers; for datasets of hundreds of stacks, run
+30-stack dataset with four workers; for datasets of hundreds of stacks, run
 it on the cluster.
+
+`--xml OTHER.xml` checks another registration of the same images, such as the
+dataset's `dataset.split.xml`, to see whether it lines up better. It writes
+`DIR/seams.<xml name>.json` and prints the share of usable overlap samples
+that line up for both XMLs, counted as the report counts them (it needs the
+scores a report saved). In a split dataset the blocks cut from different
+stacks are compared; blocks of one stack share its images. With `--adopt` the
+report takes its seams from that XML from then on: the seam problems, their
+pictures and the header's figure, which then names the XML. The viewer still
+places the stacks as the analyzed XML does, and everything measured inside a
+stack is unchanged.
 
 ## `liconn-err trends`
 

@@ -1,4 +1,9 @@
-"""Read BigStitcher datasets (dataset.xml + OME-Zarr or N5 tiles) as per-tile (z, y, x) arrays."""
+"""Read BigStitcher datasets (dataset.xml + OME-Zarr or N5 tiles) as per-tile (z, y, x) arrays.
+
+A split dataset (BigStitcher's "split images": `dataset.split.xml`) cuts every stack into overlapping blocks, each
+with its own registration. Its tiles are the blocks: `Tile.source` names the stack a block is cut from and
+`Tile.crop_min_xyz` where it starts in that stack.
+"""
 
 from __future__ import annotations
 
@@ -26,6 +31,15 @@ class Tile:
     affine: np.ndarray
     fmt: str
     path: Path
+    source: int | None = None
+    """For a block of a split dataset: the setup id of the stack it is cut from (its images are that stack's)."""
+    crop_min_xyz: tuple[int, int, int] = (0, 0, 0)
+    """Where a block starts in its stack, in level-0 voxels (x, y, z)."""
+
+    @property
+    def parent(self) -> int:
+        """The stack the images belong to: `source` for a block, else the tile itself."""
+        return self.setup if self.source is None else self.source
 
     @property
     def offset_vox(self) -> np.ndarray:
@@ -56,6 +70,13 @@ class Dataset:
 
         loader = root.find("SequenceDescription/ImageLoader")
         fmt = loader.get("format")
+        blocks: dict[int, tuple[int, tuple[int, int, int]]] = {}  # block id -> (stack id, where it starts)
+        if fmt == "split.viewerimgloader":
+            for d in loader.find("SetupIds").iter("SetupIdDefinition"):
+                lo = tuple(int(v) for v in d.findtext("min").split())
+                blocks[int(d.findtext("NewId"))] = (int(d.findtext("OldId")), lo)
+            loader = loader.find("ImageLoader")  # the stacks the blocks are cut from
+            fmt = loader.get("format")
         if fmt == "bdv.multimg.zarr":
             container = base_dir / loader.findtext("zarr").strip()
             paths = {
@@ -80,11 +101,16 @@ class Dataset:
             affines[int(reg.get("setup"))] = m
 
         tiles = {}
-        for vs in root.iter("ViewSetup"):
+        # The dataset's own setups: a split dataset also lists the stacks' setups inside its image loader.
+        for vs in root.find("SequenceDescription/ViewSetups").findall("ViewSetup"):
             setup = int(vs.findtext("id"))
-            if paths is not None and setup not in paths:
+            if blocks and setup not in blocks:
                 continue
-            path = paths[setup] if paths is not None else container / f"setup{setup}" / f"timepoint{timepoint}"
+            source, crop = blocks.get(setup, (None, (0, 0, 0)))
+            stack = setup if source is None else source
+            if paths is not None and stack not in paths:
+                continue
+            path = paths[stack] if paths is not None else container / f"setup{stack}" / f"timepoint{timepoint}"
             tiles[setup] = Tile(
                 setup=setup,
                 name=vs.findtext("name", str(setup)).strip(),
@@ -93,6 +119,8 @@ class Dataset:
                 affine=affines.get(setup, np.eye(4)),
                 fmt=fmt,
                 path=path,
+                source=source,
+                crop_min_xyz=crop,
             )
         return cls(xml_path, tiles, timepoint)
 
@@ -133,9 +161,18 @@ class Dataset:
             spec = {"driver": "zarr3", "kvstore": {"driver": "file", "path": str(tile.path / str(level))}}
             arr = ts.open(spec, read=True, context=ts.Context(context)).result()
             # (t, c, z, y, x) arrays: the first time point and channel, as (z, y, x).
-            return arr[(0,) * (arr.rank - 3)] if arr.rank > 3 else arr
-        spec = {"driver": "n5", "kvstore": {"driver": "file", "path": str(tile.path / f"s{level}")}}
-        return ts.open(spec, read=True, context=ts.Context(context)).result().T
+            arr = arr[(0,) * (arr.rank - 3)] if arr.rank > 3 else arr
+        else:
+            spec = {"driver": "n5", "kvstore": {"driver": "file", "path": str(tile.path / f"s{level}")}}
+            arr = ts.open(spec, read=True, context=ts.Context(context)).result().T
+        if tile.source is None:
+            return arr
+        # A block: its part of the stack, indexed from 0.
+        f = self.downsampling(setup, level)
+        lo = [int(round(c / k)) for c, k in zip(tile.crop_min_xyz[::-1], f, strict=True)]
+        n = [max(1, int(round(s / k))) for s, k in zip(tile.size_xyz[::-1], f, strict=True)]
+        hi = [min(a + b, m) for a, b, m in zip(lo, n, arr.shape, strict=True)]
+        return arr[lo[0] : hi[0], lo[1] : hi[1], lo[2] : hi[2]][ts.d[:].translate_to[0]]
 
     def pixel_size_um(self, setup: int, level: int) -> tuple[float, float]:
         """(xy pixel size, z step) in micrometers at `level`."""
